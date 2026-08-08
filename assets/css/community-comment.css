@@ -1,0 +1,120 @@
+/*
+ * Deployment-local snapshot of the main site's CommentContent layout.
+ * Kept here so the terms frontend can build and deploy independently.
+ */
+.community-comment { display: flex; min-width: 0; gap: 11px; }
+.community-comment__avatar {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--ui-action);
+  color: var(--ui-surface);
+  font-size: 11px;
+  font-weight: 600;
+}
+.community-comment__avatar img { width: 100%; height: 100%; object-fit: cover; }
+.community-comment__body { position: relative; min-width: 0; flex: 1; }
+.community-comment header { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-bottom: 6px; }
+.community-comment__user { display: inline-flex; align-items: center; gap: 6px; }
+.community-comment__user strong { color: var(--ui-text); font-size: 12px; }
+.community-comment time { margin-left: auto; color: var(--ui-text-muted); font-size: 10px; }
+.community-comment__reply-to { display: inline-flex; align-items: center; gap: 3px; color: var(--ui-text-muted); font-size: 10px; }
+.community-comment p {
+  margin: 0 0 8px;
+  color: var(--ui-text-secondary);
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.community-comment__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  overflow: visible;
+  white-space: nowrap;
+}
+.community-comment .community-comment__actions .ui-icon-button,
+.community-comment .community-comment__actions .ui-reaction-button {
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: var(--ui-radius-control);
+}
+.community-comment .community-comment__actions .community-comment__count-action {
+  width: auto;
+  min-width: 35px;
+  padding-inline: 4px;
+}
+.community-comment .community-comment__actions .ui-reaction-button:not(.is-active),
+.community-comment .community-comment__actions .ui-icon-button:not(.is-active) {
+  color: var(--ui-text-muted);
+}
+.community-comment__count-action small {
+  color: inherit;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.community-comment .community-comment__actions .community-comment__count-action.ui-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+.community-comment__actions .ui-icon-button.is-active {
+  background: var(--ui-action-soft);
+  color: var(--ui-action);
+}
+.community-comment__actions .ui-reaction-button.is-active,
+.community-comment__actions .ui-icon-button.is-active {
+  color: var(--ui-action);
+}
+.community-comment .community-comment__actions .ui-reaction-button.is-active {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+.community-comment__actions .ui-reaction-button.is-active svg {
+  fill: currentColor;
+}
+.community-comment--compact { gap: 9px; }
+.community-comment--compact .community-comment__avatar { width: 26px; height: 26px; }
+.community-comment--compact .community-comment__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 5px;
+  align-items: center;
+}
+.community-comment--compact header {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  margin: 0;
+  gap: 5px;
+}
+.community-comment--compact .community-comment__user { min-width: 0; }
+.community-comment--compact .community-comment__user strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.community-comment--compact p {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin: 1px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.community-comment--compact .community-comment__actions {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+}
+.community-comment--compact time { display: none; }

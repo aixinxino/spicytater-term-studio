@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.nuxt/
+.output/
+.data/
+exports/
+tmp/
+.env
+.env.*
+!.env.example
+*.sql
+*.db
+*.sqlite
+*.log
+*.zip

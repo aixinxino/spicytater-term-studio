@@ -1,0 +1,139 @@
+{
+  "workflowStatus": "todo",
+  "subject": {
+    "title": "事件 Event",
+    "englishName": "事件 Event",
+    "slug": "event",
+    "audience": "普通人"
+  },
+  "category": "前端与交互",
+  "pageGoal": "",
+  "catalogScene": "",
+  "catalogPreview": null,
+  "heroContract": null,
+  "sections": [
+    {
+      "id": "event-hero",
+      "role": "hero",
+      "title": "",
+      "headingPlan": {
+        "outerTitle": "",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": ""
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "",
+      "demoKind": "narrative",
+      "visibleCopy": {
+        "labels": [],
+        "states": [],
+        "feedback": []
+      },
+      "effectLogic": {
+        "playback": "hero-autoplay-on-visible",
+        "states": [],
+        "primaryChanges": [],
+        "completion": "hold-final",
+        "reentry": "shared-icon-replay",
+        "reducedMotion": ""
+      },
+      "_instruction": "用一个可识别场景解释这个词"
+    },
+    {
+      "id": "event-confusion",
+      "role": "confusion",
+      "title": "",
+      "headingPlan": {
+        "outerTitle": "",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": ""
+        }
+      ],
+      "callout": null,
+      "demoPurpose": null,
+      "demoKind": "none",
+      "visibleCopy": null,
+      "effectLogic": null,
+      "_instruction": "解释它和相邻概念的边界"
+    },
+    {
+      "id": "event-anatomy",
+      "role": "anatomy",
+      "title": "",
+      "headingPlan": {
+        "outerTitle": "",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": ""
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [],
+        "states": [],
+        "feedback": []
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [],
+        "primaryChanges": [],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": ""
+      },
+      "_instruction": "解释真实组成部分"
+    },
+    {
+      "id": "event-agent-brief",
+      "role": "agent-brief",
+      "title": "",
+      "headingPlan": {
+        "outerTitle": "",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": ""
+        }
+      ],
+      "callout": null,
+      "demoPurpose": null,
+      "demoKind": "none",
+      "visibleCopy": null,
+      "effectLogic": null,
+      "_instruction": "写一段可以直接交给 Agent 的要求"
+    }
+  ],
+  "agentRequest": "",
+  "acceptance": [],
+  "questions": [],
+  "groupDecisions": {
+    "variants": {
+      "applicable": false,
+      "reason": ""
+    },
+    "usageScenarios": {
+      "applicable": false,
+      "reason": ""
+    }
+  }
+}

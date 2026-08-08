@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 3,
+  "slug": "frontend",
+  "subject": {
+    "title": "前端 Frontend",
+    "englishName": "Frontend",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "behavior-scenarios"
+  ],
+  "stableSectionIds": [
+    "frontend-anatomy",
+    "frontend-behavior-scenarios",
+    "frontend-usage-scenarios"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "frontend-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "profile-page",
+        "label": "页面职责",
+        "placeholder": "输入内容"
+      },
+      "parts": [
+        {
+          "key": "label",
+          "dataAnatomyPart": "label",
+          "number": 1,
+          "title": "对象与标签",
+          "english": "label",
+          "description": "说明当前正在编辑的资料对象，让用户知道输入改的是谁。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"label\"]"
+        },
+        {
+          "key": "control",
+          "dataAnatomyPart": "control",
+          "number": 2,
+          "title": "真实输入",
+          "english": "input",
+          "description": "接收用户在浏览器里修改的昵称，并保留可编辑值。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"control\"]"
+        },
+        {
+          "key": "action",
+          "dataAnatomyPart": "action",
+          "number": 3,
+          "title": "提交动作",
+          "english": "button",
+          "description": "触发一次保存请求，并在处理中阻止重复提交。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"action\"]"
+        },
+        {
+          "key": "feedback",
+          "dataAnatomyPart": "feedback",
+          "number": 4,
+          "title": "局部反馈",
+          "english": "feedback",
+          "description": "在动作附近显示处理中、成功或错误结果，不让用户猜。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"feedback\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；组件展示本身不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "frontend-anatomy"
+    },
+    "behavior-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "behavior-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "Frontend · 短交互",
+      "title": "保存昵称后，前端怎样给出局部反馈？",
+      "description": "只模拟一次资料卡保存，不展开完整后端流程。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留状态顺序和结果，不播放装饰性移动。"
+      },
+      "scenarios": [
+        {
+          "id": "frontend-behavior-save-nickname",
+          "sourceScenarioId": "frontend-behavior-save-nickname",
+          "eyebrow": "资料卡 · 保存昵称",
+          "title": "保存昵称后，结果留在哪里？",
+          "shell": {
+            "mode": "profile",
+            "kind": "个人资料卡",
+            "title": "账户资料",
+            "value": "昵称：阿宁",
+            "detail": "只编辑当前资料卡，不展开其他页面流程。"
+          },
+          "fields": [
+            {
+              "id": "nickname",
+              "label": "昵称",
+              "value": "阿宁",
+              "type": "text"
+            }
+          ],
+          "action": {
+            "kind": "button",
+            "label": "保存昵称",
+            "processingLabel": "保存中…",
+            "successLabel": "已保存",
+            "retryLabel": "再次保存",
+            "icon": "save"
+          },
+          "notificationMode": "shared-message-host",
+          "outcome": "success",
+          "durationMs": 680,
+          "feedback": {
+            "idle": "可以保存当前昵称。",
+            "processing": "正在保存昵称，按钮暂时锁定。",
+            "success": "昵称已保存，结果留在资料卡旁。",
+            "failure": "保存失败，昵称保留，可以再次保存。"
+          },
+          "result": "结果：昵称已保存",
+          "resetLabel": "重新进入资料卡"
+        }
+      ],
+      "id": "frontend-behavior-scenarios",
+      "role": "behavior-scenarios"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "usage-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "前端 Frontend · 使用判断",
+      "title": "前端 Frontend什么时候用、什么时候不用？",
+      "description": "页面交互和可信规则分开判断，每个结论配一个小案例。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "frontend-usage-1",
+          "sourceScenarioId": "frontend-usage-1",
+          "judgment": "use",
+          "title": "实现用户正在操作的页面",
+          "summary": "前端负责把接口数据变成能读、能点、能反馈的界面。",
+          "variant": "适合当前任务",
+          "preview": {
+            "kind": "form",
+            "title": "个人资料",
+            "detail": "用户可以直接修改昵称，并在原页面看到保存结果。",
+            "formFields": [
+              { "id": "nickname", "label": "昵称", "type": "text", "value": "阿宁", "placeholder": "请输入昵称" }
+            ],
+            "formSubmitLabel": "保存昵称",
+            "formSubmittedLabel": "昵称已保存",
+            "formResult": "页面已显示最新昵称。"
+          }
+        },
+        {
+          "id": "frontend-usage-2",
+          "sourceScenarioId": "frontend-usage-2",
+          "judgment": "avoid",
+          "title": "安全规则不能只放前端",
+          "summary": "登录权限和关键数据校验必须由后端再次确认，前端隐藏按钮不是安全边界。",
+          "variant": "必须交给可信服务确认",
+          "preview": {
+            "kind": "badge",
+            "title": "权限与关键数据",
+            "detail": "页面可以提示或隐藏入口，但最终是否允许操作必须以后端结果为准。",
+            "badgeLabel": "等待后端确认",
+            "badgeTone": "warning",
+            "badgeVariant": "soft",
+            "badgeDot": true
+          }
+        }
+      ],
+      "id": "frontend-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

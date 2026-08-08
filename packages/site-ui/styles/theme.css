@@ -1,0 +1,319 @@
+/**
+ * 全局设计系统 — CSS Variables
+ * =====================================================
+ * 所有颜色、字体、尺寸、阴影全部在此处定义。
+ * 页面中不允许再出现裸写的颜色值（如 #111827）。
+ *
+ * 亮色模式：:root
+ * 暗色模式：[data-theme="dark"]  （或 .dark）
+ * =====================================================
+ */
+
+/* =====================================================
+   已被移至 style.css，以规避 PostCSS import 顺序报错
+   ===================================================== */
+
+/* =====================================================
+   亮色模式 Token（默认）
+   ===================================================== */
+:root {
+  /* --- 品牌色 --- */
+  --color-primary:        #2563eb;   /* 主蓝 */
+  --color-primary-hover:  #1d4ed8;
+  --color-primary-light:  rgba(37, 99, 235, 0.08);
+  --color-accent:         #7c3aed;   /* 紫色点缀 */
+  --color-secondary:      #7c3aed;   /* 次要品牌色（与 accent 对齐） */
+
+  /* --- 中性色（文字 / 背景 / 边框） --- */
+  --color-ink-1:          #0f172a;   /* 最深文字 */
+  --color-ink-2:          #1e293b;
+  --color-ink-3:          #334155;
+  --color-ink-4:          #475569;
+  --color-ink-5:          #64748b;   /* 次要文字 */
+  --color-ink-6:          #94a3b8;   /* 占位符 / disabled */
+
+  --color-bg-body:        #ffffff;   /* 全局页面背景（与首页一致的纯白） */
+  --color-bg-card:        #ffffff;   /* 卡片背景 */
+  --color-bg-subtle:      #f8fafc;   /* 浅灰块背景，用以在同为纯白背景中形成对比 */
+  --color-bg-glass:       rgba(255, 255, 255, 0.65);  /* 毛玻璃背景 */
+
+  --color-border:         rgba(0, 0, 0, 0.06);
+  --color-border-muted:   #f1f5f9;
+  --color-border-glass:   rgba(255, 255, 255, 0.6);
+
+  /* --- 语义色 --- */
+  --color-success:        #059669;
+  --color-warning:        #d97706;
+  --color-danger:         #dc2626;
+  --color-info:           #2563eb;
+
+  /* --- 扩展语义色（浅背景配对） --- */
+  --color-highlight-bg:   #dbeafe;
+  --color-highlight-text: #1e40af;
+  --color-warning-bg-light: #fef3c7;
+  --color-warning-text-dark: #b45309;
+  --color-danger-bg-light: #fef2f2;
+  --color-danger-text-dark: #991b1b;
+  --color-accent-bg-light: #ede9fe;
+  --color-accent-text-dark: #5b21b6;
+
+  /* --- 背景装饰（Grid + Glow） --- */
+  --bg-grid-color:        rgba(0, 0, 0, 0.03);
+  --glow-1-color:         radial-gradient(circle, #e0e7ff 0%, transparent 70%);
+  --glow-2-color:         radial-gradient(circle, #dbeafe 0%, transparent 70%);
+
+  /* --- 字体 --- */
+  --font-sans:            'Space Grotesk', sans-serif;
+  --font-mono:            'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  --font-weight-regular:  400;
+  --font-weight-body:     500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;
+
+  /* --- 圆角 --- */
+  --radius-sm:    6px;
+  --radius-md:    10px;
+  --radius-lg:    16px;
+  --radius-xl:    24px;
+  --radius-full:  9999px;
+
+  /* --- 阴影 --- */
+  --shadow-xs:    0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-sm:    0 2px 12px rgba(0, 0, 0, 0.05);
+  --shadow-md:    0 4px 20px rgba(0, 0, 0, 0.08);
+  --shadow-lg:    0 10px 40px rgba(0, 0, 0, 0.10);
+  --shadow-xl:    0 20px 60px rgba(0, 0, 0, 0.12);
+  --shadow-glow:  0 10px 15px -3px rgba(37, 99, 235, 0.3);
+
+  /* --- 导航栏 --- */
+  --header-bg:         rgba(255, 255, 255, 0.65);
+  --header-border:     rgba(255, 255, 255, 0.6);
+
+  /* --- 过渡 --- */
+  --transition-fast:  all 0.2s ease;
+  --transition-base:  all 0.3s ease;
+  --transition-bounce: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* =====================================================
+   暗色模式 Token（所有颜色在此覆盖）
+   使用方式：给 <html> 或 <body> 添加 data-theme="dark"
+   ===================================================== */
+[data-theme="dark"] {
+  /* --- 品牌色 --- */
+  --color-primary:        #3b82f6;
+  --color-primary-hover:  #2563eb;
+  --color-primary-light:  rgba(59, 130, 246, 0.12);
+  --color-accent:         #a78bfa;
+  --color-secondary:      #a78bfa;   /* 暗色次要品牌色 */
+
+  /* --- 中性色（柔和白，避免纯白刺眼） --- */
+  --color-ink-1:          #d4d4d4;
+  --color-ink-2:          #b8b8b8;
+  --color-ink-3:          #a0a0a0;
+  --color-ink-4:          #787878;
+  --color-ink-5:          #585858;
+  --color-ink-6:          #404040;
+
+  --color-bg-body:        #050505;
+  --color-bg-card:        #0f0f0f;
+  --color-bg-subtle:      #161616;
+  --color-bg-glass:       rgba(15, 15, 15, 0.88);
+
+  --color-border:         rgba(255, 255, 255, 0.08);
+  --color-border-muted:   rgba(255, 255, 255, 0.05);
+  --color-border-glass:   rgba(255, 255, 255, 0.10);
+
+  /* --- 语义色 --- */
+  --color-success:        #10b981;
+  --color-warning:        #f59e0b;
+  --color-danger:         #ef4444;
+  --color-info:           #3b82f6;
+
+  /* --- 暗色扩展语义色（调暗背景，调亮文字） --- */
+  --color-highlight-bg:   rgba(59, 130, 246, 0.15);
+  --color-highlight-text: #93c5fd;
+  --color-warning-bg-light: rgba(245, 158, 11, 0.15);
+  --color-warning-text-dark: #fcd34d;
+  --color-danger-bg-light: rgba(239, 68, 68, 0.15);
+  --color-danger-text-dark: #fca5a5;
+  --color-accent-bg-light: rgba(167, 139, 250, 0.15);
+  --color-accent-text-dark: #c4b5fd;
+
+  /* --- 背景装饰 --- */
+  --bg-grid-color:        rgba(255, 255, 255, 0.03);
+  --glow-1-color:         radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+  --glow-2-color:         radial-gradient(circle, rgba(167, 139, 250, 0.12) 0%, transparent 70%);
+
+  /* --- 阴影（暗色下调深） --- */
+  --shadow-xs:    0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-sm:    0 2px 12px rgba(0, 0, 0, 0.4);
+  --shadow-md:    0 4px 20px rgba(0, 0, 0, 0.5);
+  --shadow-lg:    0 10px 40px rgba(0, 0, 0, 0.6);
+  --shadow-xl:    0 20px 60px rgba(0, 0, 0, 0.7);
+  --shadow-glow:  0 10px 15px -3px rgba(59, 130, 246, 0.4);
+
+  /* --- 导航栏 --- */
+  --header-bg:         rgba(5, 5, 5, 0.88);
+  --header-border:     rgba(255, 255, 255, 0.06);
+}
+
+/* Next-generation application UI tokens. */
+:root {
+  --ui-content-max: 1280px;
+  --ui-page-gutter: clamp(20px, 4vw, 56px);
+  --ui-section-gap: clamp(28px, 4vw, 52px);
+  --ui-canvas: #ffffff;
+  --ui-surface: #ffffff;
+  --ui-surface-muted: #f8fafc;
+  --ui-surface-raised: #ffffff;
+  --ui-border: rgba(15,23,42,.08);
+  --ui-border-strong: rgba(79,109,245,.28);
+  --ui-text: #101828;
+  --ui-text-secondary: #344054;
+  --ui-text-muted: #667085;
+  --ui-action: var(--color-primary);
+  --ui-action-hover: var(--color-primary-hover);
+  --ui-action-contrast: #ffffff;
+  --ui-success: #16a34a;
+  --ui-success-hover: #15803d;
+  --ui-warning: #d97706;
+  --ui-warning-hover: #b45309;
+  --ui-danger: #dc2626;
+  --ui-danger-hover: #b91c1c;
+  --ui-code-surface: #282c34;
+  --ui-code-surface-muted: #30343d;
+  --ui-code-border: rgba(171,178,191,.16);
+  --ui-code-text: #abb2bf;
+  --ui-code-muted: #7f8797;
+  --ui-code-selection: rgba(97,175,239,.22);
+  --ui-code-caret: #d7dae0;
+  --ui-code-keyword: #c678dd;
+  --ui-code-tag: #e06c75;
+  --ui-code-string: #98c379;
+  --ui-code-number: #d19a66;
+  --ui-code-literal: #56b6c2;
+  --ui-code-built-in: #e6c07b;
+  --ui-code-title: #61afef;
+  --ui-code-comment: #6f7787;
+  --ui-code-hover: rgba(255,255,255,.035);
+  --ui-code-active: rgba(255,255,255,.055);
+  --ui-focus-ring: rgba(37,99,235,.18);
+  --ui-danger-focus-ring: rgba(220,38,38,.16);
+  --ui-radius-card: 12px;
+  --ui-radius-control: 9px;
+  --ui-control-height-sm: 34px;
+  --ui-control-height-md: 40px;
+  --ui-control-height-lg: 46px;
+  --ui-control-font-size-sm: 12px;
+  --ui-control-font-size-md: 13px;
+  --ui-control-font-size-lg: 14px;
+  --ui-control-font-weight: var(--font-weight-body);
+  --ui-control-padding-sm: 10px;
+  --ui-control-padding-md: 12px;
+  --ui-control-padding-lg: 14px;
+  --ui-control-disabled-opacity: .52;
+  --ui-shadow-panel: 0 18px 48px rgba(35,56,118,.06);
+  --ui-shadow: var(--ui-shadow-panel);
+  --ui-shadow-hover: 0 16px 36px rgba(37,99,235,.11);
+  --ui-asset-glow-core: rgba(116, 164, 255, .20);
+  --ui-asset-glow-mid: rgba(134, 180, 255, .10);
+  --ui-asset-glow-blur: 26px;
+}
+[data-theme='dark'] {
+  --ui-canvas: #050505;
+  --ui-surface: rgba(12,19,34,.92);
+  --ui-surface-muted: rgba(18,28,48,.84);
+  --ui-surface-raised: #182238;
+  --ui-border: rgba(148,163,184,.16);
+  --ui-border-strong: rgba(96,130,255,.38);
+  --ui-text: #eef4ff;
+  --ui-text-secondary: #cbd8eb;
+  --ui-text-muted: #9eabc2;
+  --ui-action: #3867ff;
+  --ui-action-hover: #4f7bff;
+  --ui-action-contrast: #ffffff;
+  --ui-success: #22c55e;
+  --ui-success-hover: #16a34a;
+  --ui-warning: #f59e0b;
+  --ui-warning-hover: #d97706;
+  --ui-danger: #ef4444;
+  --ui-danger-hover: #dc2626;
+  --ui-code-surface: #282c34;
+  --ui-code-surface-muted: #30343d;
+  --ui-code-border: rgba(171,178,191,.18);
+  --ui-code-text: #abb2bf;
+  --ui-code-muted: #8b93a3;
+  --ui-code-selection: rgba(97,175,239,.24);
+  --ui-code-caret: #d7dae0;
+  --ui-code-keyword: #c678dd;
+  --ui-code-tag: #e06c75;
+  --ui-code-string: #98c379;
+  --ui-code-number: #d19a66;
+  --ui-code-literal: #56b6c2;
+  --ui-code-built-in: #e6c07b;
+  --ui-code-title: #61afef;
+  --ui-code-comment: #6f7787;
+  --ui-code-hover: rgba(255,255,255,.035);
+  --ui-code-active: rgba(255,255,255,.055);
+  --ui-focus-ring: rgba(79,109,245,.28);
+  --ui-danger-focus-ring: rgba(239,68,68,.22);
+  --ui-shadow-panel: 0 18px 48px rgba(0,0,0,.28);
+  --ui-shadow-hover: 0 18px 38px rgba(0,0,0,.34);
+  --ui-asset-glow-core: rgba(61, 111, 235, .23);
+  --ui-asset-glow-mid: rgba(57, 102, 214, .12);
+  --ui-asset-glow-blur: 26px;
+}
+
+/*
+ * 用户端暗色基底。后台与治理端继续使用上方 legacy dark tokens，
+ * 避免用户端视觉升级影响工作台。
+ */
+html[data-theme='dark'][data-theme-scope='site'] {
+  --color-ink-1: #eef4ff;
+  --color-ink-2: #dce7f7;
+  --color-ink-3: #c4d0e3;
+  --color-ink-4: #aebbd0;
+  --color-ink-5: #93a4bd;
+  --color-ink-6: #6f809a;
+
+  --color-bg-body: #030712;
+  --color-bg-card: #0c1322;
+  --color-bg-subtle: #121c30;
+  --color-bg-glass: rgba(12, 19, 34, 0.88);
+
+  --color-border: rgba(148, 163, 184, 0.16);
+  --color-border-muted: rgba(148, 163, 184, 0.10);
+  --color-border-glass: rgba(148, 163, 184, 0.20);
+
+  --bg-grid-color: rgba(148, 163, 184, 0.045);
+  --glow-1-color: radial-gradient(circle, rgba(79, 123, 255, 0.18) 0%, transparent 70%);
+  --glow-2-color: radial-gradient(circle, rgba(167, 139, 250, 0.14) 0%, transparent 70%);
+
+  --shadow-xs: 0 1px 3px rgba(2, 6, 23, 0.24);
+  --shadow-sm: 0 8px 24px rgba(2, 6, 23, 0.26);
+  --shadow-md: 0 14px 34px rgba(2, 6, 23, 0.30);
+  --shadow-lg: 0 22px 52px rgba(2, 6, 23, 0.34);
+  --shadow-xl: 0 30px 70px rgba(2, 6, 23, 0.38);
+
+  --header-bg: var(--ui-solid-surface);
+  --header-border: rgba(148, 163, 184, 0.18);
+
+  --ui-canvas: #030712;
+  --ui-solid-surface: #0c1322;
+  --ui-solid-surface-muted: #121c30;
+  --ui-solid-surface-raised: #18243a;
+  --ui-surface: var(--ui-solid-surface);
+  --ui-surface-muted: var(--ui-solid-surface-muted);
+  --ui-surface-raised: var(--ui-solid-surface-raised);
+  --ui-border: rgba(148, 163, 184, 0.16);
+  --ui-border-strong: rgba(96, 130, 255, 0.42);
+  --ui-text: #eef4ff;
+  --ui-text-secondary: #cbd8eb;
+  --ui-text-muted: #9eabc2;
+  --ui-action: #4f7bff;
+  --ui-action-hover: #6b91ff;
+  --ui-focus-ring: rgba(79, 123, 255, 0.30);
+  --ui-shadow-panel: 0 18px 48px rgba(2, 6, 23, 0.28);
+  --ui-shadow-hover: 0 18px 38px rgba(2, 6, 23, 0.34);
+}

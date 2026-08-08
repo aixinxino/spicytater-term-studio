@@ -1,0 +1,61 @@
+/*
+ * Exception: annotation marks require inline geometry and state-specific emphasis.
+ * Positioning and card visuals are delegated to the shared UiPopover component.
+ */
+.question-hover-anchor {
+  position: relative;
+  display: inline;
+}
+.question-anchor {
+  border-radius: .2em;
+  color: inherit;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background 140ms ease, box-shadow 140ms ease;
+}
+.question-anchor--compose,
+.question-anchor--answered {
+  background: color-mix(in srgb, var(--ui-action) 11%, transparent);
+  box-shadow: 0 0 0 .08em color-mix(in srgb, var(--ui-action) 11%, transparent);
+}
+.question-anchor--waiting {
+  background: color-mix(in srgb, var(--ui-warning) 10%, transparent);
+  box-shadow: 0 0 0 .08em color-mix(in srgb, var(--ui-warning) 10%, transparent);
+}
+.question-anchor--resolved {
+  background: color-mix(in srgb, var(--ui-success) 10%, transparent);
+  box-shadow: 0 0 0 .08em color-mix(in srgb, var(--ui-success) 10%, transparent);
+}
+.question-pin {
+  position: absolute;
+  z-index: 2;
+  top: -.62rem;
+  right: -.58rem;
+  display: grid;
+  width: 1.1rem;
+  height: 1.1rem;
+  place-items: center;
+  padding: 0;
+  border: 2px solid var(--ui-surface);
+  border-radius: 50%;
+  background: var(--ui-action);
+  color: var(--ui-surface);
+  font-size: .56rem;
+  font-weight: 800;
+  line-height: 1;
+  opacity: .68;
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+.question-pin--waiting { background: var(--ui-warning); }
+.question-pin--resolved { background: var(--ui-success); }
+.question-hover-anchor:hover .question-pin,
+.question-pin:focus-visible {
+  opacity: 1;
+  transform: translateY(-1px) scale(1.06);
+}
+@media (prefers-reduced-motion: reduce) {
+  .question-anchor,
+  .question-pin {
+    transition: none;
+  }
+}

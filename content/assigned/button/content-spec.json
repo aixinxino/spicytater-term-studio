@@ -1,0 +1,525 @@
+{
+  "subject": {
+    "title": "按钮 Button",
+    "englishName": "Button",
+    "slug": "button",
+    "audience": "普通人"
+  },
+  "pageGoal": "看懂按钮如何发起一个明确动作，并在处理中、成功或失败时把结果留在动作附近。",
+  "catalogScene": "商品详情页只留一个主要动作，用户一眼知道下一步是加入购物车。",
+  "catalogPreview": {
+    "schemaVersion": 2,
+    "templateKey": "button",
+    "sourceScenarioId": "button-catalog-preview",
+    "visibleLabels": [
+      "按钮 Button",
+      "加入购物车",
+      "已加入购物车 · 1 件"
+    ],
+    "caption": "商品摘要只留一个加入购物车按钮。",
+    "behaviorContract": {
+      "schemaVersion": 2,
+      "sourceScenarioId": "button-catalog-preview",
+      "scene": "商品详情页只留一个主要动作，用户一眼知道下一步是加入购物车。",
+      "promise": "按钮 Button在商品详情页把购物车从 0 件更新为 1 件。",
+      "preview": {
+        "title": "帆布购物袋",
+        "idleStatus": "购物车 0 件",
+        "successStatus": "购物车 1 件",
+        "idleValue": "价格 ¥49 · 购物车 0 件",
+        "successValue": "已加入购物车 · 1 件",
+        "action": "加入购物车",
+        "successAction": "已加入"
+      },
+      "visibleSubject": {
+        "id": "button-catalog-subject",
+        "kind": "term-catalog-card",
+        "label": "按钮 Button"
+      },
+      "control": {
+        "id": "button-catalog-control",
+        "kind": "button",
+        "label": "加入购物车",
+        "interactive": true,
+        "directTrigger": true,
+        "valueSemantic": {
+          "kind": "cart-count",
+          "unit": "件"
+        }
+      },
+      "initialValue": {
+        "value": 0,
+        "semanticKind": "cart-count",
+        "unit": "件",
+        "visible": "购物车 0 件"
+      },
+      "userAction": {
+        "event": "activate:button-catalog-control",
+        "targetId": "button-catalog-control",
+        "description": "加入购物车"
+      },
+      "processingState": {
+        "required": true,
+        "stateId": "processing",
+        "duplicateActivation": "blocked",
+        "disabledControlIds": [
+          "button-catalog-control"
+        ],
+        "visibleEvidence": "按钮 Button进入处理中，购物车数量仍然可见。"
+      },
+      "resultValue": {
+        "value": 1,
+        "semanticKind": "cart-count",
+        "unit": "件",
+        "visible": "购物车 1 件"
+      },
+      "resultMode": "control-value",
+      "visibleResult": {
+        "summary": "购物车 1 件",
+        "value": "购物车 1 件",
+        "valueRef": "resultValue.visible",
+        "effectRefs": [
+          "button-catalog-effect"
+        ]
+      },
+      "observableEffects": [
+        {
+          "id": "button-catalog-effect",
+          "targetId": "button-catalog-control",
+          "property": "cart-count",
+          "from": "购物车 0 件",
+          "to": "购物车 1 件",
+          "visibleEvidence": "购物车数量和按钮附近结果同步更新。",
+          "persistence": "until-reset"
+        }
+      ],
+      "stateModel": {
+        "initial": "idle",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+        "transitions": [
+          {
+            "from": "idle",
+            "event": "activate:button-catalog-control",
+            "to": "processing"
+          },
+          {
+            "from": "processing",
+            "event": "local result",
+            "to": "success"
+          }
+        ]
+      },
+      "failureBehavior": {
+        "trigger": null,
+        "retainedValueRef": "initialValue.value",
+        "visibleEvidence": "目录小案例不展开失败流程。",
+        "recoveryAction": "重新进入目录预览。"
+      },
+      "resetBehavior": {
+        "trigger": "重新进入目录预览",
+        "resultState": "idle",
+        "cleanup": [
+          "清除当前值和结果反馈"
+        ]
+      },
+      "readOnly": false,
+      "notificationBehavior": null,
+      "accessibility": {
+        "name": "按钮 Button目录预览",
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space"
+        ]
+      }
+    }
+  },
+  "heroContract": {
+    "sourceScenarioId": "button-hero",
+    "subject": "帆布购物袋",
+    "mainScene": "商品详情页的加入购物车动作",
+    "teachingPoint": "看懂按钮如何发起一个明确动作，并在处理中、成功或失败时把结果留在动作附近。",
+    "recognitionProof": {
+      "wholeObjectForm": "商品卡片里的商品信息、价格和一条主要动作路径",
+      "structuralAnchors": [
+        "商品信息区",
+        "实体按钮"
+      ],
+      "partRelationships": [
+        "商品信息在上方，按钮紧贴在信息之后作为唯一动作出口"
+      ],
+      "plausibleAlternativeReading": "也可能被误认为只是一个装饰性的标签或链接"
+    },
+    "stateCount": 3,
+    "primaryChanges": [
+      "价格 ¥49 · 购物车 0 件",
+      "正在加入购物车",
+      "已加入购物车 · 1 件"
+    ],
+    "reentry": "共享图标按钮重新播放",
+    "reducedMotion": "直接停在最终结果。"
+  },
+  "sections": [
+    {
+      "id": "button-hero",
+      "role": "hero",
+      "title": "点下按钮后，结果必须看得见",
+      "headingPlan": {
+        "outerTitle": "加入购物车从初始到最终结果",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "看懂按钮如何发起一个明确动作，并在处理中、成功或失败时把结果留在动作附近。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "按钮要在原位置回应这次点击，让用户知道操作已接收，并避免重复点击。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "点下按钮后，结果必须看得见只展示商品详情页的加入购物车动作中的一个清楚例子。",
+      "demoKind": "narrative",
+      "visibleCopy": {
+        "labels": [
+          "按钮 Button",
+          "加入购物车"
+        ],
+        "states": [
+          "初始",
+          "处理中",
+          "完成"
+        ],
+        "feedback": [
+          "点击后会把这件商品加入购物车。",
+          "操作完成，可以继续浏览商品。"
+        ]
+      },
+      "effectLogic": {
+        "playback": "hero-autoplay-on-visible",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+        "primaryChanges": [
+          "价格 ¥49 · 购物车 0 件",
+          "正在加入购物车",
+          "已加入购物车 · 1 件"
+        ],
+        "completion": "hold-final",
+        "reentry": "shared-icon-replay",
+        "reducedMotion": "直接保留最终可见结果，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "button-confusion",
+      "role": "confusion",
+      "title": "按钮 Button和输入框 Input，什么时候不能互换？",
+      "headingPlan": {
+        "outerTitle": "按钮 Button与相邻控件的职责分界",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "按钮 Button的身份来自它接收的值、执行的动作和最终结果，不是来自颜色或圆角。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "先看用户是在商品详情页的加入购物车动作中填写、选择、移动还是执行动作：[[输入框 Input|input]] ≠ [[链接 Link|link]]，外观相似也不代表职责相同。"
+        },
+        {
+          "type": "bullet",
+          "text": "如果用户要完成加入购物车，页面必须把触发方式和结果说清楚。"
+        },
+        {
+          "type": "bullet",
+          "text": "在商品详情页的加入购物车动作里，只在加入购物车附近保留当前任务的状态和反馈。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "按钮 Button和输入框 Input，什么时候不能互换？只展示商品详情页的加入购物车动作中的一个清楚例子。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "按钮 Button",
+          "输入框 Input",
+          "链接 Link"
+        ],
+        "states": [],
+        "feedback": [
+          "先判断职责，再选择组件"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "button-anatomy",
+      "role": "anatomy",
+      "title": "按钮 Button由哪些真实部分组成？",
+      "headingPlan": {
+        "outerTitle": "按钮 Button在真实 DOM 中的组成",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "按钮 Button的组成应该能在真实 DOM 中找到对应目标，说明、控件、值和反馈各自有清楚职责。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "看商品详情页的加入购物车动作里的真实界面：每个标注都对应一个页面部件，不用图片坐标猜位置。"
+        },
+        {
+          "type": "bullet",
+          "text": "结构预览保持只读；这里重点看商品信息、价格、动作按钮和局部结果如何组成当前界面。"
+        },
+        {
+          "type": "bullet",
+          "text": "商品卡片本体只做静态结构展示，编号和说明行负责定位对应部件。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "按钮 Button由哪些真实部分组成？只展示商品详情页的加入购物车动作中的一个清楚例子。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "商品视觉",
+          "商品标题",
+          "商品信息",
+          "动作按钮",
+          "局部结果"
+        ],
+        "states": [
+          "静态结构",
+          "定位部件"
+        ],
+        "feedback": [
+          "标注跟随真实 DOM"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      }
+    },
+    {
+      "id": "button-variants",
+      "role": "variants",
+      "title": "按钮 Button有哪些组件级变体？",
+      "headingPlan": {
+        "outerTitle": "按钮 Button自身状态的最小对照",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Variants 只描述组件本身的视觉、语义和局部状态，不带入保存订单或网络结果。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "按钮 Button的变体只回答“它当前是什么状态、适合承载什么含义”，不扩展成业务流程。"
+        },
+        {
+          "type": "bullet",
+          "text": "每张卡只放一个Button代表性展示，说明视觉和语义用途。"
+        },
+        {
+          "type": "bullet",
+          "text": "按钮 Button的业务成功、失败和网络反馈放到 Behavior Scenario。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "按钮 Button有哪些组件级变体？只展示商品详情页的加入购物车动作中的一个清楚例子。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "主要按钮",
+          "次要按钮",
+          "文字按钮",
+          "危险按钮",
+          "处理中与禁用"
+        ],
+        "states": [],
+        "feedback": [
+          "组件级展示，不混入业务结果"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "button-behavior-scenarios",
+      "role": "behavior-scenarios",
+      "title": "按钮 Button放进真实场景后怎样回应？",
+      "headingPlan": {
+        "outerTitle": "按钮 Button动作后的局部反馈",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Behavior Scenario 只模拟一个真实业务外壳、一个主要动作和一个局部反馈，不做完整产品流程。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "每个场景都围绕商品详情页的加入购物车动作中的一个主要动作：先看到处理中，再看到成功、异常或可以重试的结果。"
+        },
+        {
+          "type": "bullet",
+          "text": "独立场景：登录提交后，按钮怎样回应？；删除确认只处理这一个主要动作；保存资料后，结果要留在按钮旁。"
+        },
+        {
+          "type": "bullet",
+          "text": "本地模拟按钮 Button的结果，重新进入会清理当前反馈并回到初始状态。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "按钮 Button放进真实场景后怎样回应？只展示商品详情页的加入购物车动作中的一个清楚例子。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "登录提交后，按钮怎样回应？",
+          "删除确认只处理这一个主要动作",
+          "保存资料后，结果要留在按钮旁"
+        ],
+        "states": [
+          "可操作",
+          "处理中",
+          "完成或失败"
+        ],
+        "feedback": [
+          "主要动作有真实反馈",
+          "结果可重置"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "idle",
+          "processing",
+          "success-or-failure"
+        ],
+        "primaryChanges": [
+          "主要动作进入处理中",
+          "局部反馈和最终结果可见"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留反馈顺序，不播放装饰性位移。"
+      }
+    },
+    {
+      "id": "button-usage-scenarios",
+      "role": "usage-scenarios",
+      "title": "按钮 Button什么时候用、什么时候不用？",
+      "headingPlan": {
+        "outerTitle": "按钮 Button使用判断的小案例",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Usage Scenario 只在存在真实使用判断时出现，用一张小案例说明何时使用、何时换成别的组件以及如何避免误用。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "什么时候用？看用户是否真的需要加入购物车来完成商品详情页的加入购物车动作。"
+        },
+        {
+          "type": "bullet",
+          "text": "案例：页面只有一个最重要动作；辅助动作需要保留退出路径；高风险动作要把后果说出来。"
+        },
+        {
+          "type": "bullet",
+          "text": "怎么用？让按钮 Button适合的变体和结果靠近当前动作，避免堆叠重复的可用/不可用清单。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "按钮 Button什么时候用、什么时候不用？只展示商品详情页的加入购物车动作中的一个清楚例子。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "页面只有一个最重要动作",
+          "辅助动作需要保留退出路径",
+          "高风险动作要把后果说出来"
+        ],
+        "states": [],
+        "feedback": [
+          "每个判断配一个小案例"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "button-agent-brief",
+      "role": "agent-brief",
+      "title": "怎样把按钮 Button需求交给 Agent？",
+      "headingPlan": {
+        "outerTitle": "按钮 Button实现时必须说清的边界",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "给 Agent 说清楚组件职责、真实动作、状态变化和最终结果，就能生成可验证的实现。",
+      "body": [
+        {
+          "type": "quote",
+          "text": "请使用共享 Button 组件实现商品详情页的加入购物车动作：按钮把用户的主动动作、处理中反馈和最终结果连在一起；保留真实值、处理中反馈和最终结果，失败时保留可重试入口。不要用 iframe、手写控件外观或硬编码颜色。",
+          "attrs": {
+            "variant": "agent-prompt"
+          }
+        }
+      ],
+      "callout": null,
+      "demoPurpose": null,
+      "demoKind": "none",
+      "visibleCopy": null,
+      "effectLogic": null
+    }
+  ],
+  "agentRequest": "请使用共享 Button 组件实现商品详情页的加入购物车动作：按钮把用户的主动动作、处理中反馈和最终结果连在一起；保留真实值、处理中反馈和最终结果，失败时保留可重试入口。不要用 iframe、手写控件外观或硬编码颜色。",
+  "acceptance": [
+    "按钮 Button的基础节点和可选节点按真实能力生成。",
+    "Hero 使用共享 Vue 组件并保留最终结果。",
+    "Anatomy 的标注来自真实 DOM，扩展节点不混入无关业务流程。",
+    "响应式宽度下没有空白占位或横向裁切。"
+  ],
+  "questions": [
+    {
+      "question": "按钮 Button最主要解决什么问题？",
+      "options": [
+        "看懂按钮如何发起一个明确动作，并在处理中、成功或失败时把结果留在动作附近。",
+        "只改变颜色，不保存任何事实",
+        "替代所有其他页面结构"
+      ],
+      "answer": "看懂按钮如何发起一个明确动作，并在处理中、成功或失败时把结果留在动作附近。",
+      "explanation": "组件职责来自真实值、动作和结果。"
+    },
+    {
+      "question": "处理中时最合理的行为是什么？",
+      "options": [
+        "保留当前内容并暂时阻止重复操作",
+        "立即显示成功并清空字段",
+        "隐藏所有反馈"
+      ],
+      "answer": "保留当前内容并暂时阻止重复操作",
+      "explanation": "处理中表示动作已收到，结果还没有最终确定。"
+    },
+    {
+      "question": "给 Agent 的需求应该包含什么？",
+      "options": [
+        "组件职责、真实动作、状态变化和最终结果",
+        "只说优化一下",
+        "只给颜色和圆角"
+      ],
+      "answer": "组件职责、真实动作、状态变化和最终结果",
+      "explanation": "可执行需求必须能被实现和验收。"
+    }
+  ],
+  "takeaway": null,
+  "groupDecisions": {
+    "variants": {
+      "applicable": true,
+      "reason": "本词条有可从真实控件上识别的组件级呈现或状态差异，已配置静态变体组。"
+    },
+    "usageScenarios": {
+      "applicable": true,
+      "reason": "本词条存在明确的适用与不适用边界，已配置两个短案例和可见预览。"
+    }
+  }
+}

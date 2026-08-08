@@ -1,0 +1,481 @@
+{
+  "subject": {
+    "title": "链接 Link",
+    "englishName": "Link",
+    "slug": "link",
+    "audience": "普通人"
+  },
+  "pageGoal": "看懂链接是通往另一个位置或资源的入口，并能让文字、目标、焦点和到达结果彼此对应。",
+  "catalogScene": "用户在订单列表里点一个入口，就能进入对应的订单详情页。",
+  "catalogPreview": {
+    "schemaVersion": 2,
+    "templateKey": "link",
+    "sourceScenarioId": "link-catalog-preview",
+    "visibleLabels": [
+      "链接 Link",
+      "订单详情",
+      "订单详情已打开"
+    ],
+    "caption": "订单行只有一个查看详情的跳转入口。",
+    "behaviorContract": {
+      "schemaVersion": 2,
+      "sourceScenarioId": "link-catalog-preview",
+      "scene": "用户在订单列表里点一个入口，就能进入对应的订单详情页。",
+      "promise": "链接 Link在订单列表中把用户带到订单详情页。",
+      "preview": {
+        "title": "订单 #2048",
+        "idleStatus": "待发货",
+        "processingStatus": "处理中",
+        "successStatus": "已打开",
+        "idleValue": "订单列表 · 待发货",
+        "processingValue": "正在打开订单详情页",
+        "successValue": "订单详情已打开",
+        "destination": "订单详情页",
+        "action": "查看订单详情",
+        "processingAction": "打开中…",
+        "successAction": "订单详情已打开"
+      },
+      "visibleSubject": {
+        "id": "link-catalog-subject",
+        "kind": "term-catalog-card",
+        "label": "链接 Link"
+      },
+      "control": {
+        "id": "link-catalog-control",
+        "kind": "link",
+        "label": "查看订单详情",
+        "interactive": true,
+        "directTrigger": true,
+        "valueSemantic": {
+          "kind": "destination",
+          "unit": "页面"
+        }
+      },
+      "initialValue": {
+        "value": "订单列表",
+        "semanticKind": "destination",
+        "unit": "页面",
+        "visible": "当前在订单列表"
+      },
+      "userAction": {
+        "event": "activate:link-catalog-control",
+        "targetId": "link-catalog-control",
+        "description": "查看订单详情"
+      },
+      "processingState": {
+        "required": true,
+        "stateId": "processing",
+        "duplicateActivation": "blocked",
+        "disabledControlIds": [
+          "link-catalog-control"
+        ],
+        "visibleEvidence": "链接 Link进入处理中，当前入口仍然可见。"
+      },
+      "resultValue": {
+        "value": "订单详情页",
+        "semanticKind": "destination",
+        "unit": "页面",
+        "visible": "订单详情已打开"
+      },
+      "resultMode": "control-value",
+      "visibleResult": {
+        "summary": "订单详情已打开",
+        "value": "订单详情已打开",
+        "valueRef": "resultValue.visible",
+        "effectRefs": [
+          "link-catalog-effect"
+        ]
+      },
+      "observableEffects": [
+        {
+          "id": "link-catalog-effect",
+          "targetId": "link-catalog-control",
+          "property": "destination",
+          "from": "订单列表",
+          "to": "订单详情页",
+          "visibleEvidence": "链接文字和到达位置保持一致。",
+          "persistence": "until-reset"
+        }
+      ],
+      "stateModel": {
+        "initial": "idle",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+        "transitions": [
+          {
+            "from": "idle",
+            "event": "activate:link-catalog-control",
+            "to": "processing"
+          },
+          {
+            "from": "processing",
+            "event": "local result",
+            "to": "success"
+          }
+        ]
+      },
+      "failureBehavior": {
+        "trigger": null,
+        "retainedValueRef": "initialValue.value",
+        "visibleEvidence": "目录小案例不展开失败流程。",
+        "recoveryAction": "重新进入目录预览。"
+      },
+      "resetBehavior": {
+        "trigger": "重新进入目录预览",
+        "resultState": "idle",
+        "cleanup": [
+          "清除到达位置和结果反馈"
+        ]
+      },
+      "readOnly": false,
+      "notificationBehavior": null,
+      "accessibility": {
+        "name": "链接 Link目录预览",
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space"
+        ]
+      }
+    }
+  },
+  "heroContract": {
+    "sourceScenarioId": "link-hero",
+    "subject": "订单详情入口",
+    "mainScene": "订单列表进入订单详情",
+    "teachingPoint": "看懂链接是通往另一个位置或资源的入口，并能让文字、目标、焦点和到达结果彼此对应。",
+    "recognitionProof": {
+      "wholeObjectForm": "订单列表中的订单文本入口和到达详情的目标区域",
+      "structuralAnchors": [
+        "可点击文字",
+        "目标位置"
+      ],
+      "partRelationships": [
+        "文字入口位于订单摘要中，点击后把位置带到对应详情区域"
+      ],
+      "plausibleAlternativeReading": "也可能被误认为是执行保存或删除的按钮"
+    },
+    "stateCount": 3,
+    "primaryChanges": [
+      "订单 #2048 · 待发货",
+      "正在打开订单详情",
+      "订单详情已打开"
+    ],
+    "reentry": "共享图标按钮重新播放",
+    "reducedMotion": "直接停在最终结果。"
+  },
+  "sections": [
+    {
+      "id": "link-hero",
+      "role": "hero",
+      "title": "点击一段文字，页面会带你去哪里？",
+      "headingPlan": {
+        "outerTitle": "订单详情从初始到最终结果",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "看懂链接是通往另一个位置或资源的入口，并能让文字、目标、焦点和到达结果彼此对应。",
+      "body": [],
+      "callout": null,
+      "demoPurpose": "点击一段文字，页面会带你去哪里？只展示订单列表进入订单详情中的一个清楚例子。",
+      "demoKind": "narrative",
+      "visibleCopy": {
+        "labels": [
+          "链接 Link",
+          "订单详情"
+        ],
+        "states": [
+          "初始",
+          "处理中",
+          "完成"
+        ],
+        "feedback": [
+          "文字应该告诉用户目标位置。",
+          "目标位置和当前入口保持一致。"
+        ]
+      },
+      "effectLogic": {
+        "playback": "hero-autoplay-on-visible",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+        "primaryChanges": [
+          "订单 #2048 · 待发货",
+          "正在打开订单详情",
+          "订单详情已打开"
+        ],
+        "completion": "hold-final",
+        "reentry": "shared-icon-replay",
+        "reducedMotion": "直接保留最终可见结果，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "link-confusion",
+      "role": "confusion",
+      "title": "链接 Link和按钮 Button，什么时候不能互换？",
+      "headingPlan": {
+        "outerTitle": "链接 Link与相邻控件的职责分界",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "链接 Link的身份来自它接收的值、执行的动作和最终结果，不是来自颜色或圆角。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "先看用户是在订单列表进入订单详情中填写、选择、移动还是执行动作：按钮 Button ≠ [[导航结构 HTML|html]]，外观相似也不代表职责相同。"
+        },
+        {
+          "type": "bullet",
+          "text": "如果用户要完成查看订单详情，页面必须把触发方式和结果说清楚。"
+        },
+        {
+          "type": "bullet",
+          "text": "在订单列表进入订单详情里，只在订单详情附近保留当前任务的状态和反馈。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "链接 Link和按钮 Button，什么时候不能互换？只展示订单列表进入订单详情中的一个清楚例子。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "链接 Link",
+          "按钮 Button",
+          "导航结构 HTML"
+        ],
+        "states": [],
+        "feedback": [
+          "先判断职责，再选择组件"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "link-anatomy",
+      "role": "anatomy",
+      "title": "链接 Link由哪些真实部分组成？",
+      "headingPlan": {
+        "outerTitle": "链接 Link在真实 DOM 中的组成",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "链接 Link的组成应该能在真实 DOM 中找到对应目标，说明、控件、值和反馈各自有清楚职责。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "看订单列表进入订单详情里的真实界面：每个标注都对应一个页面部件，不用图片坐标猜位置。"
+        },
+        {
+          "type": "bullet",
+          "text": "结构预览保持只读；这里重点看链接文字、目标地址、焦点和到达反馈如何组成一个可到达的入口。"
+        },
+        {
+          "type": "bullet",
+          "text": "链接本体只做静态结构展示，编号和说明行负责定位对应部件。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "链接 Link由哪些真实部分组成？只展示订单列表进入订单详情中的一个清楚例子。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "链接文字",
+          "目标地址",
+          "焦点状态",
+          "到达位置",
+          "到达反馈"
+        ],
+        "states": [
+          "静态结构",
+          "定位部件"
+        ],
+        "feedback": [
+          "标注跟随真实 DOM"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      }
+    },
+    {
+      "id": "link-behavior-scenarios",
+      "role": "behavior-scenarios",
+      "title": "链接 Link放进真实场景后怎样回应？",
+      "headingPlan": {
+        "outerTitle": "链接 Link动作后的局部反馈",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Behavior Scenario 只模拟一个真实业务外壳、一个主要动作和一个局部反馈，不做完整产品流程。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "每个场景都围绕订单列表进入订单详情中的一个主要动作：先看到处理中，再看到成功、异常或可以重试的结果。"
+        },
+        {
+          "type": "bullet",
+          "text": "独立场景：点击“查看订单详情”，位置如何变化？。"
+        },
+        {
+          "type": "bullet",
+          "text": "本地模拟链接 Link的结果，重新进入会清理当前反馈并回到初始状态。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "链接 Link放进真实场景后怎样回应？只展示订单列表进入订单详情中的一个清楚例子。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "点击“查看订单详情”，位置如何变化？"
+        ],
+        "states": [
+          "可操作",
+          "处理中",
+          "完成或失败"
+        ],
+        "feedback": [
+          "主要动作有真实反馈",
+          "结果可重置"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "idle",
+          "processing",
+          "success-or-failure"
+        ],
+        "primaryChanges": [
+          "主要动作进入处理中",
+          "局部反馈和最终结果可见"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留反馈顺序，不播放装饰性位移。"
+      }
+    },
+    {
+      "id": "link-usage-scenarios",
+      "role": "usage-scenarios",
+      "title": "链接 Link什么时候用、什么时候不用？",
+      "headingPlan": {
+        "outerTitle": "链接 Link使用判断的小案例",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Usage Scenario 只在存在真实使用判断时出现，用一张小案例说明何时使用、何时换成别的组件以及如何避免误用。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "什么时候用？看用户是否真的需要订单详情来完成订单列表进入订单详情。"
+        },
+        {
+          "type": "bullet",
+          "text": "案例：页面之间需要移动；离开当前站点前说明去向；用户要保存或删除时换组件。"
+        },
+        {
+          "type": "bullet",
+          "text": "怎么用？让链接 Link适合的变体和结果靠近当前动作，避免堆叠重复的可用/不可用清单。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "链接 Link什么时候用、什么时候不用？只展示订单列表进入订单详情中的一个清楚例子。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "页面之间需要移动",
+          "离开当前站点前说明去向",
+          "用户要保存或删除时换组件"
+        ],
+        "states": [],
+        "feedback": [
+          "每个判断配一个小案例"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "link-agent-brief",
+      "role": "agent-brief",
+      "title": "怎样把链接 Link需求交给 Agent？",
+      "headingPlan": {
+        "outerTitle": "链接 Link实现时必须说清的边界",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "给 Agent 说清楚组件职责、真实动作、状态变化和最终结果，就能生成可验证的实现。",
+      "body": [
+        {
+          "type": "quote",
+          "text": "请使用共享 Link 组件实现订单列表进入订单详情：Link 负责位置之间的移动，不替代保存、提交或删除这类主动动作；保留真实目标、处理中反馈和最终到达结果，失败时保留可重试入口。不要用 iframe、手写控件外观或硬编码颜色。",
+          "attrs": {
+            "variant": "agent-prompt"
+          }
+        }
+      ],
+      "callout": null,
+      "demoPurpose": null,
+      "demoKind": "none",
+      "visibleCopy": null,
+      "effectLogic": null
+    }
+  ],
+  "agentRequest": "请使用共享 Link 组件实现订单列表进入订单详情：Link 负责位置之间的移动，不替代保存、提交或删除这类主动动作；保留真实目标、处理中反馈和最终到达结果，失败时保留可重试入口。不要用 iframe、手写控件外观或硬编码颜色。",
+  "acceptance": [
+    "链接 Link的基础节点和可选节点按真实能力生成。",
+    "Hero 使用共享 Vue 组件并保留最终结果。",
+    "Anatomy 的标注来自真实 DOM，扩展节点不混入无关业务流程。",
+    "响应式宽度下没有空白占位或横向裁切。"
+  ],
+  "questions": [
+    {
+      "question": "链接 Link最主要解决什么问题？",
+      "options": [
+        "看懂链接是通往另一个位置或资源的入口，并能让文字、目标、焦点和到达结果彼此对应。",
+        "只改变颜色，不保存任何事实",
+        "替代所有其他页面结构"
+      ],
+      "answer": "看懂链接是通往另一个位置或资源的入口，并能让文字、目标、焦点和到达结果彼此对应。",
+      "explanation": "组件职责来自真实值、动作和结果。"
+    },
+    {
+      "question": "处理中时最合理的行为是什么？",
+      "options": [
+        "保留当前内容并暂时阻止重复操作",
+        "立即显示成功并清空字段",
+        "隐藏所有反馈"
+      ],
+      "answer": "保留当前内容并暂时阻止重复操作",
+      "explanation": "处理中表示动作已收到，结果还没有最终确定。"
+    },
+    {
+      "question": "给 Agent 的需求应该包含什么？",
+      "options": [
+        "组件职责、真实动作、状态变化和最终结果",
+        "只说优化一下",
+        "只给颜色和圆角"
+      ],
+      "answer": "组件职责、真实动作、状态变化和最终结果",
+      "explanation": "可执行需求必须能被实现和验收。"
+    }
+  ],
+  "takeaway": null,
+  "groupDecisions": {
+    "variants": {
+      "applicable": false,
+      "reason": "站内、外部和当前页描述的是目标或导航上下文，不是 Link 本体稳定且互斥的组件级变体；相关判断放进使用场景。"
+    },
+    "usageScenarios": {
+      "applicable": true,
+      "reason": "本词条存在明确的适用与不适用边界，已配置两个短案例和可见预览。"
+    }
+  }
+}

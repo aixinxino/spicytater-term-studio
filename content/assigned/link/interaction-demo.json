@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 3,
+  "slug": "link",
+  "subject": {
+    "title": "链接 Link",
+    "englishName": "Link",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "behavior-scenarios",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "link-anatomy",
+    "link-behavior-scenarios",
+    "link-usage-scenarios"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "link-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "link",
+        "label": "订单详情",
+        "placeholder": "输入内容"
+      },
+      "parts": [
+        {
+          "key": "label",
+          "dataAnatomyPart": "label",
+          "number": 1,
+          "title": "链接文字",
+          "english": "label",
+          "description": "可点击文字告诉用户要去哪里，例如“查看详情”。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"label\"]"
+        },
+        {
+          "key": "target",
+          "dataAnatomyPart": "target",
+          "number": 2,
+          "title": "目标地址",
+          "english": "target",
+          "description": "href 把链接文字绑定到订单详情这一目标位置。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"target\"]"
+        },
+        {
+          "key": "focus",
+          "dataAnatomyPart": "focus",
+          "number": 3,
+          "title": "焦点状态",
+          "english": "focus",
+          "description": "键盘焦点让用户知道当前链接可以用 Enter 打开。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"focus\"]"
+        },
+        {
+          "key": "destination",
+          "dataAnatomyPart": "destination",
+          "number": 4,
+          "title": "到达位置",
+          "english": "destination",
+          "description": "到达位置是点击后真正进入的页面或资源。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"destination\"]"
+        },
+        {
+          "key": "feedback",
+          "dataAnatomyPart": "feedback",
+          "number": 5,
+          "title": "到达反馈",
+          "english": "feedback",
+          "description": "标题或位置变化让用户确认目标已经打开。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"feedback\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；组件展示本身不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "link-anatomy"
+    },
+    "behavior-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "behavior-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "链接 Link · 短交互",
+      "title": "链接 Link在真实场景中的局部反馈",
+      "description": "每个场景只有一个主要动作，结果可以重新进入。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留状态顺序和结果，不播放装饰性移动。"
+      },
+      "scenarios": [
+        {
+          "id": "link-open-details",
+          "sourceScenarioId": "link-behavior-link-open-details",
+          "eyebrow": "场景 1 · 进入详情",
+          "title": "点击“查看订单详情”，位置如何变化？",
+          "shell": {
+            "mode": "surface",
+            "kind": "订单列表链接",
+            "title": "订单 #2048 · 待发货",
+            "detail": "文字链接把用户带到订单详情，不承担保存或删除动作。"
+          },
+          "action": {
+            "kind": "link",
+            "label": "查看订单详情",
+            "processingLabel": "打开中…",
+            "successLabel": "订单详情已打开",
+            "retryLabel": "重新打开",
+            "icon": "arrow-right"
+          },
+          "notificationMode": "shared-message-host",
+          "outcome": "success",
+          "durationMs": 680,
+          "feedback": {
+            "idle": "链接指向订单详情。",
+            "processing": "正在打开订单详情，暂时不能重复点击。",
+            "success": "订单详情已经打开，当前位置和入口保持一致。",
+            "failure": "目标没有打开，当前入口保留，可以重新尝试。"
+          },
+          "result": "结果：订单详情页已打开",
+          "resetLabel": "重新演示"
+        }
+      ],
+      "id": "link-behavior-scenarios",
+      "role": "behavior-scenarios"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "usage-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "链接 Link · 使用判断",
+      "title": "链接 Link什么时候用？",
+      "description": "每个判断配一张小案例，不堆叠重复说明。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "link-usage-1",
+          "sourceScenarioId": "link-usage-1",
+          "judgment": "use",
+          "title": "页面之间需要移动",
+          "summary": "点击订单列表里的“查看详情”进入订单详情，结果是位置变化。",
+          "preview": {
+            "kind": "link",
+            "eyebrow": "链接 Link小案例",
+            "title": "页面之间需要移动",
+            "detail": "点击订单列表里的“查看详情”进入订单详情，结果是位置变化。",
+            "linkLabel": "查看订单详情",
+            "href": "#link-usage-1-destination",
+            "external": false,
+            "current": false
+          }
+        },
+        {
+          "id": "link-usage-2",
+          "sourceScenarioId": "link-usage-2",
+          "judgment": "use",
+          "title": "离开当前站点前说明去向",
+          "summary": "点击官方文档前用外部标记告诉用户会打开另一个网站。",
+          "preview": {
+            "kind": "link",
+            "eyebrow": "链接 Link小案例",
+            "title": "离开当前站点前说明去向",
+            "detail": "点击官方文档前用外部标记告诉用户会打开另一个网站。",
+            "linkLabel": "查看官方文档",
+            "href": "#link-usage-2-destination",
+            "external": true,
+            "current": false
+          }
+        },
+        {
+          "id": "link-usage-3",
+          "sourceScenarioId": "link-usage-3",
+          "judgment": "avoid",
+          "title": "用户要保存或删除时换组件",
+          "summary": "如果动作是保存、提交或删除，就用 Button，让动作职责更明确。",
+          "preview": {
+            "kind": "button",
+            "eyebrow": "链接 Link小案例",
+            "title": "用户要保存或删除时换组件",
+            "detail": "如果动作是保存、提交或删除，就用 Button，让动作职责更明确。",
+            "buttonLabel": "保存订单",
+            "buttonIcon": "save",
+            "buttonVariant": "primary",
+            "buttonResult": "Button 负责保存、提交或删除等主动动作。"
+          }
+        }
+      ],
+      "id": "link-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "nodeId": "button-hero-demo",
+  "renderMode": "configured-demo",
+  "engineKey": "configured-demo",
+  "templateKey": "concept-hero",
+  "playbackMode": "hero-autoplay",
+  "canvasLayout": "subject-fill",
+  "eyebrow": "",
+  "title": "点下按钮后，结果必须看得见",
+  "heroStoryboard": "进入商品详情页的加入购物车动作后，先展示价格 ¥49 · 购物车 0 件，再进入正在加入购物车，最后停在已加入购物车 · 1 件。",
+  "conceptHero": {
+    "kind": "button",
+    "subjectLabel": "帆布购物袋",
+    "sceneLabel": "商品详情 · 购物车 0 件",
+    "title": "点下按钮后，结果必须看得见",
+    "description": "按钮把用户的主动动作、处理中反馈和最终结果连在一起。",
+    "controlLabel": "加入购物车",
+    "idleValue": "价格 ¥49 · 购物车 0 件",
+    "processingValue": "正在加入购物车",
+    "successValue": "已加入购物车 · 1 件",
+    "resultIdle": "点击后会把这件商品加入购物车。",
+    "resultProcessing": "正在加入，请稍候。",
+    "resultSuccess": "操作完成，可以继续浏览商品。",
+    "action": "加入购物车",
+    "processingAction": "正在加入…",
+    "successAction": "已加入",
+    "sceneType": "button-action",
+    "sourceScenarioId": "button-hero",
+    "autoplay": true
+  }
+}

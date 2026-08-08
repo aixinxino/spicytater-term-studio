@@ -1,0 +1,495 @@
+{
+  "subject": {
+    "title": "前端 Frontend",
+    "englishName": "Frontend",
+    "slug": "frontend",
+    "audience": "普通人"
+  },
+  "pageGoal": "看懂前端负责把页面结构、样式、交互和接口结果组织成用户正在使用的界面。",
+  "catalogScene": "用户点保存后，页面把请求送到后端，再把最新结果显示回来。",
+  "catalogPreview": {
+    "schemaVersion": 2,
+    "templateKey": "frontend",
+    "availableRoles": [
+      "behavior-scenarios"
+    ],
+    "sourceScenarioId": "frontend-catalog-preview",
+    "visibleLabels": [
+      "前端 Frontend",
+      "页面职责",
+      "页面已显示最新昵称"
+    ],
+    "caption": "保存按钮经过请求链后回显最新昵称。",
+    "behaviorContract": {
+      "schemaVersion": 2,
+      "sourceScenarioId": "frontend-catalog-preview",
+      "scene": "用户点保存后，页面把请求送到后端，再把最新结果显示回来。",
+      "promise": "点击“保存昵称”后，个人资料页在浏览器中显示保存中的局部反馈，并把最新昵称留在页面上。",
+      "visibleSubject": {
+        "id": "frontend-catalog-subject",
+        "kind": "term-catalog-card",
+        "label": "前端 Frontend"
+      },
+      "control": {
+        "id": "frontend-catalog-control",
+        "kind": "button",
+        "label": "保存昵称",
+        "interactive": true,
+        "directTrigger": true,
+        "valueSemantic": {
+          "kind": "state",
+          "unit": ""
+        }
+      },
+      "initialValue": {
+        "value": "idle",
+        "semanticKind": "state",
+        "unit": "",
+        "visible": "昵称尚未保存"
+      },
+      "userAction": {
+        "event": "activate:frontend-catalog-control",
+        "targetId": "frontend-catalog-control",
+        "description": "保存昵称"
+      },
+      "processingState": {
+        "required": true,
+        "stateId": "processing",
+        "duplicateActivation": "blocked",
+        "disabledControlIds": [
+          "frontend-catalog-control"
+        ],
+        "visibleEvidence": "页面保留输入值，并在按钮附近显示保存中的反馈。"
+      },
+      "resultValue": {
+        "value": "success",
+        "semanticKind": "state",
+        "unit": "",
+        "visible": "昵称已显示在页面"
+      },
+      "resultMode": "subject-effect",
+      "visibleResult": {
+        "summary": "昵称已显示在页面",
+        "value": "昵称已显示在页面",
+        "valueRef": "resultValue.visible",
+        "effectRefs": [
+          "frontend-catalog-effect"
+        ]
+      },
+      "observableEffects": [
+        {
+          "id": "frontend-catalog-effect",
+          "targetId": "frontend-catalog-subject",
+          "property": "displayedValue",
+          "from": "昵称尚未保存",
+          "to": "昵称已显示在页面",
+          "visibleEvidence": "资料页中的昵称和按钮附近结果同步更新。",
+          "persistence": "until-reset"
+        }
+      ],
+      "stateModel": {
+        "initial": "idle",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+        "transitions": [
+          {
+            "from": "idle",
+            "event": "activate:frontend-catalog-control",
+            "to": "processing"
+          },
+          {
+            "from": "processing",
+            "event": "local result",
+            "to": "success"
+          }
+        ]
+      },
+      "failureBehavior": {
+        "trigger": null,
+        "retainedValueRef": "initialValue.value",
+        "visibleEvidence": "目录小案例不展开失败流程。",
+        "recoveryAction": "重新进入目录预览。"
+      },
+      "resetBehavior": {
+        "trigger": "重新进入目录预览",
+        "resultState": "idle",
+        "cleanup": [
+          "清除当前值和结果反馈"
+        ]
+      },
+      "readOnly": false,
+      "notificationBehavior": null,
+      "accessibility": {
+        "name": "前端 Frontend目录预览",
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space"
+        ]
+      },
+      "preview": {
+        "title": "个人资料",
+        "domain": "profile.example.com",
+        "inputLabel": "昵称",
+        "placeholder": "例如：阿宁",
+        "action": "保存昵称",
+        "successAction": "已保存昵称",
+        "idleMessage": "尚未保存，输入后点击按钮。",
+        "successMessage": "页面已保存："
+      }
+    }
+  },
+  "heroContract": {
+    "sourceScenarioId": "frontend-hero",
+    "subject": "个人资料页",
+    "mainScene": "个人资料页的一次保存更新",
+    "teachingPoint": "看懂前端负责把页面结构、样式、交互和接口结果组织成用户正在使用的界面。",
+    "recognitionProof": {
+      "wholeObjectForm": "浏览器页面、前端请求、后端处理和数据结果组成的一条界面链",
+      "structuralAnchors": [
+        "浏览器界面",
+        "页面结果"
+      ],
+      "partRelationships": [
+        "用户动作从浏览器发出，经过请求和处理后回到页面结果"
+      ],
+      "plausibleAlternativeReading": "也可能被误认为只等同于页面上的 HTML/CSS"
+    },
+    "stateCount": 3,
+    "primaryChanges": [
+      "展示资料、接收输入、反馈结果",
+      "正在提交资料更新",
+      "页面已显示最新昵称"
+    ],
+    "reentry": "共享图标按钮重新播放",
+    "reducedMotion": "直接停在最终结果。"
+  },
+  "sections": [
+    {
+      "id": "frontend-hero",
+      "role": "hero",
+      "title": "一次保存，前端负责哪一段？",
+      "headingPlan": {
+        "outerTitle": "页面职责从初始到最终结果",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "看懂前端负责把页面结构、样式、交互和接口结果组织成用户正在使用的界面。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "个人资料页的一次保存更新里，Frontend 是用户看到和操作的那一层，负责把结构、输入、反馈与后端结果接起来。"
+        },
+        {
+          "type": "bullet",
+          "text": "开始时：展示资料、接收输入、反馈结果。"
+        },
+        {
+          "type": "bullet",
+          "text": "完成后：页面已显示最新昵称，结果留在当前场景。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "一次保存，前端负责哪一段？只展示个人资料页的一次保存更新中的一个清楚例子。",
+      "demoKind": "narrative",
+      "visibleCopy": {
+        "labels": [
+          "前端 Frontend",
+          "页面职责"
+        ],
+        "states": [
+          "初始",
+          "处理中",
+          "完成"
+        ],
+        "feedback": [
+          "先看浏览器中的页面和操作。",
+          "前端把结果呈现在用户面前。"
+        ]
+      },
+      "effectLogic": {
+        "playback": "hero-autoplay-on-visible",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+        "primaryChanges": [
+          "展示资料、接收输入、反馈结果",
+          "正在提交资料更新",
+          "页面已显示最新昵称"
+        ],
+        "completion": "hold-final",
+        "reentry": "shared-icon-replay",
+        "reducedMotion": "直接保留最终可见结果，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "frontend-confusion",
+      "role": "confusion",
+      "title": "前端 Frontend和后端 Backend，什么时候不能互换？",
+      "headingPlan": {
+        "outerTitle": "前端 Frontend与相邻控件的职责分界",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Frontend 是浏览器中的界面层：负责展示结构、接收输入、反馈操作并呈现接口结果；后端负责可信的数据和规则。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "[[前端 Frontend|frontend]] ≠ [[网页结构 HTML|html]]：前端负责浏览器里的输入、按钮和反馈，HTML负责页面语义结构；后端负责保存数据和执行可信校验。"
+        },
+        {
+          "type": "bullet",
+          "text": "需要页面展示、输入、局部反馈和接口结果时，由前端把这些部分组织成一条可用的操作路径。"
+        },
+        {
+          "type": "bullet",
+          "text": "涉及权限、库存、金额或最终数据是否有效时，不能只依赖前端判断，必须以后端结果为准。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "前端 Frontend和后端 Backend，什么时候不能互换？只展示个人资料页的一次保存更新中的一个清楚例子。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "前端 Frontend",
+          "后端 Backend",
+          "HTML"
+        ],
+        "states": [],
+        "feedback": [
+          "先判断职责，再选择组件"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "frontend-anatomy",
+      "role": "anatomy",
+      "title": "前端 Frontend由哪些真实部分组成？",
+      "headingPlan": {
+        "outerTitle": "前端 Frontend在真实 DOM 中的组成",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "前端页面的组成要能在真实 DOM 和交互状态中找到对应目标，让对象、输入、动作和反馈彼此连得上。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "看个人资料页的一次保存更新里的真实界面：每个标注都对应一个页面部件，不用图片坐标猜位置。"
+        },
+        {
+          "type": "bullet",
+          "text": "结构预览保持只读；这里重点看Frontend的对象与标签和其他部件如何组成当前界面。"
+        },
+        {
+          "type": "bullet",
+          "text": "点击编号或说明行可以定位对应部件；资料页预览本身保持静态。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "前端 Frontend由哪些真实部分组成？只展示个人资料页的一次保存更新中的一个清楚例子。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "对象与标签",
+          "真实输入",
+          "提交动作",
+          "局部反馈"
+        ],
+        "states": [
+          "静态结构",
+          "定位部件"
+        ],
+        "feedback": [
+          "标注跟随真实 DOM"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      }
+    },
+    {
+      "id": "frontend-behavior-scenarios",
+      "role": "behavior-scenarios",
+      "title": "前端 Frontend放进真实场景后怎样回应？",
+      "headingPlan": {
+        "outerTitle": "保存动作后的局部反馈",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Behavior Scenario 只模拟一次昵称保存：输入留在页面里，请求处理中有明确状态，结果回到原来的资料卡。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "用户点击保存后，前端负责把输入、按钮状态和接口结果连成一条可读路径；后端只提供可信的保存结果。"
+        },
+        {
+          "type": "bullet",
+          "text": "独立场景：修改昵称 → 保存中 → 昵称已保存。"
+        },
+        {
+          "type": "bullet",
+          "text": "本地模拟请求反馈，重新进入会清除结果并恢复可提交状态。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "前端 Frontend放进真实场景后怎样回应？只展示资料卡保存昵称这一条清楚路径。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "资料卡",
+          "保存昵称"
+        ],
+        "states": [
+          "可提交",
+          "保存中",
+          "已保存"
+        ],
+        "feedback": [
+          "按钮附近显示结果",
+          "结果可重置"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+        "primaryChanges": [
+          "按钮进入处理中",
+          "资料卡显示保存结果"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留反馈顺序，不播放装饰性位移。"
+      }
+    },
+    {
+      "id": "frontend-usage-scenarios",
+      "role": "usage-scenarios",
+      "title": "前端 Frontend什么时候用、什么时候不用？",
+      "headingPlan": {
+        "outerTitle": "用两个小案例判断前端边界",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "用户需要在浏览器里读取、操作和获得反馈时用 Frontend；登录权限、关键数据校验和可信结果不能只交给 Frontend。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "前端什么时候用、什么时候不用？先看这件事是不是发生在用户正在操作的页面里，再看它是否需要后端确认。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候用：把接口数据变成能读、能点、能输入、能反馈的浏览器界面。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候不用：不要把权限判断、关键数据校验或安全规则只放在前端；这些必须由后端再次确认。"
+        },
+        {
+          "type": "paragraph",
+          "text": "怎么判断：页面呈现和即时反馈属于前端职责，可信规则和最终结果不能只依赖前端隐藏按钮或本地状态。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "前端 Frontend什么时候用、什么时候不用？只展示页面职责和安全边界两个短案例。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [],
+        "states": [],
+        "feedback": [
+          "页面交互属于前端",
+          "安全规则需要后端确认"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "frontend-agent-brief",
+      "role": "agent-brief",
+      "title": "怎样把前端 Frontend需求交给 Agent？",
+      "headingPlan": {
+        "outerTitle": "前端 Frontend实现时必须说清的边界",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "给 Agent 说清楚页面职责、真实输入、接口边界和反馈位置，就能生成可验证的前端实现。",
+      "body": [
+        {
+          "type": "quote",
+          "text": "请实现个人资料页的一次保存更新：在浏览器中展示资料，用共享 UiInput 接收昵称，用共享 UiButton 触发保存；处理中保留输入并阻止重复提交，收到后端结果后在页面上显示成功或可重试的错误。不要用 iframe、手写控件外观或硬编码颜色。",
+          "attrs": {
+            "variant": "agent-prompt"
+          }
+        }
+      ],
+      "callout": null,
+      "demoPurpose": null,
+      "demoKind": "none",
+      "visibleCopy": null,
+      "effectLogic": null
+    }
+  ],
+  "agentRequest": "请实现个人资料页的一次保存更新：在浏览器中展示资料，用共享 UiInput 接收昵称，用共享 UiButton 触发保存；处理中保留输入并阻止重复提交，收到后端结果后在页面上显示成功或可重试的错误。不要用 iframe、手写控件外观或硬编码颜色。",
+  "acceptance": [
+    "前端 Frontend的基础节点和可选节点按真实能力生成。",
+    "Hero 使用共享 Vue 组件并保留最终结果。",
+    "Anatomy 的标注来自真实 DOM，扩展节点不混入无关业务流程。",
+    "响应式宽度下没有空白占位或横向裁切。"
+  ],
+  "questions": [
+    {
+      "question": "前端 Frontend最主要解决什么问题？",
+      "options": [
+        "看懂前端负责把页面结构、样式、交互和接口结果组织成用户正在使用的界面。",
+        "只改变颜色，不保存任何事实",
+        "替代所有其他页面结构"
+      ],
+      "answer": "看懂前端负责把页面结构、样式、交互和接口结果组织成用户正在使用的界面。",
+      "explanation": "前端把用户操作和接口结果转换成浏览器里可见、可理解的页面反馈。"
+    },
+    {
+      "question": "哪些职责属于前端？",
+      "options": [
+        "接收输入、显示处理中状态并呈现接口结果",
+        "决定最终库存和权限是否有效",
+        "只负责改变页面颜色"
+      ],
+      "answer": "接收输入、显示处理中状态并呈现接口结果",
+      "explanation": "前端负责用户可见的操作和反馈，可信规则仍由后端确认。"
+    },
+    {
+      "question": "库存或权限校验最终应该相信谁？",
+      "options": [
+        "后端返回的权威结果",
+        "前端按钮是否变成绿色",
+        "用户输入框里的数字"
+      ],
+      "answer": "后端返回的权威结果",
+      "explanation": "前端可以先做即时提示，但不能替代后端的最终校验。"
+    }
+  ],
+  "takeaway": null,
+  "groupDecisions": {
+    "variants": {
+      "applicable": false,
+      "reason": "Frontend 是浏览器界面的职责层，不是一个可比较外观的组件。"
+    },
+    "usageScenarios": {
+      "applicable": true,
+      "reason": "Frontend 虽然不是具体控件，但有清楚的页面职责边界：页面呈现与反馈归前端，可信规则不能只放前端。"
+    }
+  }
+}

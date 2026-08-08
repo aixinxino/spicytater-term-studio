@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="title description">
+  <title id="title">调试与验收分类占位图</title>
+  <desc id="description">用于标记当前缺失的调试与验收分类正式插图。</desc>
+  <defs>
+    <linearGradient id="background" x1="48" y1="30" x2="350" y2="370" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F2F5FF"/>
+      <stop offset="1" stop-color="#E2E9FF"/>
+    </linearGradient>
+    <filter id="shadow" x="42" y="39" width="316" height="326" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#315DCC" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect x="36" y="30" width="328" height="328" rx="52" fill="url(#background)" stroke="#6D86E8" stroke-width="4" stroke-dasharray="12 10"/>
+  <g filter="url(#shadow)">
+    <rect x="84" y="72" width="232" height="196" rx="34" fill="#FFFFFF"/>
+    <rect x="112" y="104" width="176" height="20" rx="10" fill="#DCE5FF"/>
+    <rect x="112" y="142" width="112" height="16" rx="8" fill="#EDF1FB"/>
+    <rect x="112" y="176" width="146" height="16" rx="8" fill="#EDF1FB"/>
+    <circle cx="258" cy="210" r="38" fill="#4A6FE8"/>
+    <path d="m240 210 12 12 25-28" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <circle cx="92" cy="90" r="28" fill="#FFBE5C"/>
+  <path d="M81 90h22M92 79v22" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+  <text x="200" y="310" text-anchor="middle" fill="#24345F" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="28" font-weight="700">调试与验收</text>
+  <text x="200" y="340" text-anchor="middle" fill="#5970B8" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="18" font-weight="600">图片待补</text>
+</svg>

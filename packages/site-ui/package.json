@@ -1,0 +1,14 @@
+{
+  "name": "@spicytater/site-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./theme.css": "./theme.css"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0",
+    "vue-router": "^4.5.0"
+  }
+}

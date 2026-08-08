@@ -1,0 +1,133 @@
+/*
+ * Exception: adopted text needs a subtle attribution highlight, while the
+ * article-anchored history timeline needs stable geometry across versions.
+ */
+.contribution-highlight {
+  position: relative;
+  margin-top: .75rem;
+  padding: .5rem clamp(.75rem, 1.5vw, 1rem) .75rem;
+  border-radius: var(--ui-radius-control);
+  background: color-mix(in srgb, var(--ui-success) 2.5%, var(--ui-surface));
+  transition: background .18s ease, box-shadow .18s ease;
+}
+
+.contribution-highlight--attributed:not(.contribution-highlight--transparent) {
+  box-shadow:
+    0 10px 28px color-mix(in srgb, var(--ui-success) 9%, transparent),
+    0 2px 8px color-mix(in srgb, var(--ui-success) 5%, transparent);
+}
+
+.contribution-highlight:hover,
+.contribution-highlight:focus-within {
+  background: color-mix(in srgb, var(--ui-success) 4%, var(--ui-surface));
+}
+
+.contribution-highlight--faded {
+  background: transparent;
+}
+
+.contribution-highlight--faded:hover,
+.contribution-highlight--faded:focus-within {
+  background: transparent;
+}
+
+.contribution-highlight--transparent,
+.contribution-highlight--transparent:hover,
+.contribution-highlight--transparent:focus-within {
+  background: transparent;
+}
+
+.contribution-highlight--plain {
+  margin-top: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.contribution-highlight__marker {
+  position: absolute;
+  top: -.7rem;
+  right: .35rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  padding: .18rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ui-success) 7%, var(--ui-surface));
+  color: var(--ui-text-muted);
+  font-size: .68rem;
+  font-weight: 650;
+  opacity: .72;
+  transition: opacity .18s ease, transform .18s ease;
+}
+
+.contribution-highlight:hover .contribution-highlight__marker,
+.contribution-highlight__marker:focus-visible {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+.contribution-floating-card {
+  box-shadow: var(--ui-shadow-panel), var(--ui-shadow-hover);
+}
+
+.contribution-history-list {
+  position: relative;
+  display: grid;
+  gap: .3rem;
+}
+
+.contribution-history-list::before {
+  position: absolute;
+  z-index: 2;
+  top: .6rem;
+  bottom: .6rem;
+  left: .3rem;
+  width: 1px;
+  background: var(--ui-border);
+  content: '';
+  pointer-events: none;
+}
+
+.contribution-history-list > li {
+  position: relative;
+}
+
+.contribution-history-item {
+  position: relative;
+  display: grid;
+  width: 100%;
+  gap: .1rem;
+  padding: .5rem .45rem .5rem 1.2rem;
+  border-radius: var(--ui-radius-control);
+  color: var(--ui-text-muted);
+  font-size: .7rem;
+  text-align: left;
+}
+
+.contribution-history-item:hover,
+.contribution-history-item--active {
+  background: var(--ui-surface);
+  color: var(--ui-text);
+}
+
+.contribution-history-item__dot {
+  position: absolute;
+  z-index: 3;
+  top: .75rem;
+  left: .1rem;
+  width: .45rem;
+  height: .45rem;
+  border-radius: 50%;
+  background: var(--ui-border);
+}
+
+.contribution-history-item--active .contribution-history-item__dot {
+  background: var(--ui-success);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contribution-highlight,
+  .contribution-highlight__marker {
+    transition: none;
+  }
+}

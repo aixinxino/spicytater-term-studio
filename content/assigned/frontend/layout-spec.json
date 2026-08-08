@@ -1,0 +1,159 @@
+{
+  "status": "approved",
+  "version": "4.0.0",
+  "subject": {
+    "slug": "frontend",
+    "title": "前端 Frontend"
+  },
+  "contentAuthority": "content-spec.json",
+  "layoutPrinciple": "基础内容保持清楚，扩展节点只展示当前词条真正需要的组件、短交互和使用判断。",
+  "heightPolicy": {
+    "directory-menu": "compact-fixed",
+    "hero": "natural-content",
+    "anatomy": "natural-content",
+    "variants": "natural-content",
+    "behavior-scenarios": "natural-content",
+    "usage-scenarios": "natural-content"
+  },
+  "heroLayout": {
+    "composition": "desktop-profile-page-with-request-receipt",
+    "focalSubject": "左侧可识别的个人资料页，包含身份、昵称输入、局部状态与保存按钮",
+    "secondaryRegion": "右侧紧凑展示 API、后端、数据库的请求回执，不与页面争夺视觉主次",
+    "stateOrder": ["等待保存", "正在提交", "结果返回页面"],
+    "responsive": "720px 以下先展示完整个人资料页，再纵向展示请求回执；420px 以下页头与保存区改为单列。"
+  },
+  "originalitySignature": {
+    "conceptFamily": "system-boundary",
+    "scene": "个人资料页保存昵称",
+    "focalSubject": "浏览器中的个人资料编辑页",
+    "composition": "dominant-profile-page-plus-compact-receipt",
+    "businessAction": "保存昵称",
+    "stateOrder": ["页面待保存", "请求处理中", "最新昵称显示"],
+    "primaryChanges": ["保存按钮状态", "页面局部状态", "请求回执当前节点"],
+    "finalResult": "最新昵称回到个人资料页"
+  },
+  "sharedCanvas": {
+    "width": "full",
+    "maxWidth": "1200px",
+    "sidePadding": "clamp(16px, 4vw, 48px)",
+    "background": "surface"
+  },
+  "tokens": {
+    "radiusCard": 16,
+    "radiusControl": 10,
+    "gapSection": 40,
+    "gapCard": 16,
+    "actionColor": "var(--ui-action)",
+    "mutedSurface": "var(--ui-surface-muted)"
+  },
+  "typography": {
+    "titleWeight": 700,
+    "sectionWeight": 700,
+    "bodyWeight": 400,
+    "labelWeight": 600,
+    "allowedWeights": [
+      400,
+      500,
+      600,
+      700
+    ]
+  },
+  "responsive": {
+    "breakpoints": [
+      1440,
+      720,
+      390,
+      320
+    ],
+    "rule": "1440px 居中；720px 以下单列；390px 和 320px 保持合理左右留白并允许文字换行。"
+  },
+  "roleModel": {
+    "required": [
+      "hero",
+      "confusion",
+      "anatomy",
+      "agent-brief"
+    ],
+    "optional": [
+      "variants",
+      "behavior-scenarios",
+      "usage-scenarios"
+    ],
+    "agentLast": true
+  },
+  "changingTextContract": {
+    "rule": "状态反馈只在当前控件或场景附近更新，不制造重复空提示。"
+  },
+  "sectionMapping": [
+    {
+      "role": "hero",
+      "template": "hero-autoplay",
+      "title": "一次保存，前端负责哪一段？"
+    },
+    {
+      "role": "confusion",
+      "template": "confusion",
+      "title": "前端 Frontend和后端 Backend，什么时候不能互换？"
+    },
+    {
+      "role": "anatomy",
+      "template": "component-anatomy",
+      "title": "前端 Frontend由哪些真实部分组成？"
+    },
+    {
+      "role": "behavior-scenarios",
+      "template": "behavior-scenarios",
+      "title": "前端 Frontend放进真实场景后怎样回应？"
+    },
+    {
+      "role": "usage-scenarios",
+      "template": "usage-scenarios",
+      "title": "前端 Frontend什么时候用、什么时候不用？"
+    },
+    {
+      "role": "agent-brief",
+      "template": "agent-quote",
+      "title": "怎样把前端 Frontend需求交给 Agent？"
+    }
+  ],
+  "sections": [
+    {
+      "role": "hero",
+      "id": "frontend-hero",
+      "layout": "single-subject-card"
+    },
+    {
+      "role": "confusion",
+      "id": "frontend-confusion",
+      "layout": "content"
+    },
+    {
+      "role": "anatomy",
+      "id": "frontend-anatomy",
+      "layout": "centered-anatomy"
+    },
+    {
+      "role": "behavior-scenarios",
+      "id": "frontend-behavior-scenarios",
+      "layout": "single-scenario"
+    },
+    {
+      "role": "usage-scenarios",
+      "id": "frontend-usage-scenarios",
+      "layout": "usage-cases"
+    },
+    {
+      "role": "agent-brief",
+      "id": "frontend-agent-brief",
+      "layout": "quote-last"
+    }
+  ],
+  "catalogPreviewLayout": {
+    "template": "frontend",
+    "rows": 1,
+    "representativeOnly": true,
+    "centered": true,
+    "maxWidth": "320px",
+    "caption": "个人资料页的一次保存更新"
+  }
+}

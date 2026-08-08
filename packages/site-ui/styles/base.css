@@ -1,0 +1,370 @@
+/* =====================================================
+   按照您提供的原版内容进行的基础复刻，确保没有任何自定义属性干扰原版排版
+   ===================================================== */
+
+:root {
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  font-weight: var(--font-weight-body);
+  color-scheme: light dark;
+  color: var(--ui-text);
+  background-color: var(--ui-canvas);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--ui-canvas);
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100%;
+  position: relative;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  background-color: var(--ui-canvas);
+  /* 支持动态主题的过度效果 */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  font-weight: var(--font-weight-body);
+  color: var(--ui-action);
+  text-decoration: inherit;
+  transition: all 0.2s ease;
+}
+a:hover {
+  color: var(--ui-action-hover);
+}
+
+h1 {
+  margin: 0;
+}
+
+
+/* 亮色/暗色均通过 CSS Variables 控制，不再需要 media query 覆盖 */
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 自定义滚动条保留 */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--ui-border); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ui-text-muted); }
+
+
+.count-badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ui-action) 10%, var(--ui-canvas-subtle));
+  color: var(--ui-action);
+  font-size: 11px;
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.inline-count-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* =====================================================
+   全局公共 UI 原语（由 ui-next.css 归口迁移）
+   ===================================================== */
+/* New UI foundation: opt-in primitives only. */
+.ui-button {
+  --ui-button-icon-size: 16px;
+  min-height: var(--ui-control-height-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius-control);
+  font: var(--font-weight-bold) var(--ui-control-font-size-md)/1 var(--font-sans);
+  text-decoration: none;
+  white-space: nowrap;
+  writing-mode: horizontal-tb;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+.ui-button > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; writing-mode: horizontal-tb; }
+.ui-button svg {
+  width: var(--ui-button-icon-size);
+  height: var(--ui-button-icon-size);
+  flex: 0 0 var(--ui-button-icon-size);
+}
+.ui-button:hover:not(:disabled):not([aria-disabled='true']) {
+  transform: translateY(-1px);
+}
+.ui-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ui-focus-ring);
+}
+.ui-button:disabled,
+.ui-button[aria-disabled='true'] {
+  opacity: var(--ui-control-disabled-opacity);
+  cursor: not-allowed;
+}
+.ui-button--primary {
+  color: #fff;
+  background: var(--ui-action);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+}
+.ui-button--primary:hover:not(:disabled):not([aria-disabled='true']) {
+  color: #fff;
+  background: var(--ui-action-hover);
+}
+.ui-button--secondary {
+  color: var(--ui-text);
+  background: var(--ui-surface);
+  border-color: var(--ui-border);
+}
+.ui-button--secondary:hover:not(:disabled):not([aria-disabled='true']) {
+  color: var(--ui-text);
+  border-color: var(--ui-border-strong);
+  box-shadow: var(--ui-shadow-hover);
+}
+.ui-button--danger {
+  color: #fff;
+  background: var(--ui-danger);
+  border-color: transparent;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--ui-danger) 18%, transparent);
+}
+.ui-button--danger:hover:not(:disabled):not([aria-disabled='true']) {
+  color: #fff;
+  background: var(--ui-danger-hover);
+}
+.ui-button--warning {
+  color: #fff;
+  background: var(--ui-warning);
+  border-color: transparent;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--ui-warning) 18%, transparent);
+}
+.ui-button--warning:hover:not(:disabled):not([aria-disabled='true']) {
+  color: #fff;
+  background: var(--ui-warning-hover);
+}
+.ui-button--success {
+  color: #fff;
+  background: var(--ui-success);
+  border-color: transparent;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--ui-success) 18%, transparent);
+}
+.ui-button--success:hover:not(:disabled):not([aria-disabled='true']) {
+  color: #fff;
+  background: var(--ui-success-hover);
+}
+.ui-button--ghost {
+  color: var(--ui-text-muted);
+  background: transparent;
+}
+.ui-button--text {
+  min-height: var(--ui-control-height-sm);
+  padding-inline: 4px;
+  color: var(--ui-action);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.ui-button--text:hover:not(:disabled):not([aria-disabled='true']) {
+  color: var(--ui-action-hover);
+  background: var(--ui-action-soft);
+}
+.ui-button--sm {
+  --ui-button-icon-size: 14px;
+  min-height: var(--ui-control-height-sm);
+  padding: 0 13px;
+  font-size: var(--ui-control-font-size-sm);
+}
+.ui-button--lg {
+  --ui-button-icon-size: 18px;
+  min-height: var(--ui-control-height-lg);
+  padding: 0 24px;
+  font-size: var(--ui-control-font-size-lg);
+}
+.ui-button--block {
+  width: 100%;
+}
+.ui-button__icon {
+  width: var(--ui-button-icon-size);
+  height: var(--ui-button-icon-size);
+  display: inline-grid;
+  place-items: center;
+}
+.ui-button__spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: ui-spin 0.7s linear infinite;
+}
+.ui-avatar-stack {
+  display: flex;
+  align-items: center;
+  padding-left: 7px;
+}
+.ui-avatar-stack__item {
+  width: 28px;
+  height: 28px;
+  margin-left: -7px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 2px solid var(--ui-surface);
+  border-radius: 50%;
+  color: var(--ui-text);
+  background: var(--ui-surface-muted);
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
+}
+.ui-avatar-stack__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ui-avatar-stack__more {
+  color: var(--ui-action);
+}
+.ui-stat {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ui-stat__icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--ui-action);
+  background: color-mix(in srgb, var(--ui-action) 9%, var(--ui-surface));
+}
+.ui-stat__label,
+.ui-stat__detail {
+  display: block;
+  color: var(--ui-text-muted);
+  font-size: 11px;
+}
+.ui-stat__value {
+  display: block;
+  margin: 3px 0;
+  color: var(--ui-text);
+  font-size: 20px;
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+.ui-skeleton {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    var(--ui-surface-muted) 25%,
+    var(--ui-border) 50%,
+    var(--ui-surface-muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: ui-skeleton 1.4s ease infinite;
+}
+.ui-flow-chevron {
+  width: 27px;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 27px;
+  margin-left: 1px;
+}
+.ui-flow-chevron svg {
+  width: 11px;
+  height: 11px;
+  margin-left: -2px;
+  opacity: .16;
+  animation: ui-flow-chevron 1.5s linear infinite;
+}
+@keyframes ui-flow-chevron {
+  0%, 18%, 72%, 100% { opacity: .16; }
+  32%, 52% { opacity: 1; }
+}
+@keyframes ui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ui-skeleton {
+  to {
+    background-position: -200% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-flow-chevron svg { animation: none; opacity: .72; }
+  .ui-button,
+  .ui-skeleton {
+    animation: none;
+    transition: none;
+  }
+}
+
+button,
+input,
+textarea,
+select,
+option {
+  font-family: inherit;
+}
+@keyframes ui-list-item-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--ui-list-enter-x, -16px), var(--ui-list-enter-y, 12px), 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ui-list-item-enter {
+  animation: ui-list-item-enter var(--ui-list-enter-duration, .58s) cubic-bezier(.22, 1, .36, 1) backwards;
+  animation-delay: calc(var(--ui-list-enter-order, 0) * var(--ui-list-enter-stagger, .07s));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-list-item-enter {
+    animation: none;
+  }
+}

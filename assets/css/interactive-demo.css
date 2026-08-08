@@ -1,0 +1,142 @@
+/*
+ * Exception: demo state connections and progress geometry are content, not
+ * general layout. All palette values still come from the shared site tokens.
+ */
+.demo-shell {
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-card);
+  background: var(--ui-surface);
+  box-shadow: var(--ui-shadow-panel);
+}
+
+.demo-toolbar,
+.demo-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+}
+
+.demo-toolbar { border-bottom: 1px solid var(--ui-border); }
+.demo-actions { justify-content: center; border-top: 1px solid var(--ui-border); }
+.demo-toolbar p, .demo-toolbar strong, .demo-toolbar span { display: block; }
+.demo-toolbar span { margin-top: .2rem; color: var(--ui-text-muted); font-size: .75rem; }
+
+.demo-canvas {
+  min-height: 17rem;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  background: var(--ui-surface-muted);
+}
+
+.state-machine {
+  width: min(100%, 48rem);
+  display: grid;
+  grid-template-columns: 10rem minmax(8rem, 1fr) minmax(15rem, 20rem);
+  align-items: center;
+  gap: 1rem;
+}
+
+.state-machine__connector {
+  width: 100%;
+  overflow: visible;
+}
+
+.state-machine__connector path {
+  fill: none;
+  stroke: var(--ui-action);
+  stroke-width: 2;
+  opacity: .48;
+}
+
+.state-machine__connector circle {
+  fill: var(--ui-action);
+  offset-path: path("M2 16 C76 16 72 122 160 122 S214 70 238 70");
+  animation: state-travel 1.5s ease-in-out infinite;
+}
+
+.state-machine__connector circle:nth-of-type(2) { animation-delay: .18s; }
+.state-machine__connector circle:nth-of-type(3) { animation-delay: .36s; }
+.state-machine__connector circle:nth-of-type(4) { animation-delay: .54s; }
+
+.request-flow {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 8rem 1fr 8rem;
+  align-items: center;
+  gap: 1rem;
+}
+
+.demo-node {
+  display: grid;
+  min-height: 6rem;
+  place-items: center;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-card);
+  background: var(--ui-surface);
+  font-weight: 700;
+}
+
+.request-flow__line {
+  position: relative;
+  height: 2px;
+  background: var(--ui-border);
+}
+
+.request-flow__line::after {
+  position: absolute;
+  inset: -.2rem auto -.2rem 0;
+  width: 1.2rem;
+  border-radius: var(--ui-radius-control);
+  background: var(--ui-action);
+  content: "";
+  opacity: 0;
+}
+
+.request-flow__line[data-active="true"]::after {
+  opacity: 1;
+  animation: request-travel 1s ease-in-out infinite;
+}
+
+.request-flow__line span {
+  position: absolute;
+  bottom: 1rem;
+  width: 100%;
+  color: var(--ui-text-muted);
+  font-size: .75rem;
+  text-align: center;
+}
+
+.git-graph { width: min(100%, 32rem); }
+.git-track { display: grid; grid-template-columns: repeat(3, 1fr) 5rem; align-items: center; gap: 0; }
+.git-track span { height: .15rem; background: var(--ui-text-muted); }
+.git-track span::before { display: block; width: .8rem; height: .8rem; border-radius: 50%; background: var(--ui-text); content: ""; transform: translateY(-.33rem); }
+.git-track--branch { margin-top: 3rem; color: var(--ui-action); transform: translateX(14%); }
+.git-track--branch span, .git-track--branch span::before { background: var(--ui-action); }
+
+@keyframes request-travel {
+  from { left: 0; }
+  to { left: calc(100% - 1.2rem); }
+}
+
+@keyframes state-travel {
+  from { opacity: 0; transform: translateX(-.3rem); }
+  35%, 75% { opacity: 1; }
+  to { opacity: 0; transform: translateX(.3rem); }
+}
+
+@media (max-width: 767px) {
+  .state-machine { grid-template-columns: 1fr; }
+  .state-machine__connector { height: 3rem; transform: rotate(90deg); }
+  .request-flow { grid-template-columns: 1fr; }
+  .request-flow__line { height: 4rem; width: 2px; margin: auto; }
+  .request-flow__line span { bottom: auto; left: 1rem; width: 9rem; text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .state-machine__connector circle { animation: none; }
+  .request-flow__line[data-active="true"]::after { animation: none; left: calc(100% - 1.2rem); }
+}

@@ -1,0 +1,492 @@
+{
+  "schemaVersion": 3,
+  "slug": "button",
+  "subject": {
+    "title": "按钮 Button",
+    "englishName": "Button",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "variants",
+    "behavior-scenarios",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "button-anatomy",
+    "button-variants",
+    "button-behavior-scenarios",
+    "button-usage-scenarios"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "button-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "product-card",
+        "label": "加入购物车",
+        "placeholder": "输入内容"
+      },
+      "parts": [
+        {
+          "key": "visual",
+          "dataAnatomyPart": "visual",
+          "number": 1,
+          "title": "商品视觉",
+          "english": "visual",
+          "description": "商品图片和价格区域说明用户准备加入购物车的对象。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"visual\"]"
+        },
+        {
+          "key": "title",
+          "dataAnatomyPart": "title",
+          "number": 2,
+          "title": "商品标题",
+          "english": "title",
+          "description": "商品标题让用户确认当前要执行动作的对象。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"title\"]"
+        },
+        {
+          "key": "meta",
+          "dataAnatomyPart": "meta",
+          "number": 3,
+          "title": "商品信息",
+          "english": "meta",
+          "description": "价格和库存信息为加入购物车提供当前上下文。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"meta\"]"
+        },
+        {
+          "key": "action",
+          "dataAnatomyPart": "action",
+          "number": 4,
+          "title": "动作按钮",
+          "english": "button",
+          "description": "动作按钮发起加入购物车，并在处理中暂时锁定。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"action\"]"
+        },
+        {
+          "key": "result",
+          "dataAnatomyPart": "result",
+          "number": 5,
+          "title": "局部结果",
+          "english": "result",
+          "description": "局部结果显示加入购物车是否完成以及数量变化。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"result\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；组件展示本身不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "button-anatomy"
+    },
+    "variants": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "variants-grid",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "按钮 Button · 组件级变体",
+      "title": "按钮 Button的组件状态",
+      "description": "只看组件本身，不带入业务流程。",
+      "effectLogic": null,
+      "variants": [
+        {
+          "id": "button-variant-1",
+          "sourceScenarioId": "button-variant-1",
+          "eyebrow": "Primary",
+          "title": "主要按钮",
+          "componentType": "Button",
+          "presentation": "control",
+          "visualStyle": "实心强调色",
+          "semanticPurpose": "当前页面最重要的动作",
+          "componentStates": [
+            "Primary"
+          ],
+          "usageNote": "适合：当前页面最重要的动作。",
+          "label": "主要动作",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "button"
+        },
+        {
+          "id": "button-variant-2",
+          "sourceScenarioId": "button-variant-2",
+          "eyebrow": "Outline",
+          "title": "次要按钮",
+          "componentType": "Button",
+          "presentation": "control",
+          "visualStyle": "描边低强调",
+          "semanticPurpose": "不抢主动作的辅助路径",
+          "componentStates": [
+            "Outline"
+          ],
+          "usageNote": "适合：不抢主动作的辅助路径。",
+          "label": "次要动作",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "button"
+        },
+        {
+          "id": "button-variant-3",
+          "sourceScenarioId": "button-variant-3",
+          "eyebrow": "Text",
+          "title": "文字按钮",
+          "componentType": "Button",
+          "presentation": "control",
+          "visualStyle": "低干扰文字",
+          "semanticPurpose": "轻量入口或查看详情",
+          "componentStates": [
+            "Text"
+          ],
+          "usageNote": "适合：轻量入口或查看详情。",
+          "label": "查看详情",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "button"
+        },
+        {
+          "id": "button-variant-4",
+          "sourceScenarioId": "button-variant-4",
+          "eyebrow": "Danger",
+          "title": "危险按钮",
+          "componentType": "Button",
+          "presentation": "control",
+          "visualStyle": "危险色弱背景",
+          "semanticPurpose": "不可逆或高风险动作",
+          "componentStates": [
+            "Danger"
+          ],
+          "usageNote": "适合：不可逆或高风险动作。",
+          "label": "危险操作",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "tone": "danger",
+          "kind": "button"
+        },
+        {
+          "id": "button-variant-5",
+          "sourceScenarioId": "button-variant-5",
+          "eyebrow": "Loading & Disabled",
+          "title": "处理中与禁用",
+          "componentType": "Button",
+          "presentation": "control",
+          "visualStyle": "暂时不可操作",
+          "semanticPurpose": "阻止重复动作并表达当前不可用",
+          "componentStates": [
+            "Loading & Disabled"
+          ],
+          "usageNote": "适合：阻止重复动作并表达当前不可用。",
+          "label": "处理中",
+          "selected": false,
+          "disabled": true,
+          "loading": true,
+          "kind": "button"
+        }
+      ],
+      "id": "button-variants",
+      "role": "variants"
+    },
+    "behavior-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "behavior-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "按钮 Button · 短交互",
+      "title": "按钮 Button在真实场景中的局部反馈",
+      "description": "每个场景只有一个主要动作，结果可以重新进入。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留状态顺序和结果，不播放装饰性移动。"
+      },
+      "scenarios": [
+        {
+          "id": "button-login",
+          "sourceScenarioId": "button-behavior-button-login",
+          "eyebrow": "场景 1 · 登录提交",
+          "title": "登录提交后，按钮怎样回应？",
+          "shell": {
+            "mode": "form",
+            "kind": "登录表单",
+            "title": "欢迎回来",
+            "detail": "邮箱和密码已经填写，等待用户提交。"
+          },
+          "fields": [
+            {
+              "id": "email",
+              "label": "邮箱",
+              "value": "已填写邮箱",
+              "type": "email"
+            },
+            {
+              "id": "password",
+              "label": "密码",
+              "value": "password",
+              "type": "password"
+            }
+          ],
+          "action": {
+            "kind": "button",
+            "label": "登录",
+            "processingLabel": "登录中…",
+            "successLabel": "已登录",
+            "retryLabel": "重新登录",
+            "icon": "log-in"
+          },
+          "notificationMode": "shared-message-host",
+          "outcome": "success",
+          "durationMs": 680,
+          "feedback": {
+            "idle": "可以提交登录。",
+            "processing": "正在验证登录信息，当前按钮暂时锁定。",
+            "success": "登录成功，账户首页已经打开。",
+            "failure": "登录失败，邮箱和密码保留，可以重试。"
+          },
+          "result": "结果：账户首页已打开",
+          "resetLabel": "重新演示"
+        },
+        {
+          "id": "button-delete",
+          "sourceScenarioId": "button-behavior-button-delete",
+          "eyebrow": "场景 2 · 删除确认",
+          "title": "删除确认只处理这一个主要动作",
+          "shell": {
+            "mode": "dialog",
+            "kind": "确认弹窗",
+            "title": "确认删除这个项目？",
+            "badge": "危险操作",
+            "value": "项目：年度报告.pdf",
+            "detail": "删除后不能恢复，当前项目仍然留在列表中。",
+            "secondaryAction": {
+              "label": "取消",
+              "action": "dismiss"
+            }
+          },
+          "action": {
+            "kind": "button",
+            "label": "确认删除",
+            "processingLabel": "删除中…",
+            "successLabel": "已删除",
+            "retryLabel": "再次删除",
+            "icon": "trash-2",
+            "tone": "danger"
+          },
+          "notificationMode": "shared-message-host",
+          "outcome": "failure",
+          "retryToSuccess": true,
+          "durationMs": 680,
+          "feedback": {
+            "idle": "等待用户确认删除。",
+            "processing": "正在删除年度报告.pdf，当前按钮暂时锁定。",
+            "success": "年度报告.pdf 已删除，项目从列表移除。",
+            "failure": "删除失败，项目仍然保留，可以再次尝试。"
+          },
+          "result": "结果：项目从列表移除",
+          "resetLabel": "重新演示"
+        },
+        {
+          "id": "button-save",
+          "sourceScenarioId": "button-behavior-button-save",
+          "eyebrow": "场景 3 · 保存资料",
+          "title": "保存资料后，结果要留在按钮旁",
+          "shell": {
+            "mode": "profile",
+            "kind": "个人资料卡",
+            "title": "账户资料",
+            "value": "昵称：阿青",
+            "detail": "只编辑和保存当前资料卡，不展开其他页面流程。"
+          },
+          "fields": [
+            {
+              "id": "nickname",
+              "label": "昵称",
+              "value": "阿青",
+              "type": "text"
+            }
+          ],
+          "action": {
+            "kind": "button",
+            "label": "保存昵称",
+            "processingLabel": "保存中…",
+            "successLabel": "已保存",
+            "retryLabel": "再次保存",
+            "icon": "save"
+          },
+          "notificationMode": "shared-message-host",
+          "outcome": "success",
+          "durationMs": 680,
+          "feedback": {
+            "idle": "可以保存当前昵称。",
+            "processing": "正在保存昵称，当前按钮暂时锁定。",
+            "success": "昵称已保存，结果留在资料卡旁。",
+            "failure": "保存失败，昵称保留，可以再次保存。"
+          },
+          "result": "结果：昵称已保存",
+          "resetLabel": "重新演示"
+        }
+      ],
+      "id": "button-behavior-scenarios",
+      "role": "behavior-scenarios"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "usage-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "按钮 Button · 使用判断",
+      "title": "按钮 Button什么时候用？",
+      "description": "每个判断配一张小案例，不堆叠重复说明。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "button-usage-1",
+          "sourceScenarioId": "button-usage-1",
+          "judgment": "use",
+          "title": "页面只有一个最重要动作",
+          "summary": "结算页把提交订单留给唯一 Primary，返回修改只做次要退路。",
+          "variant": "Primary",
+          "preview": {
+            "kind": "button",
+            "eyebrow": "结算页示意",
+            "title": "订单已准备好",
+            "detail": "页面把最重要的一步留给一个主按钮，返回修改只是次要退路。",
+            "buttonLabel": "提交订单",
+            "buttonIcon": "send",
+            "buttonVariant": "primary",
+            "buttonResult": "Primary 只承担当前页面的主要动作。",
+            "rows": [
+              {
+                "label": "商品",
+                "value": "帆布购物袋 × 1"
+              },
+              {
+                "label": "收货地址",
+                "value": "九龙湾宏照道 12 号"
+              }
+            ],
+            "actions": [
+              {
+                "label": "返回修改",
+                "variant": "outline"
+              }
+            ],
+            "note": "示意：Primary 只承担当页最重要的动作。"
+          }
+        },
+        {
+          "id": "button-usage-2",
+          "sourceScenarioId": "button-usage-2",
+          "judgment": "avoid",
+          "title": "辅助动作需要保留退出路径",
+          "summary": "确认框里用 Outline 放取消，让用户看见安全退出路径。",
+          "variant": "Outline / Text",
+          "preview": {
+            "kind": "button",
+            "eyebrow": "删除确认示意",
+            "title": "确认删除这个项目？",
+            "detail": "用户需要看到取消和继续删除两条路径。",
+            "buttonLabel": "取消",
+            "buttonVariant": "outline",
+            "buttonResult": "Outline 用来保留安全退出路径，不承担主要破坏动作。",
+            "actions": [
+              {
+                "label": "确认删除",
+                "variant": "danger"
+              }
+            ],
+            "note": "示意：Outline 保留退出路径，Danger 承担确认删除。"
+          }
+        },
+        {
+          "id": "button-usage-3",
+          "sourceScenarioId": "button-usage-3",
+          "judgment": "use",
+          "title": "高风险动作要把后果说出来",
+          "summary": "照片列表先说明对象和后果，再用 Danger 执行删除。",
+          "variant": "Danger",
+          "preview": {
+            "kind": "button",
+            "eyebrow": "照片列表示意",
+            "title": "照片 3 张待删除",
+            "detail": "危险动作要把对象和后果放在按钮附近。",
+            "buttonLabel": "删除照片",
+            "buttonIcon": "trash-2",
+            "buttonVariant": "danger",
+            "buttonResult": "Danger 只用于高风险动作，并配合确认或后果说明。",
+            "items": [
+              {
+                "label": "海边.jpg",
+                "detail": "待删除"
+              },
+              {
+                "label": "晚霞.jpg",
+                "detail": "待删除"
+              },
+              {
+                "label": "合照.jpg",
+                "detail": "待删除"
+              }
+            ],
+            "note": "示意：Danger 只用于不可逆或高风险动作。"
+          }
+        }
+      ],
+      "id": "button-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

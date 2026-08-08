@@ -1,0 +1,18 @@
+{
+  "status": "draft",
+  "version": "1.0.0",
+  "subject": {
+    "slug": "steps",
+    "title": "步骤条 Steps"
+  },
+  "contentAuthority": "content-spec.json",
+  "responsive": {
+    "breakpoints": [
+      1440,
+      720,
+      390,
+      320
+    ]
+  },
+  "sections": []
+}
