@@ -61,6 +61,23 @@
         </div>
       </section>
 
+      <section v-else-if="sceneType === 'footer-layout'" class="hero-scene hero-footer" aria-label="长页面滚动到页脚示意">
+        <div class="hero-footer__viewport" :class="`is-${phase}`">
+          <div class="hero-footer__page">
+            <main class="hero-footer__content" aria-hidden="true">
+              <span>城市漫游指南</span>
+              <strong>把周末留给一条慢慢走的路线</strong>
+              <i></i><i></i><i></i>
+            </main>
+            <footer class="hero-footer__band">
+              <div class="hero-footer__brand"><strong>城市漫游</strong><small>发现值得停留的街区与路线</small></div>
+              <nav class="hero-footer__links" aria-label="页脚补充导航"><UiLink href="#footer-about">关于我们</UiLink><UiLink href="#footer-help">使用帮助</UiLink><UiLink href="#footer-privacy">隐私说明</UiLink></nav>
+              <div class="hero-footer__legal"><small>公开、免费地分享城市灵感</small><UiLink href="#footer-top">返回顶部 ↑</UiLink></div>
+            </footer>
+          </div>
+        </div>
+      </section>
+
       <section v-else-if="sceneType === 'html-structure'" class="hero-scene hero-html" aria-label="HTML 结构到页面示意">
         <header class="hero-scene__header"><div><span>{{ config.sceneLabel }}</span><strong>{{ config.subjectLabel }}</strong></div><UiBadge :tone="phaseTone" variant="soft" size="sm">{{ phaseLabel }}</UiBadge></header>
         <div class="hero-html__grid">
@@ -536,7 +553,7 @@ let observer: IntersectionObserver | null = null
 let hasPlayed = false
 
 const sceneByKind: Record<string, ConfiguredDemoConceptHeroScene> = {
-  button: 'button-action', input: 'field-entry', component: 'component-card', state: 'state-card', link: 'link-destination', popover: 'popover-overlay', html: 'html-structure', dom: 'dom-structure', javascript: 'frontend-chain', event: 'button-action', focus: 'button-action', hover: 'button-action', disabled: 'button-action', modal: 'popover-overlay', toast: 'state-card', loading: 'frontend-chain', menu: 'tabs-panels', 'empty-state': 'state-card', 'error-state': 'state-card', drawer: 'popover-overlay', tooltip: 'popover-overlay', dropdown: 'select-field', breadcrumb: 'link-destination', pagination: 'tabs-panels', search: 'field-entry', steps: 'tabs-panels', skeleton: 'state-card', alert: 'alert-banner', notification: 'state-card', 'form-validation': 'form-summary', api: 'frontend-chain', json: 'frontend-chain', router: 'link-destination', header: 'html-structure', navbar: 'html-structure', footer: 'html-structure', hero: 'component-card', cta: 'button-action', typography: 'html-structure', 'dark-mode': 'css-rule', 'design-token': 'css-rule', transition: 'button-action', animation: 'button-action', easing: 'button-action', drag: 'button-action', markdown: 'markdown-preview', textarea: 'textarea-field', select: 'select-field', autocomplete: 'autocomplete-field', 'date-picker': 'date-field', form: 'form-summary', 'input-number': 'number-field', number: 'number-field', rate: 'rate-control', slider: 'slider-control', switch: 'toggle-field', 'time-picker': 'time-field', upload: 'upload-card', css: 'css-rule', flex: 'flex-layout', grid: 'grid-layout', responsive: 'responsive-layout', 'box-model': 'box-model-layout', sidebar: 'sidebar-layout', 'card-grid': 'card-grid-layout', table: 'table-layout', descriptions: 'descriptions-layout', statistic: 'statistic-metric', list: 'list-layout', card: 'card-layout', tag: 'tagging', badge: 'badge-status', avatar: 'avatar-identity', tabs: 'tabs-panels', frontend: 'frontend-chain', status: 'component-card',
+  button: 'button-action', input: 'field-entry', component: 'component-card', state: 'state-card', link: 'link-destination', popover: 'popover-overlay', html: 'html-structure', dom: 'dom-structure', javascript: 'frontend-chain', event: 'button-action', focus: 'button-action', hover: 'button-action', disabled: 'button-action', modal: 'popover-overlay', toast: 'state-card', loading: 'frontend-chain', menu: 'tabs-panels', 'empty-state': 'state-card', 'error-state': 'state-card', drawer: 'popover-overlay', tooltip: 'popover-overlay', dropdown: 'select-field', breadcrumb: 'link-destination', pagination: 'tabs-panels', search: 'field-entry', steps: 'tabs-panels', skeleton: 'state-card', alert: 'alert-banner', notification: 'state-card', 'form-validation': 'form-summary', api: 'frontend-chain', json: 'frontend-chain', router: 'link-destination', header: 'html-structure', navbar: 'html-structure', footer: 'footer-layout', hero: 'component-card', cta: 'button-action', typography: 'html-structure', 'dark-mode': 'css-rule', 'design-token': 'css-rule', transition: 'button-action', animation: 'button-action', easing: 'button-action', drag: 'button-action', markdown: 'markdown-preview', textarea: 'textarea-field', select: 'select-field', autocomplete: 'autocomplete-field', 'date-picker': 'date-field', form: 'form-summary', 'input-number': 'number-field', number: 'number-field', rate: 'rate-control', slider: 'slider-control', switch: 'toggle-field', 'time-picker': 'time-field', upload: 'upload-card', css: 'css-rule', flex: 'flex-layout', grid: 'grid-layout', responsive: 'responsive-layout', 'box-model': 'box-model-layout', sidebar: 'sidebar-layout', 'card-grid': 'card-grid-layout', table: 'table-layout', descriptions: 'descriptions-layout', statistic: 'statistic-metric', list: 'list-layout', card: 'card-layout', tag: 'tagging', badge: 'badge-status', avatar: 'avatar-identity', tabs: 'tabs-panels', frontend: 'frontend-chain', status: 'component-card',
 }
 const sceneType = computed<ConfiguredDemoConceptHeroScene | ''>(() => props.config.sceneType || sceneByKind[props.config.kind] || '')
 const supportedScenes = new Set(Object.values(sceneByKind))
@@ -709,6 +726,24 @@ onBeforeUnmount(() => {
 .hero-scene__header span { color: var(--ui-action); font-size: 12px; font-weight: 700; }
 .hero-scene__header strong { color: var(--ui-text); font-size: clamp(19px, 2.2vw, 27px); font-weight: 800; }
 .hero-scene__result { margin: 0; color: var(--ui-text-muted); font-size: 13px; line-height: 1.6; }
+.hero-footer { max-width: 980px; border: 0; background: transparent; padding: 0; box-shadow: none; }
+.hero-footer__viewport { min-width: 0; overflow: hidden; border-radius: var(--ui-radius-card); background: var(--ui-surface-muted); }
+.hero-footer__page { display: grid; min-height: 340px; transform: translateY(86px); transition: transform .7s cubic-bezier(.22, 1, .36, 1); }
+.hero-footer__viewport.is-processing .hero-footer__page { transform: translateY(38px); }
+.hero-footer__viewport.is-success .hero-footer__page { transform: translateY(0); }
+.hero-footer__content { display: grid; align-content: end; gap: 12px; min-height: 220px; padding: clamp(24px, 5vw, 54px); color: var(--ui-text); }
+.hero-footer__content span { color: var(--ui-action); font-size: 12px; font-weight: 800; }
+.hero-footer__content strong { max-width: 520px; font-size: clamp(21px, 3vw, 32px); line-height: 1.25; }
+.hero-footer__content i { display: block; width: min(100%, 620px); height: 8px; border-radius: 999px; background: var(--ui-border); }
+.hero-footer__content i:nth-of-type(2) { width: min(74%, 460px); }
+.hero-footer__content i:nth-of-type(3) { width: min(48%, 300px); }
+.hero-footer__band { display: grid; grid-template-columns: minmax(180px, 1.2fr) minmax(220px, 1fr); gap: 24px 40px; border-top: 1px solid var(--ui-border); background: var(--ui-surface); padding: clamp(22px, 4vw, 38px) clamp(24px, 5vw, 54px); }
+.hero-footer__brand { display: grid; gap: 6px; }
+.hero-footer__brand strong { color: var(--ui-text); font-size: 18px; }
+.hero-footer__brand small, .hero-footer__legal small { color: var(--ui-text-muted); line-height: 1.5; }
+.hero-footer__links { display: flex; flex-wrap: wrap; align-items: start; justify-content: flex-end; gap: 12px 20px; }
+.hero-footer__legal { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--ui-border); padding-top: 16px; }
+@media (max-width: 620px) { .hero-footer__page { min-height: 390px; } .hero-footer__band { grid-template-columns: 1fr; } .hero-footer__links { justify-content: flex-start; } .hero-footer__legal { grid-column: auto; align-items: flex-start; flex-direction: column; } }
 .hero-descriptions { max-width: 980px; background: linear-gradient(135deg, var(--ui-surface), var(--ui-surface-muted)); }
 .hero-descriptions__board { display: grid; gap: 14px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius-card); background: var(--ui-surface); padding: clamp(16px, 3vw, 24px); }
 .hero-descriptions__card { display: grid; min-width: 0; gap: 12px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius-control); background: var(--ui-surface-muted); padding: 14px; }

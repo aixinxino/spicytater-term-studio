@@ -179,7 +179,7 @@
     {
       "id": "footer-hero",
       "role": "hero",
-      "title": "页面最下面，为什么还要留一块区域？",
+      "title": "读完正文后，用户接下来去哪里？",
       "headingPlan": {
         "outerTitle": "页脚把补充信息收在页面结尾",
         "avoidParaphrase": true
@@ -229,7 +229,7 @@
     {
       "id": "footer-confusion",
       "role": "confusion",
-      "title": "页脚 Footer和底部固定操作栏，什么时候不能互换？",
+      "title": "页脚 Footer 和底部固定操作栏，什么时候不能互换？",
       "headingPlan": {
         "outerTitle": "页脚 Footer与相邻尾部区域的职责分界",
         "avoidParaphrase": true
@@ -262,7 +262,7 @@
     {
       "id": "footer-anatomy",
       "role": "anatomy",
-      "title": "页脚 Footer由哪些真实部分组成？",
+      "title": "页脚 Footer 由哪些真实部分组成？",
       "headingPlan": {
         "outerTitle": "页脚 Footer在真实 DOM 中的组成",
         "avoidParaphrase": true
@@ -322,7 +322,7 @@
     {
       "id": "footer-agent-brief",
       "role": "agent-brief",
-      "title": "怎样把页脚 Footer需求交给 Agent？",
+      "title": "怎样把页脚 Footer 需求交给 Agent？",
       "headingPlan": {
         "outerTitle": "页脚 Footer实现时必须说清的边界",
         "avoidParaphrase": true

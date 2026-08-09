@@ -133,6 +133,13 @@
         </div>
       </template>
 
+      <template v-else-if="props.slug === 'footer'">
+        <div id="footer-catalog-subject" class="catalog-preview__illustration catalog-footer-preview" data-renderer-kind="footer-static" aria-label="页面底部页脚预览">
+          <div class="catalog-footer-preview__body"><i></i><i></i></div>
+          <footer><strong>城市漫游</strong><nav aria-label="页脚补充导航"><span>关于</span><span>帮助</span><span>隐私</span></nav><small>返回顶部 ↑</small></footer>
+        </div>
+      </template>
+
       <template v-else-if="kind === 'catalog-layout'">
         <div :id="`${props.slug}-catalog-subject`" class="catalog-preview__illustration catalog-mini catalog-mini--contract catalog-mini--layout-contract" :class="[`is-${coreCatalogPhase}`, `is-${catalogContractConfig.templateKey}`]" data-renderer-kind="catalog-layout" :data-layout-grammar="catalogContractConfig.templateKey" :aria-label="`${catalogContractConfig.title}布局预览`">
           <div class="catalog-layout__chrome"><span></span><span></span><span></span><strong>{{ catalogContractConfig.title }}</strong></div><div class="catalog-layout__zones"><span v-for="item in catalogContractConfig.items" :key="item.label"><b>{{ item.label }}</b><small>{{ item.value }}</small></span></div><div class="catalog-layout__result"><strong>{{ catalogContractCurrentValue }}</strong><small>{{ catalogContractStatus }}</small></div>
@@ -2924,6 +2931,14 @@ onBeforeUnmount(() => {
 .catalog-layout__result { display: flex; align-items: center; justify-content: space-between; gap: 5px; min-width: 0; }
 .catalog-layout__result strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 9px; }
 .catalog-layout__result small { color: var(--ui-text-muted); font-size: 8px; }
+.catalog-footer-preview { display: grid; align-content: end; min-height: 118px; overflow: hidden; border-radius: 10px; background: var(--ui-surface-muted); }
+.catalog-footer-preview__body { display: grid; gap: 6px; padding: 14px 16px 10px; }
+.catalog-footer-preview__body i { width: 72%; height: 5px; border-radius: 999px; background: var(--ui-border); }
+.catalog-footer-preview__body i:last-child { width: 45%; }
+.catalog-footer-preview footer { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; border-top: 1px solid var(--ui-border); background: var(--ui-surface); padding: 12px 14px; }
+.catalog-footer-preview footer strong { color: var(--ui-text); font-size: 10px; }
+.catalog-footer-preview footer nav { display: flex; justify-content: center; gap: 8px; color: var(--ui-text-muted); font-size: 8px; }
+.catalog-footer-preview footer small { color: var(--ui-action); font-size: 8px; white-space: nowrap; }
 .catalog-motion__stage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; min-width: 0; }
 .catalog-motion__stage span { position: relative; display: grid; justify-items: center; gap: 3px; min-width: 0; padding-block-end: 5px; }
 .catalog-motion__stage span::after { position: absolute; inset-block-end: 0; inset-inline: 0; height: 2px; background: var(--ui-border); content: ''; }

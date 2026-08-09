@@ -12,14 +12,14 @@
     "control": "shared-icon-only"
   },
   "canvasLayout": "subject-fill",
-  "eyebrow": "长页面滚到底部",
-  "title": "页面最下面，为什么还要留一块区域？",
+  "eyebrow": "读完正文后的下一步",
+  "title": "读完正文后，用户接下来去哪里？",
   "heroStoryboard": "进入长页面滚到底部后，先看到正文继续滚动，再露出页脚的品牌区、链接区和返回顶部，最后停在页脚完整可见。",
   "conceptHero": {
     "kind": "footer",
     "subjectLabel": "页面底部",
     "sceneLabel": "长页面 · 页尾收口",
-    "title": "页面最下面，为什么还要留一块区域？",
+    "title": "读完正文后，用户接下来去哪里？",
     "description": "Footer 把页面结尾的补充导航、说明和返回顶部入口收在一起。",
     "controlLabel": "页脚区域",
     "idleValue": "正文还在继续",
@@ -31,7 +31,7 @@
     "action": "向下滚动",
     "processingAction": "到页尾…",
     "successAction": "已到页脚",
-    "sceneType": "html-structure",
+    "sceneType": "footer-layout",
     "sourceScenarioId": "footer-hero",
     "autoplay": true
   }

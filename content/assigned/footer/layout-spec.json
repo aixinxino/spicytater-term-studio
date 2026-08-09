@@ -97,29 +97,29 @@
     {
       "role": "hero",
       "template": "hero-autoplay",
-      "title": "页面最下面，为什么还要留一块区域？"
+      "title": "读完正文后，用户接下来去哪里？"
     },
     {
       "role": "confusion",
       "template": "confusion",
-      "title": "页脚 Footer和底部固定操作栏，什么时候不能互换？"
+      "title": "页脚 Footer 和底部固定操作栏，什么时候不能互换？"
     },
     {
       "role": "anatomy",
       "template": "component-anatomy",
-      "title": "页脚 Footer由哪些真实部分组成？"
+      "title": "页脚 Footer 由哪些真实部分组成？"
     },
     {
       "role": "agent-brief",
       "template": "agent-quote",
-      "title": "怎样把页脚 Footer需求交给 Agent？"
+      "title": "怎样把页脚 Footer 需求交给 Agent？"
     }
   ],
   "sections": [
     {
       "role": "hero",
       "id": "footer-hero",
-      "layout": "single-subject-card"
+      "layout": "flat-page-to-footer"
     },
     {
       "role": "confusion",

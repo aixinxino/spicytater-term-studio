@@ -223,6 +223,7 @@ export const CONFIGURED_DEMO_CONCEPT_HERO_SCENES = [
   'tabs-panels',
   'popover-overlay',
   'alert-banner',
+  'footer-layout',
 ] as const
 
 export type ConfiguredDemoConceptHeroScene = typeof CONFIGURED_DEMO_CONCEPT_HERO_SCENES[number]
