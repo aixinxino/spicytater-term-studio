@@ -653,6 +653,19 @@
       </article>
       <p class="mt-3 rounded-[var(--ui-radius-control)] bg-[var(--ui-action-soft)] px-3 py-2 text-xs font-semibold leading-5 text-[var(--ui-text-muted)]">{{ clicked ? '当前标签已经移除，其他分类和文章内容保持不变。' : '标签只补充分类线索，可以独立移除，不会改写文章内容。' }}</p>
     </article>
+    <article v-else-if="kind === 'footer'" class="footer-anatomy w-full max-w-lg overflow-hidden rounded-[var(--ui-radius-card)] bg-[var(--ui-surface-muted)] text-left">
+      <div class="footer-anatomy__body" aria-hidden="true"><i></i><i></i><i></i></div>
+      <footer class="footer-anatomy__footer">
+        <div data-anatomy-part="brand" class="footer-anatomy__brand outline-offset-4 transition" :class="activeKey === 'brand' ? anatomyOutline : ''">
+          <strong>城市漫游</strong><small>发现值得停留的街区与路线</small>
+        </div>
+        <nav data-anatomy-part="links" class="footer-anatomy__links outline-offset-4 transition" :class="activeKey === 'links' ? anatomyOutline : ''" aria-label="页脚辅助链接">
+          <span>关于我们</span><span>使用帮助</span><span>隐私说明</span>
+        </nav>
+        <div data-anatomy-part="info" class="footer-anatomy__info outline-offset-4 transition" :class="activeKey === 'info' ? anatomyOutline : ''"><small>公开、免费地分享城市灵感</small></div>
+        <div data-anatomy-part="top" class="footer-anatomy__top outline-offset-4 transition" :class="activeKey === 'top' ? anatomyOutline : ''">返回顶部 ↑</div>
+      </footer>
+    </article>
     <article v-else-if="kind === 'css-card'" class="w-full max-w-lg rounded-[var(--ui-radius-card)] border border-[var(--ui-border)] bg-[var(--ui-surface)] p-4 text-left shadow-sm sm:p-5">
       <header data-anatomy-part="source" class="flex items-center justify-between gap-3 rounded-[var(--ui-radius-control)] bg-[var(--ui-surface-muted)] px-3 py-2.5 outline-offset-2 transition" :class="activeKey === 'source' ? anatomyOutline : ''">
         <span class="flex min-w-0 items-center gap-2 text-sm font-extrabold text-[var(--ui-text)]"><Save :size="17" class="shrink-0 text-[var(--ui-action)]" aria-hidden="true" />signup-card.css</span>
@@ -720,7 +733,7 @@
         </article>
       </main>
     </article>
-    <p class="mt-5 min-h-5 text-xs font-semibold text-[var(--ui-action)]" aria-live="polite">
+    <p v-if="kind !== 'footer'" class="mt-5 min-h-5 text-xs font-semibold text-[var(--ui-action)]" aria-live="polite">
       {{ promptMessage }}
     </p>
   </div>
@@ -908,4 +921,16 @@ watch(popoverAnatomyOpen, async () => {
   pointer-events: none;
   user-select: none;
 }
+.footer-anatomy__body { display: grid; align-content: end; gap: 7px; min-height: 116px; padding: 22px 24px; }
+.footer-anatomy__body i { display: block; width: 72%; height: 6px; border-radius: 999px; background: var(--ui-border); }
+.footer-anatomy__body i:nth-child(2) { width: 54%; }
+.footer-anatomy__body i:nth-child(3) { width: 36%; }
+.footer-anatomy__footer { display: grid; grid-template-columns: minmax(135px, 1fr) minmax(170px, 1.2fr); gap: 18px 24px; border-top: 1px solid var(--ui-border); background: var(--ui-surface); padding: 22px 24px; }
+.footer-anatomy__brand { display: grid; gap: 4px; }
+.footer-anatomy__brand strong { color: var(--ui-text); font-size: 15px; }
+.footer-anatomy__brand small, .footer-anatomy__info small { color: var(--ui-text-muted); font-size: 11px; line-height: 1.5; }
+.footer-anatomy__links { display: flex; flex-wrap: wrap; align-content: start; justify-content: flex-end; gap: 8px 13px; color: var(--ui-action); font-size: 11px; font-weight: 700; }
+.footer-anatomy__info, .footer-anatomy__top { border-top: 1px solid var(--ui-border); padding-top: 12px; }
+.footer-anatomy__top { justify-self: end; color: var(--ui-action); font-size: 11px; font-weight: 750; }
+@media (max-width: 520px) { .footer-anatomy__footer { grid-template-columns: 1fr; } .footer-anatomy__links { justify-content: flex-start; } .footer-anatomy__top { justify-self: start; } }
 </style>

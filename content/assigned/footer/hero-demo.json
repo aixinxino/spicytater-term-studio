@@ -12,7 +12,7 @@
     "control": "shared-icon-only"
   },
   "canvasLayout": "subject-fill",
-  "eyebrow": "读完正文后的下一步",
+  "eyebrow": "",
   "title": "读完正文后，用户接下来去哪里？",
   "heroStoryboard": "进入长页面滚到底部后，先看到正文继续滚动，再露出页脚的品牌区、链接区和返回顶部，最后停在页脚完整可见。",
   "conceptHero": {
