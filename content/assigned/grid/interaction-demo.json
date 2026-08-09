@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 3,
+  "slug": "grid",
+  "subject": {
+    "title": "Grid 布局",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "grid-anatomy"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "grid-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "grid-layout",
+        "label": "课程总览的 Grid 容器",
+        "placeholder": "点击编号查看真实部件"
+      },
+      "parts": [
+        {
+          "key": "container",
+          "dataAnatomyPart": "container",
+          "number": 1,
+          "title": "Grid 容器",
+          "english": "container",
+          "description": "包住同一总览的卡片，统一决定行列和占位规则。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"container\"]"
+        },
+        {
+          "key": "columns",
+          "dataAnatomyPart": "columns",
+          "number": 2,
+          "title": "列轨道",
+          "english": "grid-template-columns",
+          "description": "决定课程卡片在横向分成几列。",
+          "placement": "left",
+          "targetSelector": "[data-anatomy-part=\"columns\"]"
+        },
+        {
+          "key": "rows",
+          "dataAnatomyPart": "rows",
+          "number": 3,
+          "title": "行轨道",
+          "english": "grid-template-rows",
+          "description": "让上下两行的卡片在同一个网格中保持关系。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"rows\"]"
+        },
+        {
+          "key": "gap",
+          "dataAnatomyPart": "gap",
+          "number": 4,
+          "title": "卡片间距",
+          "english": "gap",
+          "description": "同时控制行与列之间的统一空隙。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"gap\"]"
+        },
+        {
+          "key": "items",
+          "dataAnatomyPart": "items",
+          "number": 5,
+          "title": "网格项目",
+          "english": "grid items",
+          "description": "真正占据网格单元的课程、时长、进度和待复习卡片。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"items\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；课程总览本身不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 Grid DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态网格。"
+      },
+      "id": "grid-anatomy"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "usage-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "Grid 布局 · 使用判断",
+      "title": "Grid 布局什么时候用、什么时候不用？",
+      "description": "每个判断配一张小案例，不堆叠重复说明。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "grid-usage-1",
+          "sourceScenarioId": "grid-usage-1",
+          "judgment": "use",
+          "title": "排课程总览卡片",
+          "summary": "课程、时长和进度需要在固定行列中对齐，Grid 能直接表达二维关系。",
+          "preview": {
+            "kind": "visual",
+            "visualGrammar": "grid",
+            "columns": 2,
+            "title": "排课程总览卡片",
+            "detail": "课程、时长和进度需要在固定行列中对齐，Grid 能直接表达二维关系。",
+            "items": [
+              {
+                "label": "课程",
+                "detail": "网页基础"
+              },
+              {
+                "label": "时长",
+                "detail": "12 分钟"
+              },
+              {
+                "label": "进度",
+                "detail": "68%"
+              }
+            ]
+          }
+        },
+        {
+          "id": "grid-usage-2",
+          "sourceScenarioId": "grid-usage-2",
+          "judgment": "avoid",
+          "title": "单行工具条不要上 Grid",
+          "summary": "导航按钮只需沿一个方向排列时，使用 Flex 更容易保持弹性间距。",
+          "preview": {
+            "kind": "visual",
+            "visualGrammar": "axis",
+            "title": "单行工具条不要上 Grid",
+            "detail": "导航按钮只需沿一个方向排列时，使用 Flex 更容易保持弹性间距。",
+            "items": [
+              {
+                "label": "内容",
+                "detail": "导航按钮"
+              },
+              {
+                "label": "排列关系",
+                "detail": "单行工具条"
+              },
+              {
+                "label": "更合适",
+                "detail": "Flex"
+              }
+            ]
+          }
+        }
+      ],
+      "id": "grid-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

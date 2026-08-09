@@ -135,12 +135,12 @@
     {
       "role": "behavior-scenarios",
       "id": "frontend-behavior-scenarios",
-      "layout": "single-scenario"
+      "layout": "left-editor-right-feedback"
     },
     {
       "role": "usage-scenarios",
       "id": "frontend-usage-scenarios",
-      "layout": "usage-cases"
+      "layout": "side-by-side-comparison"
     },
     {
       "role": "agent-brief",

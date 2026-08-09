@@ -1,0 +1,474 @@
+{
+  "subject": {
+    "title": "Grid 布局",
+    "englishName": "CSS Grid",
+    "slug": "grid",
+    "audience": "普通人",
+    "category": "前端与交互",
+    "subcategory": "页面布局",
+    "subcategoryKey": "PAGE_LAYOUT"
+  },
+  "pageGoal": "看懂 Grid 如何把页面分成行和列，让不同卡片在一个网格里对齐、占位并随屏幕缩放。",
+  "catalogScene": "课程卡片要按行和列放好，宽度变化时仍然对得齐。",
+  "catalogPreview": {
+    "schemaVersion": 2,
+    "templateKey": "grid",
+    "sourceScenarioId": "grid-catalog-preview",
+    "visibleLabels": [
+      "Grid",
+      "课程总览",
+      "网格已铺开"
+    ],
+    "caption": "两张课程卡落进两列轨道，行列间距一致。",
+    "behaviorContract": {
+      "schemaVersion": 2,
+      "sourceScenarioId": "grid-catalog-preview",
+      "scene": "课程卡片要按行和列放好，宽度变化时仍然对得齐。",
+      "sceneCausality": {
+        "actor": "浏览课程的用户",
+        "situation": "课程和时长信息挤在一列，找重点很慢",
+        "naturalAction": "铺开网格",
+        "subject": "同一课程总览里的两张信息卡",
+        "before": "两张卡片沿一列堆叠",
+        "after": "卡片进入两列网格，行列和间距保持一致",
+        "usefulConsequence": "用户能快速扫读课程概况并看出信息分区"
+      },
+      "promise": "点击“铺开网格”后，课程总览的两张信息卡从单列堆叠进入两列网格，并保留统一行列间距。",
+      "visibleSubject": {
+        "id": "grid-catalog-subject",
+        "kind": "term-catalog-card",
+        "label": "Grid 课程总览"
+      },
+      "control": {
+        "id": "grid-catalog-control",
+        "kind": "button",
+        "label": "铺开网格",
+        "interactive": true,
+        "directTrigger": true,
+        "valueSemantic": {
+          "kind": "layout",
+          "unit": "行列布局"
+        }
+      },
+      "initialValue": {
+        "value": "stacked",
+        "semanticKind": "layout",
+        "unit": "行列布局",
+        "visible": "单列堆叠"
+      },
+      "userAction": {
+        "event": "activate:grid-catalog-control",
+        "targetId": "grid-catalog-control",
+        "description": "铺开网格"
+      },
+      "processingState": {
+        "required": true,
+        "stateId": "processing",
+        "duplicateActivation": "blocked",
+        "disabledControlIds": [
+          "grid-catalog-control"
+        ],
+        "visibleEvidence": "正在建立行列轨道，按钮暂时不能重复触发。"
+      },
+      "resultValue": {
+        "value": "grid",
+        "semanticKind": "layout",
+        "unit": "行列布局",
+        "visible": "网格已铺开"
+      },
+      "resultMode": "subject-effect",
+      "visibleResult": {
+        "summary": "网格已铺开",
+        "value": "网格已铺开",
+        "valueRef": "resultValue.visible",
+        "effectRefs": [
+          "grid-catalog-effect"
+        ]
+      },
+      "observableEffects": [
+        {
+          "id": "grid-catalog-effect",
+          "targetId": "grid-catalog-subject",
+          "property": "display/grid-template-columns",
+          "from": "single-column",
+          "to": "two-column-grid",
+          "visibleEvidence": "两张信息卡从单列堆叠进入两列网格，并显示统一行列间距。",
+          "persistence": "until-reset"
+        }
+      ],
+      "stateModel": {
+        "initial": "stacked",
+        "states": [
+          "stacked",
+          "processing",
+          "grid"
+        ],
+        "transitions": [
+          {
+            "from": "stacked",
+            "event": "activate:grid-catalog-control",
+            "to": "processing"
+          },
+          {
+            "from": "processing",
+            "event": "local result",
+            "to": "grid"
+          }
+        ]
+      },
+      "failureBehavior": {
+        "trigger": null,
+        "retainedValueRef": "initialValue.value",
+        "visibleEvidence": "目录小案例不展开失败流程。",
+        "recoveryAction": "重新进入目录预览。"
+      },
+      "resetBehavior": {
+        "trigger": "重新进入目录预览",
+        "resultState": "stacked",
+        "cleanup": [
+          "恢复两张卡片单列堆叠",
+          "清除处理中和完成提示"
+        ]
+      },
+      "readOnly": false,
+      "notificationBehavior": null,
+      "accessibility": {
+        "name": "Grid 课程总览目录预览",
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space"
+        ]
+      },
+      "preview": {
+        "title": "课程总览",
+        "summary": "两张卡片单列堆叠",
+        "description": "Grid 把课程、时长、进度和待复习信息放进行列轨道。",
+        "action": "铺开网格",
+        "processingAction": "建立轨道中…",
+        "successAction": "网格已铺开",
+        "successSummary": "两张卡片已进入两列网格",
+        "visualGrammar": {
+          "kind": "layout",
+          "model": "grid",
+          "visibleItems": 2,
+          "columns": 2,
+          "rows": 2,
+          "placements": [
+            { "column": 1, "row": 1 },
+            { "column": 2, "row": 2 }
+          ]
+        },
+        "cards": [
+          {
+            "label": "课程",
+            "value": "网页基础"
+          },
+          {
+            "label": "时长",
+            "value": "12 分钟"
+          }
+        ]
+      }
+    }
+  },
+  "heroContract": {
+    "sourceScenarioId": "grid-hero",
+    "subject": "课程总览的 Grid 网格",
+    "mainScene": "学习首页需要把课程、进度、时长和待复习放在一块可扫读的区域里",
+    "teachingPoint": "Grid 由容器定义行列轨道和间距，让不同尺寸的卡片在同一张网格里对齐。",
+    "recognitionProof": {
+      "wholeObjectForm": "一个包含标题、四张课程卡片和网格规则的课程总览",
+      "structuralAnchors": [
+        "四张信息密度不同但属于同一总览的课程卡片",
+        "包住卡片并显示行列轨道的同一个网格容器"
+      ],
+      "partRelationships": [
+        "网格容器定义列和行，四张卡片占据对应网格单元并在统一间距中对齐"
+      ],
+      "plausibleAlternativeReading": "去掉文字后，它可能被误认为只是四张随意摆放的卡片，而不是由行列轨道统一安排的页面区域。"
+    },
+    "stateCount": 3,
+    "primaryChanges": [
+      "卡片从单列堆叠变成两列网格",
+      "容器显示列轨道和行轨道",
+      "不同内容高度的卡片在统一间距中保持对齐"
+    ],
+    "reentry": "共享图标按钮重新播放",
+    "reducedMotion": "直接停在四张卡片已经进入网格的最终结果。"
+  },
+  "sections": [
+    {
+      "id": "grid-hero",
+      "role": "hero",
+      "title": "四张卡片怎样自动放进网格？",
+      "headingPlan": {
+        "outerTitle": "Grid 让卡片对齐到行和列",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "Grid 让一个容器先建立行列轨道，再把同一总览里的卡片放进网格单元；重点是整体区域的对齐关系。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "课程总览里，课程、时长、进度和待复习属于同一个信息区域。Grid 先建立列和行，再让每张卡片占据清晰的网格位置。"
+        },
+        {
+          "type": "bullet",
+          "text": "开始时：四张卡片沿一列堆叠，信息区域没有形成可扫读的行列关系。"
+        },
+        {
+          "type": "bullet",
+          "text": "完成后：卡片进入两列网格，行、列和间距把不同信息对齐起来。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "四张卡片怎样自动放进网格？只展示课程总览这一组信息卡真实进入行列轨道的变化。",
+      "demoKind": "narrative",
+      "visibleCopy": {
+        "labels": [
+          "Grid · 课程总览",
+          "课程",
+          "进度",
+          "待复习"
+        ],
+        "states": [
+          "单列堆叠",
+          "正在建立轨道",
+          "网格已铺开"
+        ],
+        "feedback": [
+          "容器负责行、列和间距",
+          "课程信息可以快速扫读"
+        ]
+      },
+      "effectLogic": {
+        "playback": "hero-autoplay-on-visible",
+        "states": [
+          "stacked",
+          "processing",
+          "grid"
+        ],
+        "primaryChanges": [
+          "卡片从单列堆叠变成两列网格",
+          "容器出现行列轨道",
+          "卡片在统一间距中保持对齐"
+        ],
+        "completion": "hold-final",
+        "reentry": "shared-icon-replay",
+        "reducedMotion": "保留卡片已经进入网格的最终结果，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "grid-confusion",
+      "role": "confusion",
+      "title": "Grid 和 Flex、CSS，什么时候不能互换？",
+      "headingPlan": {
+        "outerTitle": "行列布局和相邻概念的职责分界",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "Grid 负责二维的行列布局；Flex 更适合一条轴上的排列，CSS 是承载规则的语言，三者不是同一层。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "当需求是让课程卡片同时对齐行和列时，用 Grid 解决二维空间关系；[[Flex 布局|flex]] 更适合一条轴上的排列，[[样式 CSS|css]] 负责写出规则。Grid ≠ Flex，也不是 CSS 本身。"
+        },
+        {
+          "type": "bullet",
+          "text": "想控制整块页面区域的列数、行高和卡片占位，先检查网格容器的轨道规则。"
+        },
+        {
+          "type": "bullet",
+          "text": "想让一行里的按钮或标签沿一个方向排开，处理的是 Flex；想改变颜色、边框或字体，处理的是 CSS 外观。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "Grid 和 Flex、CSS，什么时候不能互换？只保留课程总览这一个二维信息区域作为判断依据。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "Grid",
+          "Flex 布局",
+          "样式 CSS"
+        ],
+        "states": [],
+        "feedback": [
+          "先判断问题属于二维区域、一条轴还是外观规则"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "grid-anatomy",
+      "role": "anatomy",
+      "title": "Grid 由哪些真实部分组成？",
+      "headingPlan": {
+        "outerTitle": "Grid 在真实 DOM 中的组成",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "Grid 的关键是容器、列轨道、行轨道、间距和网格项目之间的真实关系。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "看课程总览的真实界面：标注会落在同一个 Grid 容器、它的行列规则、间距和四张网格卡片上。"
+        },
+        {
+          "type": "bullet",
+          "text": "点击编号或说明行可以固定当前部件，悬停离开后仍恢复已固定的部件。"
+        },
+        {
+          "type": "bullet",
+          "text": "容器、轨道和卡片都来自真实 DOM 测量，不用图片坐标猜位置。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "Grid 由哪些真实部分组成？只展示课程总览容器和网格项目的一个可定位例子。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "网格容器",
+          "列轨道",
+          "行轨道",
+          "卡片间距",
+          "网格项目"
+        ],
+        "states": [
+          "静态结构",
+          "定位部件"
+        ],
+        "feedback": [
+          "标注跟随真实 DOM"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 Grid DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "grid-usage-scenarios",
+      "role": "usage-scenarios",
+      "title": "Grid 布局什么时候用、什么时候不用？",
+      "headingPlan": {
+        "outerTitle": "用两个小案例判断是否适合",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "内容需要在行和列上对齐、占位或跨轨道时用 Grid；只是沿一个方向排开时用 Flex 更直接。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Grid 布局什么时候用、什么时候不用？先看任务边界，再看组件外观。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候用：课程、时长和进度需要在固定行列中对齐，Grid 能直接表达二维关系。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候不用：导航按钮只需沿一个方向排列时，使用 Flex 更容易保持弹性间距。"
+        },
+        {
+          "type": "paragraph",
+          "text": "怎么判断：先看用户要完成的任务和内容关系，再选择职责准确的组件。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "Grid 布局什么时候用、什么时候不用？只展示两个短案例，每个判断都配一个可读的小预览。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [],
+        "states": [],
+        "feedback": [
+          "每个判断配一个小案例"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "grid-agent-brief",
+      "role": "agent-brief",
+      "title": "怎样把 Grid 需求交给 Agent？",
+      "headingPlan": {
+        "outerTitle": "Grid 实现时必须说清的边界",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "给 Agent 说清列数、行列间距、卡片占位、最小宽度和窄屏降级结果，就能生成可验证的 Grid 布局。",
+      "body": [
+        {
+          "type": "quote",
+          "text": "请使用 Grid 实现课程总览：让课程、时长、进度和待复习四张同级卡片进入两列网格，设置 12px 的行列间距并让卡片内容从顶部对齐；当可用宽度不足时降为单列，不要把文字缩成不可读的小字；使用真实 DOM 和项目间距变量，在 390px 与 320px 宽度下不出现页面横向滚动。",
+          "attrs": {
+            "variant": "agent-prompt"
+          }
+        }
+      ],
+      "callout": null,
+      "demoPurpose": null,
+      "demoKind": "none",
+      "visibleCopy": null,
+      "effectLogic": null
+    }
+  ],
+  "agentRequest": "请使用 Grid 实现课程总览：让课程、时长、进度和待复习四张同级卡片进入两列网格，设置 12px 的行列间距并让卡片内容从顶部对齐；当可用宽度不足时降为单列，不要把文字缩成不可读的小字；使用真实 DOM 和项目间距变量，在 390px 与 320px 宽度下不出现页面横向滚动。",
+  "acceptance": [
+    "Hero 使用课程总览这一概念特有的四张信息卡，自动播放一次并停在最终网格结果。",
+    "Anatomy 的五个标注均来自真实 DOM，悬停、点击固定和离开恢复行为可验证。",
+    "目录预览只有一个代表性课程总览，点击后真实改变 display 和网格列轨道并保留结果。",
+    "页面在 1440px、720px、390px 和 320px 宽度下无页面横向滚动，窄屏降为单列。"
+  ],
+  "questions": [
+    {
+      "question": "Grid 最主要解决什么问题？",
+      "options": [
+        "让一组内容同时对齐到行和列，并由容器安排轨道、间距和占位",
+        "只负责把文字变成 Markdown",
+        "替代所有可复用组件"
+      ],
+      "answer": "让一组内容同时对齐到行和列，并由容器安排轨道、间距和占位",
+      "explanation": "Grid 的重点是二维区域中容器、轨道和网格项目之间的空间关系。"
+    },
+    {
+      "question": "课程总览中的行列间距应该由谁统一安排？",
+      "options": [
+        "包住网格项目的 Grid 容器",
+        "每张卡片各自手写不同的外边距",
+        "只用颜色暗示卡片之间的关系"
+      ],
+      "answer": "包住网格项目的 Grid 容器",
+      "explanation": "让容器统一安排间距，卡片数量和内容变化时更容易保持网格一致。"
+    },
+    {
+      "question": "窄屏空间不足时，Grid 布局更合理的处理是什么？",
+      "options": [
+        "降为单列，保留卡片的可读宽度和间距",
+        "把所有文字缩到看不清",
+        "制造页面横向滚动强行保留桌面两列"
+      ],
+      "answer": "降为单列，保留卡片的可读宽度和间距",
+      "explanation": "响应式网格应该优先保留内容可读性和可操作空间。"
+    }
+  ],
+  "takeaway": null,
+  "groupDecisions": {
+    "variants": {
+      "applicable": false,
+      "reason": "Grid 是二维空间规则，不是一个要展示多个外观版本的组件；行列取舍放进使用判断和布局案例中。"
+    },
+    "usageScenarios": {
+      "applicable": true,
+      "reason": "本词条存在明确的适用与不适用边界，已配置两个短案例和可见预览。"
+    }
+  }
+}

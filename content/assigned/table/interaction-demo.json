@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 3,
+  "slug": "table",
+  "subject": {
+    "title": "表格",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "variants",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "table-anatomy"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "table-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "table-layout",
+        "label": "订单记录表格",
+        "placeholder": "点击编号查看真实部件"
+      },
+      "parts": [
+        {
+          "key": "table",
+          "dataAnatomyPart": "table",
+          "number": 1,
+          "title": "表格主体",
+          "english": "table",
+          "description": "承载表头、记录和字段关系的整体数据区域。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"table\"]"
+        },
+        {
+          "key": "header",
+          "dataAnatomyPart": "header",
+          "number": 2,
+          "title": "字段表头",
+          "english": "thead",
+          "description": "说明每一列代表订单的哪个字段。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"header\"]"
+        },
+        {
+          "key": "row",
+          "dataAnatomyPart": "row",
+          "number": 3,
+          "title": "记录行",
+          "english": "tr",
+          "description": "把一条订单的不同字段值保持在同一行。",
+          "placement": "left",
+          "targetSelector": "[data-anatomy-part=\"row\"]"
+        },
+        {
+          "key": "cell",
+          "dataAnatomyPart": "cell",
+          "number": 4,
+          "title": "单元格",
+          "english": "td",
+          "description": "承载某条记录在某个字段中的具体值。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"cell\"]"
+        },
+        {
+          "key": "summary",
+          "dataAnatomyPart": "summary",
+          "number": 5,
+          "title": "汇总",
+          "english": "summary",
+          "description": "提供记录数量或当前筛选范围的整体结果。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"summary\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；记录内容不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 Table DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "table-anatomy"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "usage-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "表格 · 使用判断",
+      "title": "表格什么时候用、什么时候不用？",
+      "description": "每个判断配一张小案例，不堆叠重复说明。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "table-usage-1",
+          "sourceScenarioId": "table-usage-1",
+          "judgment": "use",
+          "title": "比较项目进度",
+          "summary": "每一行代表一个项目，每一列固定表达状态、负责人和更新时间。",
+          "preview": {
+            "kind": "list",
+            "title": "比较项目进度",
+            "detail": "每一行代表一个项目，每一列固定表达状态、负责人和更新时间。",
+            "rows": [
+              [
+                "记录",
+                "多个项目"
+              ],
+              [
+                "阅读方式",
+                "逐列比较"
+              ]
+            ],
+            "items": [
+              {
+                "label": "项目",
+                "detail": "官网改版"
+              },
+              {
+                "label": "状态",
+                "detail": "进行中"
+              },
+              {
+                "label": "更新",
+                "detail": "刚刚"
+              }
+            ]
+          }
+        },
+        {
+          "id": "table-usage-2",
+          "sourceScenarioId": "table-usage-2",
+          "judgment": "avoid",
+          "title": "单个对象改用 Descriptions",
+          "summary": "一个订单只需要读名称、时间和状态时，用描述列表更轻、更容易扫读。",
+          "preview": {
+            "kind": "list",
+            "title": "单个对象改用 Descriptions",
+            "detail": "一个订单只需要读名称、时间和状态时，用描述列表更轻、更容易扫读。",
+            "rows": [
+              [
+                "对象",
+                "一个订单"
+              ],
+              [
+                "更合适",
+                "Descriptions"
+              ]
+            ],
+            "items": [
+              {
+                "label": "对象",
+                "detail": "一个订单"
+              },
+              {
+                "label": "阅读方式",
+                "detail": "名称 / 时间 / 状态"
+              },
+              {
+                "label": "更合适",
+                "detail": "Descriptions"
+              }
+            ]
+          }
+        }
+      ],
+      "id": "table-usage-scenarios",
+      "role": "usage-scenarios"
+    },
+    "variants": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "variants-grid",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "表格 · 组件级变体",
+      "title": "表格的只读和可选择差异",
+      "description": "只看组件本身的呈现和语义差异，不带入业务流程。",
+      "effectLogic": null,
+      "variants": [
+        {
+          "id": "table-variant-1",
+          "title": "只读表格",
+          "componentType": "Table",
+          "kind": "table",
+          "presentation": "readonly",
+          "visualStyle": "固定列对齐",
+          "semanticPurpose": "快速比较记录字段",
+          "usageNote": "适合：只需要阅读和比较。",
+          "items": [
+            {
+              "key": "row-1",
+              "label": "官网改版",
+              "value": "进行中"
+            },
+            {
+              "key": "row-2",
+              "label": "年报设计",
+              "value": "已完成"
+            }
+          ],
+          "siblingDifference": {
+            "differsFromSiblingCardsBy": [
+              "行是否提供选择状态"
+            ]
+          }
+        },
+        {
+          "id": "table-variant-2",
+          "title": "可选择表格",
+          "componentType": "Table",
+          "kind": "table",
+          "presentation": "selectable",
+          "visualStyle": "固定列 + 行选择",
+          "semanticPurpose": "先选记录再执行批量动作",
+          "usageNote": "适合：后续动作依赖选中的记录。",
+          "items": [
+            {
+              "key": "row-1",
+              "label": "官网改版",
+              "value": "待选择"
+            },
+            {
+              "key": "row-2",
+              "label": "年报设计",
+              "value": "已选择"
+            }
+          ],
+          "siblingDifference": {
+            "differsFromSiblingCardsBy": [
+              "行选择会影响后续批量动作"
+            ]
+          }
+        }
+      ],
+      "id": "table-variants",
+      "role": "variants"
+    }
+  }
+}

@@ -1,0 +1,490 @@
+{
+  "subject": {
+    "title": "复选框 Checkbox",
+    "englishName": "Checkbox",
+    "slug": "checkbox",
+    "audience": "普通人"
+  },
+  "pageGoal": "看懂 Checkbox 是让多个彼此独立的选项可以同时成立的控件，并能判断它和 Radio 的区别。",
+  "catalogScene": "用户可以同时勾选几项，再一次保存成自己的清单。",
+  "catalogPreview": {
+    "schemaVersion": 2,
+    "templateKey": "checkbox",
+    "sourceScenarioId": "checkbox-catalog-picnic",
+    "visibleLabels": [
+      "周末野餐清单",
+      "带水壶",
+      "已选 1 / 1"
+    ],
+    "caption": "只展示“带水壶”一项，也能看懂多选入口。",
+    "behaviorContract": {
+      "schemaVersion": 2,
+      "sourceScenarioId": "checkbox-catalog-picnic",
+      "scene": "用户可以同时勾选几项，再一次保存成自己的清单。",
+      "promise": "目录卡片用一条野餐用品选项展示 Checkbox 的独立 checked 关系。",
+      "visibleSubject": {
+        "id": "catalog-picnic-card",
+        "kind": "checklist",
+        "label": "周末野餐清单"
+      },
+      "control": {
+        "id": "catalog-checkbox-control",
+        "kind": "checkbox",
+        "label": "带水壶",
+        "interactive": true,
+        "directTrigger": true,
+        "valueSemantic": {
+          "kind": "boolean",
+          "unit": "项目"
+        }
+      },
+      "initialValue": {
+        "value": false,
+        "semanticKind": "boolean",
+        "unit": "项目",
+        "visible": "未选中"
+      },
+      "userAction": {
+        "event": "change:catalog-checkbox-control",
+        "targetId": "catalog-checkbox-control",
+        "description": "勾选带水壶"
+      },
+      "processingState": {
+        "required": false,
+        "stateId": "processing",
+        "duplicateActivation": "可继续选择其他项目",
+        "disabledControlIds": [],
+        "visibleEvidence": "checked 标记立即出现"
+      },
+      "resultValue": {
+        "value": true,
+        "semanticKind": "boolean",
+        "unit": "项目",
+        "visible": "已选中"
+      },
+      "resultMode": "control-value",
+      "visibleResult": {
+        "summary": "带水壶已加入清单",
+        "value": "已选中",
+        "valueRef": "catalog-checkbox-control.checked",
+        "effectRefs": [
+          "catalog-checkbox-checked"
+        ]
+      },
+      "observableEffects": [
+        {
+          "id": "catalog-checkbox-checked",
+          "targetId": "catalog-picnic-card",
+          "property": "checked",
+          "from": "未选中",
+          "to": "已选中",
+          "visibleEvidence": "方框出现 checked 标记",
+          "persistence": "until-reset"
+        }
+      ],
+      "stateModel": {
+        "initial": "idle",
+        "states": [
+          "idle",
+          "selected"
+        ],
+        "transitions": [
+          {
+            "from": "idle",
+            "event": "change:catalog-checkbox-control",
+            "to": "selected"
+          }
+        ]
+      },
+      "failureBehavior": {
+        "trigger": null,
+        "retainedValueRef": null,
+        "visibleEvidence": "目录示意没有失败路径",
+        "recoveryAction": "不适用"
+      },
+      "resetBehavior": {
+        "trigger": "重新进入目录卡片",
+        "resultState": "idle",
+        "cleanup": [
+          "checked 标记",
+          "已选摘要"
+        ]
+      },
+      "readOnly": false,
+      "notificationBehavior": null,
+      "accessibility": {
+        "name": "带水壶",
+        "keyboard": [
+          "Tab 聚焦",
+          "Space 切换 checked"
+        ]
+      }
+    }
+  },
+  "heroContract": {
+    "subject": "Checkbox 复选框",
+    "mainScene": "周末野餐清单",
+    "teachingPoint": "每个选项都能独立选中，多个 checked 可以同时保留。",
+    "recognitionProof": {
+      "wholeObjectForm": "周末清单中的项目标题、多个可独立勾选的项目行和已选摘要",
+      "structuralAnchors": [
+        "清单标题",
+        "带方形指示器的项目行"
+      ],
+      "partRelationships": [
+        "标题位于项目列表上方，每个项目独立拥有方形指示器，已选摘要位于列表下方"
+      ],
+      "plausibleAlternativeReading": "也可能被误认为是一次只能保留一个答案的 Radio"
+    },
+    "stateCount": 3,
+    "primaryChanges": [
+      "一个选项从未选中变为 checked",
+      "第二个选项也被保留在 checked",
+      "组级结果同步显示多个已选项目"
+    ],
+    "reentry": "共享图标按钮重新播放",
+    "reducedMotion": "直接停在两个选项同时选中的结果。"
+  },
+  "sections": [
+    {
+      "id": "checkbox-hero",
+      "role": "hero",
+      "title": "为什么多个选项可以同时选中？",
+      "headingPlan": {
+        "outerTitle": "一份清单里的多项选择",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Checkbox 让每个选项独立成立，用户可以同时保留多个 checked。",
+      "body": [],
+      "callout": null,
+      "demoPurpose": "用一张野餐清单卡片演示两个独立选项先后被勾选，并停在多项保留的结果。",
+      "demoKind": "narrative",
+      "visibleCopy": {
+        "labels": [
+          "野餐用品",
+          "带水壶",
+          "带野餐垫",
+          "准备水果",
+          "当前选择"
+        ],
+        "states": [
+          "尚未选择",
+          "正在勾选",
+          "已选多个项目"
+        ],
+        "feedback": [
+          "每个选项独立成立",
+          "已选项目一起保留"
+        ]
+      },
+      "effectLogic": {
+        "playback": "hero-autoplay-on-visible",
+        "states": [
+          "idle",
+          "selecting",
+          "selected"
+        ],
+        "primaryChanges": [
+          "带水壶出现 checked",
+          "准备水果也保留 checked",
+          "当前选择同步为多个项目"
+        ],
+        "completion": "hold-final",
+        "reentry": "shared-icon-replay",
+        "reducedMotion": "保留最终多个 checked 和选择结果。"
+      }
+    },
+    {
+      "id": "checkbox-confusion",
+      "role": "confusion",
+      "title": "Checkbox 和 Radio，什么时候不能互换？",
+      "headingPlan": {
+        "outerTitle": "多选和单选的边界",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "先判断答案能否同时成立：可以多选用 Checkbox，只能选一个用 Radio，选项太多再考虑 Select。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "[[Checkbox|checkbox]] ≠ [[Radio|radio]]：野餐用品可以一起准备，所以用 Checkbox；配送方式只能选一种，所以用 Radio。选项很多且不需要同时比较时，再看 Select。"
+        },
+        {
+          "type": "bullet",
+          "text": "Checkbox 适合多个独立偏好同时成立。"
+        },
+        {
+          "type": "bullet",
+          "text": "Radio 适合一组互斥答案，改选时旧答案会取消。"
+        },
+        {
+          "type": "paragraph",
+          "text": "选项很多且不需要同时比较时，再用 Select 收起列表。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "把多选、单选和长列表的判断放在同一段文字中，避免只看圆角和颜色猜控件身份。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "可以多选",
+          "只能选一个",
+          "选项很多"
+        ],
+        "states": [],
+        "feedback": []
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "checkbox-anatomy",
+      "role": "anatomy",
+      "title": "一个能被正确使用的 Checkbox 组由哪些部分组成？",
+      "headingPlan": {
+        "outerTitle": "把一组 Checkbox 拆开看",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Checkbox 组由问题标题、真实 input、选项文字、checked indicator 和组级结果组成。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "看野餐用品这组真实控件：标题说明正在整理什么清单，每一行都有自己的 input 和文字，组级结果统一说明当前勾选了哪些项目。"
+        },
+        {
+          "type": "bullet",
+          "text": "每个 input 都能独立改变 checked。"
+        },
+        {
+          "type": "bullet",
+          "text": "选项文字和控件属于同一个 label 选择路径。"
+        },
+        {
+          "type": "bullet",
+          "text": "多个 checked 要能同时被看见，不能只靠颜色变化。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "展示 Checkbox 的结构对应关系；组成示意本身只读，编号和右侧说明负责查看结构。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "Checkbox 组",
+          "真实控件",
+          "选项文字",
+          "checked indicator",
+          "组级结果"
+        ],
+        "states": [
+          "静态结构",
+          "编号已定位"
+        ],
+        "feedback": [
+          "当前结构部位已说明"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "编号与真实 DOM 部位对应",
+          "右侧说明定位当前结构"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      }
+    },
+    {
+      "id": "checkbox-variants",
+      "role": "variants",
+      "title": "Checkbox 需要区分哪些展示状态？",
+      "headingPlan": {
+        "outerTitle": "四种组件自身的状态",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "变体只说明 Checkbox 自身的视觉状态，不带入保存清单或网络结果。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "四项分别表达未选中、已选中、禁用和半选；半选表示子项部分选中，不等于 checked。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "静态展示 Checkbox 组件状态和用途，不引入业务流程。",
+      "demoKind": "none",
+      "visibleCopy": {
+        "labels": [
+          "未选中",
+          "已选中",
+          "禁用",
+          "半选"
+        ],
+        "states": [],
+        "feedback": []
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "checkbox-behavior-scenarios",
+      "role": "behavior-scenarios",
+      "title": "用户勾选野餐用品后，清单结果怎样局部更新？",
+      "headingPlan": {
+        "outerTitle": "勾选之后只更新哪一块",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "行为场景只演示勾选和局部反馈，不展开完整的购物或订单流程。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "勾选多个用品后保存清单；每项 checked 保留，保存结果统一用全局消息反馈。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "用一个有真实清单外壳的局部交互，展示多个 Checkbox 的选择结果如何被保留。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "周末野餐清单",
+          "带水壶",
+          "带野餐垫",
+          "保存清单",
+          "清单已保存"
+        ],
+        "states": [
+          "初始已有一项",
+          "正在保存",
+          "保存完成"
+        ],
+        "feedback": [
+          "已选数量更新",
+          "局部保存反馈"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+        "primaryChanges": [
+          "多个选项同时显示 checked",
+          "已选摘要局部更新",
+          "保存后显示局部结果"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "checkbox-usage-scenarios",
+      "role": "usage-scenarios",
+      "title": "什么时候用 Checkbox，怎么避免把它当成单选？",
+      "headingPlan": {
+        "outerTitle": "用不用它先看答案关系",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "有多个独立条件需要一起保留时使用 Checkbox；如果答案只能成立一个，就改用 Radio。",
+      "body": [],
+      "callout": null,
+      "demoPurpose": "每个判断只配一个小案例：一个多选清单和一个不该使用 Checkbox 的单选场景。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "使用 Checkbox",
+          "不使用 Checkbox",
+          "野餐用品",
+          "配送方式"
+        ],
+        "states": [],
+        "feedback": []
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "checkbox-agent-brief",
+      "role": "agent-brief",
+      "title": "怎样把 Checkbox 需求直接告诉 Agent？",
+      "headingPlan": {
+        "outerTitle": "Checkbox 实现时必须说清的边界",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "把多选关系、选项范围、状态和局部结果一次说清楚，Agent 才能生成可复用的 Checkbox。",
+      "body": [
+        {
+          "type": "quote",
+          "text": "请使用共享 Checkbox 组件实现周末野餐清单：带水壶、带野餐垫、准备水果可以同时选中；每个选项只接受布尔 checked，支持未选中、已选中、禁用和 indeterminate 展示。勾选后在组附近更新已选摘要，保存只做本地确定性反馈并可重置。不要用 iframe、手写 CSS 圆圈或硬编码颜色。",
+          "attrs": {
+            "variant": "agent-prompt"
+          }
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "提供一段可以直接交给 Agent 的短需求。",
+      "demoKind": "none",
+      "visibleCopy": {
+        "labels": [
+          "共享 Checkbox",
+          "多选",
+          "局部反馈"
+        ],
+        "states": [],
+        "feedback": []
+      },
+      "effectLogic": null
+    }
+  ],
+  "agentRequest": "请使用共享 Checkbox 组件实现周末野餐清单：带水壶、带野餐垫、准备水果可以同时选中；每个选项只接受布尔 checked，支持未选中、已选中、禁用和 indeterminate 展示。勾选后在组附近更新已选摘要，保存只做本地确定性反馈并可重置。不要用 iframe、手写 CSS 圆圈或硬编码颜色。",
+  "acceptance": [
+    "Hero 能自动演示多个 checked 并停在最终结果。",
+    "Anatomy 组成示意中的 Checkbox 不可直接改变，编号和说明仍可定位结构。",
+    "行为场景中的 Checkbox 可多选，保存反馈可重置。",
+    "目录卡片只展示一条代表性选项。"
+  ],
+  "questions": [
+    {
+      "question": "野餐用品可以同时准备，应该使用什么？",
+      "options": [
+        "Checkbox",
+        "Radio",
+        "纯文字"
+      ],
+      "answer": "Checkbox",
+      "explanation": "多个独立项目可以同时成立，Checkbox 允许多个 checked 一起保留。"
+    },
+    {
+      "question": "用户勾选第二个项目后，哪项结果必须发生？",
+      "options": [
+        "第一个项目自动取消",
+        "两个项目都保持 checked，组级摘要同步",
+        "只改变颜色，不改变当前值"
+      ],
+      "answer": "两个项目都保持 checked，组级摘要同步",
+      "explanation": "Checkbox 的多选关系必须同时反映在真实 checked 和附近结果中。"
+    },
+    {
+      "question": "父级清单只选中部分子项时，适合展示什么？",
+      "options": [
+        "indeterminate 半选",
+        "Radio 唯一 checked",
+        "隐藏父级状态"
+      ],
+      "answer": "indeterminate 半选",
+      "explanation": "半选表示下级只完成了一部分，不等于所有子项都已选。"
+    }
+  ],
+  "takeaway": null,
+  "groupDecisions": {
+    "variants": {
+      "applicable": true,
+      "reason": "本词条有可从真实控件上识别的组件级呈现或状态差异，已配置静态变体组。"
+    },
+    "usageScenarios": {
+      "applicable": true,
+      "reason": "本词条存在明确的适用与不适用边界，已配置两个短案例和可见预览。"
+    }
+  }
+}

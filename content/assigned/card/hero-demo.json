@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 2,
+  "slug": "card",
+  "sectionId": "card-hero",
+  "title": "为什么商品适合做成卡片？",
+  "eyebrow": "商品信息卡片",
+  "text": "为什么商品适合做成卡片？只展示一个商品从连续摘要到独立信息块的真实变化。",
+  "kind": "card",
+  "templateKey": "concept-hero",
+  "enabled": true,
+  "renderMode": "configured-demo",
+  "playbackMode": "hero-autoplay",
+  "sourceScenarioId": "card-hero",
+  "canvasLayout": "subject-fill",
+  "heroStoryboard": "进入商品页后，先看到连续摘要，再进入正在整理卡片，最后停在带媒体、标题、价格和详情入口的独立卡片结果。",
+  "effectLogic": { "playback": "hero-autoplay-on-visible", "states": ["summary", "processing", "card"], "primaryChanges": ["摘要变成独立对象卡片", "媒体和重点信息形成边界", "详情入口绑定对象"], "completion": "hold-final", "reentry": "shared-icon-replay", "reducedMotion": "保留卡片最终结果，不播放装饰性移动。" },
+  "conceptHero": { "kind": "card", "subjectLabel": "周末轻量背包", "sceneLabel": "Card · 对象 → 信息块", "title": "为什么商品适合做成卡片？", "description": "Card 让一个商品拥有自己的媒体、信息和详情入口。", "controlLabel": "对象关系", "idleValue": "连续摘要", "processingValue": "正在整理卡片", "successValue": "卡片已展开", "resultIdle": "先看商品信息还没有共同的对象边界。", "resultProcessing": "正在把媒体、重点信息和入口收进一张卡片。", "resultSuccess": "现在可以先识别这个商品，再进入它自己的详情。", "action": "展开卡片", "processingAction": "整理卡片中…", "successAction": "卡片已展开", "sceneType": "card-layout", "sourceScenarioId": "card-hero", "autoplay": true }
+}

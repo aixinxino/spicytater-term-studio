@@ -1,0 +1,151 @@
+{
+  "status": "approved",
+  "version": "4.0.0",
+  "subject": {
+    "slug": "table",
+    "title": "表格"
+  },
+  "contentAuthority": "content-spec.json",
+  "layoutPrinciple": "布局示例只保留订单记录这一张代表性表格，让表头、记录行、单元格和汇总成为可观察的数据关系。",
+  "sharedCanvas": {
+    "width": "full",
+    "maxWidth": "1200px",
+    "sidePadding": "clamp(16px, 4vw, 48px)",
+    "background": "surface"
+  },
+  "tokens": {
+    "radiusCard": 12,
+    "radiusControl": 9,
+    "gapSection": 40,
+    "gapCard": 16,
+    "actionColor": "var(--ui-action)",
+    "mutedSurface": "var(--ui-surface-muted)"
+  },
+  "typography": {
+    "titleWeight": 700,
+    "sectionWeight": 700,
+    "bodyWeight": 400,
+    "labelWeight": 600,
+    "allowedWeights": [
+      400,
+      500,
+      600,
+      700
+    ]
+  },
+  "responsive": {
+    "breakpoints": [
+      1440,
+      720,
+      390,
+      320
+    ],
+    "rule": "桌面保持字段列和记录行的比较关系；390px 与 320px 可采用局部滚动或字段摘要，但不能让整页横向滚动，也不能丢失表头语义。"
+  },
+  "roleModel": {
+    "required": [
+      "hero",
+      "confusion",
+      "anatomy",
+      "agent-brief"
+    ],
+    "optional": [
+      "variants",
+      "behavior-scenarios",
+      "usage-scenarios"
+    ],
+    "agentLast": true
+  },
+  "changingTextContract": {
+    "rule": "表头、字段值、按钮文案和结果提示只在订单记录这一局部序列内同步更新。"
+  },
+  "sectionMapping": [
+    {
+      "role": "hero",
+      "template": "hero-autoplay",
+      "title": "为什么多条订单适合放进表格？"
+    },
+    {
+      "role": "confusion",
+      "template": "confusion",
+      "title": "表格和卡片网格、列表，什么时候不能互换？"
+    },
+    {
+      "role": "anatomy",
+      "template": "component-anatomy",
+      "title": "表格由哪些真实部分组成？"
+    },
+    {
+      "role": "variants",
+      "template": "variants-grid",
+      "title": "表格的只读和可选择差异"
+    },
+    {
+      "role": "usage-scenarios",
+      "template": "usage-scenarios",
+      "title": "表格什么时候用、什么时候不用？"
+    },
+    {
+      "role": "agent-brief",
+      "template": "agent-quote",
+      "title": "怎样把表格需求交给 Agent？"
+    }
+  ],
+  "sections": [
+    {
+      "role": "hero",
+      "id": "table-hero",
+      "layout": "single-subject-card"
+    },
+    {
+      "role": "confusion",
+      "id": "table-confusion",
+      "layout": "content"
+    },
+    {
+      "role": "anatomy",
+      "id": "table-anatomy",
+      "layout": "centered-anatomy"
+    },
+    {
+      "role": "variants",
+      "id": "table-variants",
+      "layout": "comparison-grid-natural"
+    },
+    {
+      "role": "usage-scenarios",
+      "id": "table-usage-scenarios",
+      "layout": "comparison-grid-natural"
+    },
+    {
+      "role": "agent-brief",
+      "id": "table-agent-brief",
+      "layout": "quote-last"
+    }
+  ],
+  "catalogPreviewLayout": {
+    "template": "table",
+    "rows": 1,
+    "representativeOnly": true,
+    "centered": true,
+    "maxWidth": "348px",
+    "caption": "订单记录的字段列和记录行",
+    "comparisonZoneMatrix": {
+      "groupId": "table-catalog-single-subject",
+      "cardIds": [
+        "table-catalog-subject"
+      ],
+      "tracks": [
+        {
+          "id": "table-catalog-subject-track",
+          "semanticRole": "primary-subject",
+          "targets": {
+            "table-catalog-subject": "table-catalog-layout"
+          },
+          "alignment": "stretch-to-natural-row"
+        }
+      ],
+      "nonHomologousPolicy": "use-noncomparative-layout"
+    }
+  }
+}

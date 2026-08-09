@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 3,
+  "slug": "textarea",
+  "subject": {
+    "title": "文本域 Textarea",
+    "englishName": "Textarea",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "variants",
+    "behavior-scenarios",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "textarea-anatomy",
+    "textarea-variants",
+    "textarea-behavior-scenarios",
+    "textarea-usage-scenarios"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "textarea-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "textarea",
+        "label": "反馈内容",
+        "placeholder": "请写下你的体验"
+      },
+      "parts": [
+        {
+          "key": "label",
+          "dataAnatomyPart": "label",
+          "number": 1,
+          "title": "字段标签",
+          "english": "label",
+          "description": "字段标签在文本域 Textarea中承担清楚、可验证的职责。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"label\"]"
+        },
+        {
+          "key": "field",
+          "dataAnatomyPart": "field",
+          "number": 2,
+          "title": "真实文本域",
+          "english": "textarea",
+          "description": "真实文本域在文本域 Textarea中承担清楚、可验证的职责。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"field\"]"
+        },
+        {
+          "key": "help",
+          "dataAnatomyPart": "help",
+          "number": 3,
+          "title": "帮助说明",
+          "english": "help",
+          "description": "帮助说明在文本域 Textarea中承担清楚、可验证的职责。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"help\"]"
+        },
+        {
+          "key": "counter",
+          "dataAnatomyPart": "counter",
+          "number": 4,
+          "title": "字数计数",
+          "english": "counter",
+          "description": "字数计数在文本域 Textarea中承担清楚、可验证的职责。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"counter\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；组件展示本身不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "textarea-anatomy"
+    },
+    "variants": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "variants-grid",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "文本域 Textarea · 组件级变体",
+      "title": "文本域 Textarea的组件状态",
+      "description": "只看组件本身，不带入业务流程。",
+      "effectLogic": null,
+      "variants": [
+        {
+          "id": "textarea-variant-1",
+          "sourceScenarioId": "textarea-variant-1",
+          "eyebrow": "短文本",
+          "title": "紧凑输入",
+          "componentType": "Textarea",
+          "presentation": "control",
+          "visualStyle": "单行高度",
+          "semanticPurpose": "只需要一小段值时使用",
+          "componentStates": [
+            "短文本"
+          ],
+          "usageNote": "适合：只需要一小段值时使用。",
+          "label": "姓名",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "textarea"
+        },
+        {
+          "id": "textarea-variant-2",
+          "sourceScenarioId": "textarea-variant-2",
+          "eyebrow": "多行文本",
+          "title": "长内容",
+          "componentType": "Textarea",
+          "presentation": "control",
+          "visualStyle": "允许换行",
+          "semanticPurpose": "收集反馈、说明和备注",
+          "componentStates": [
+            "多行文本"
+          ],
+          "usageNote": "适合：收集反馈、说明和备注。",
+          "label": "反馈内容",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "textarea"
+        },
+        {
+          "id": "textarea-variant-3",
+          "sourceScenarioId": "textarea-variant-3",
+          "eyebrow": "错误反馈",
+          "title": "不可提交",
+          "componentType": "Textarea",
+          "presentation": "control",
+          "visualStyle": "字段附近提示原因",
+          "semanticPurpose": "保留原文并说明修正方式",
+          "componentStates": [
+            "错误反馈"
+          ],
+          "usageNote": "适合：保留原文并说明修正方式。",
+          "label": "至少 8 个字",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "textarea"
+        }
+      ],
+      "id": "textarea-variants",
+      "role": "variants"
+    },
+    "behavior-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "behavior-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "文本域 Textarea · 短交互",
+      "title": "文本域 Textarea在真实场景中的局部反馈",
+      "description": "每个场景只有一个主要动作，结果可以重新进入。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留状态顺序和结果，不播放装饰性移动。"
+      },
+      "scenarios": [
+        {
+          "id": "textarea-action",
+          "sourceScenarioId": "textarea-behavior-textarea-action",
+          "eyebrow": "场景 1",
+          "title": "提交客服反馈",
+          "showShellHeader": false,
+          "showFieldLabels": false,
+          "shell": {
+            "mode": "surface",
+            "kind": "反馈表单",
+            "title": "反馈内容",
+            "detail": "填写内容会保留在当前字段。"
+          },
+          "fields": [
+            {
+              "id": "feedback",
+              "label": "体验反馈",
+              "value": "希望下次早点出餐",
+              "type": "textarea",
+              "placeholder": "写下你的体验",
+              "minLength": 8,
+              "required": true
+            }
+          ],
+          "action": {
+            "kind": "button",
+            "label": "提交反馈",
+            "icon": "check"
+          },
+          "notificationMode": "shared-message-host",
+          "outcome": "success",
+          "durationMs": 680,
+          "feedback": {
+            "idle": "写下反馈后提交。",
+            "processing": "提交中，内容暂时保留。",
+            "success": "反馈已提交。",
+            "failure": "提交失败，内容保留。"
+          },
+          "result": "结果：反馈已提交",
+          "resetLabel": "重新演示",
+          "showSurfaceReset": false,
+          "surfaceActionLayout": "inline-end"
+        }
+      ],
+      "id": "textarea-behavior-scenarios",
+      "role": "behavior-scenarios"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "usage-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "usageLayout": "side-by-side",
+      "showUsageSummaries": false,
+      "flattenUsagePreviews": true,
+      "eyebrow": "文本域 Textarea · 使用判断",
+      "title": "文本域 Textarea什么时候用？",
+      "description": "每个判断配一张小案例，不堆叠重复说明。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "textarea-usage-1",
+          "sourceScenarioId": "textarea-usage-1",
+          "judgment": "use",
+          "title": "提交多句反馈",
+          "summary": "用户在客服反馈长文本填写中确实需要它来完成一次清楚的操作。",
+          "preview": {
+            "kind": "textarea",
+            "eyebrow": "文本域 Textarea小案例",
+            "title": "提交一段客服反馈",
+            "detail": "多句反馈需要换行，提交后仍保留原文。",
+            "inputType": "text",
+            "inputValue": "午餐出餐很快，但座位区有点拥挤，希望下次能增加靠窗位置。",
+            "inputPlaceholder": "补充体验和建议"
+          }
+        },
+        {
+          "id": "textarea-usage-2",
+          "sourceScenarioId": "textarea-usage-2",
+          "judgment": "avoid",
+          "title": "只填姓名时用 Input",
+          "summary": "只填一行短内容时，使用 Input 更直接。",
+          "preview": {
+            "kind": "input",
+            "eyebrow": "输入框 Input小案例",
+            "title": "输入姓名",
+            "detail": "只填一行短内容，用 Input 更直接。",
+            "inputType": "text",
+            "inputValue": "阿宁",
+            "inputPlaceholder": "输入姓名"
+          }
+        }
+      ],
+      "id": "textarea-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

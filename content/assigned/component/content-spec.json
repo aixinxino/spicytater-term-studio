@@ -1,0 +1,527 @@
+{
+  "subject": {
+    "title": "组件 Component",
+    "englishName": "Component",
+    "slug": "component",
+    "audience": "普通人"
+  },
+  "pageGoal": "看懂组件如何把一段可复用的结构、外观和交互封装成可以反复使用的单元。",
+  "catalogScene": "同一套资料卡会在不同页面重复出现，样式和信息需要保持一致。",
+  "catalogPreview": {
+    "schemaVersion": 2,
+    "templateKey": "component",
+    "sourceScenarioId": "component-catalog-preview",
+    "visibleLabels": [
+      "组件 Component",
+      "资料卡",
+      "资料卡已更新"
+    ],
+    "caption": "以 ProfileCard 为例，看同一份结构如何在个人中心和评论区保持一致。",
+    "behaviorContract": {
+      "schemaVersion": 2,
+      "sourceScenarioId": "component-catalog-preview",
+      "scene": "同一套资料卡会在不同页面重复出现，样式和信息需要保持一致。",
+      "promise": "点击“更新资料”后，资料卡内部状态从“待更新”变成“已更新”，外部页面结构保持不变。",
+      "preview": {
+        "title": "个人资料卡",
+        "definitionLabel": "同一份定义",
+        "componentName": "ProfileCard",
+        "instances": [
+          {
+            "id": "component-catalog-account-instance",
+            "page": "个人中心",
+            "name": "阿宁",
+            "detail": "设计师",
+            "avatar": "阿"
+          },
+          {
+            "id": "component-catalog-comment-instance",
+            "page": "评论区",
+            "name": "阿宁",
+            "detail": "设计师",
+            "avatar": "阿"
+          }
+        ],
+        "idleStatus": "待更新",
+        "processingStatus": "同步中",
+        "successStatus": "已更新",
+        "action": "更新资料",
+        "processingAction": "同步中…",
+        "successAction": "资料卡已更新"
+      },
+      "visibleSubject": {
+        "id": "component-catalog-subject",
+        "kind": "term-catalog-card",
+        "label": "组件 Component"
+      },
+      "control": {
+        "id": "component-catalog-control",
+        "kind": "button",
+        "label": "更新资料",
+        "interactive": true,
+        "directTrigger": true,
+        "valueSemantic": {
+          "kind": "state",
+          "unit": ""
+        }
+      },
+      "initialValue": {
+        "value": "idle",
+        "semanticKind": "state",
+        "unit": "",
+        "visible": "资料卡待更新"
+      },
+      "userAction": {
+        "event": "activate:component-catalog-control",
+        "targetId": "component-catalog-control",
+        "description": "更新资料"
+      },
+      "processingState": {
+        "required": true,
+        "stateId": "processing",
+        "duplicateActivation": "blocked",
+        "disabledControlIds": [
+          "component-catalog-control"
+        ],
+        "visibleEvidence": "资料卡进入处理中，当前内容仍然可见。"
+      },
+      "resultValue": {
+        "value": "success",
+        "semanticKind": "state",
+        "unit": "",
+        "visible": "资料卡已更新"
+      },
+      "resultMode": "control-value",
+      "visibleResult": {
+        "summary": "资料卡已更新",
+        "value": "资料卡已更新",
+        "valueRef": "resultValue.visible",
+        "effectRefs": [
+          "component-catalog-effect"
+        ]
+      },
+      "observableEffects": [
+        {
+          "id": "component-catalog-effect",
+          "targetId": "component-catalog-control",
+          "property": "status",
+          "from": "资料卡待更新",
+          "to": "资料卡已更新",
+          "visibleEvidence": "资料卡状态和附近结果同步更新。",
+          "persistence": "until-reset"
+        }
+      ],
+      "stateModel": {
+        "initial": "idle",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+        "transitions": [
+          {
+            "from": "idle",
+            "event": "activate:component-catalog-control",
+            "to": "processing"
+          },
+          {
+            "from": "processing",
+            "event": "local result",
+            "to": "success"
+          }
+        ]
+      },
+      "failureBehavior": {
+        "trigger": null,
+        "retainedValueRef": "initialValue.value",
+        "visibleEvidence": "目录小案例不展开失败流程。",
+        "recoveryAction": "重新进入目录预览。"
+      },
+      "resetBehavior": {
+        "trigger": "重新进入目录预览",
+        "resultState": "idle",
+        "cleanup": [
+          "清除当前值和结果反馈"
+        ]
+      },
+      "readOnly": false,
+      "notificationBehavior": null,
+      "accessibility": {
+        "name": "组件 Component目录预览",
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space"
+        ]
+      }
+    }
+  },
+  "heroContract": {
+    "sourceScenarioId": "component-hero",
+    "subject": "Component：两个页面中的同一份 ProfileCard",
+    "mainScene": "以 ProfileCard 为例，个人中心和评论区同时使用同一套结构",
+    "teachingPoint": "看懂组件如何把一段可复用的结构、外观和交互封装成可以反复使用的单元。",
+    "recognitionProof": {
+      "wholeObjectForm": "两个页面各有一张结构相同的资料卡，头像、资料值和局部状态保持同一排列",
+      "structuralAnchors": [
+        "共享组件边界",
+        "头像与资料值",
+        "两个页面位置"
+      ],
+      "partRelationships": [
+        "同一份 ProfileCard 定义分别放进个人中心和评论区，两个实例保留相同的内部结构"
+      ],
+      "plausibleAlternativeReading": "也可能被误认为是两张独立的资料卡"
+    },
+    "stateCount": 3,
+    "primaryChanges": [
+      "同一 ProfileCard 出现在两个页面",
+      "组件收到一次资料更新",
+      "两个实例同时显示新资料"
+    ],
+    "reentry": "共享图标按钮重新播放",
+    "reducedMotion": "直接停在最终结果。"
+  },
+  "sections": [
+    {
+      "id": "component-hero",
+      "role": "hero",
+          "title": "为什么一块界面可以反复使用？",
+      "headingPlan": {
+        "outerTitle": "资料卡从初始到最终结果",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "组件的关键不是一张卡，而是同一份结构、外观和交互可以在不同页面复用。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Component 是可复用的界面单元；这里用同一份 ProfileCard 作为具体案例，放进个人中心和评论区后，两个页面都能复用相同的结构、外观和局部交互。"
+        },
+        {
+          "type": "bullet",
+          "text": "开始时：个人中心和评论区各显示一张结构相同的资料卡。"
+        },
+        {
+          "type": "bullet",
+          "text": "处理中：组件收到一次资料更新，两个实例保留原内容并等待同步。"
+        },
+        {
+          "type": "bullet",
+          "text": "完成后：两个实例一起显示新昵称，页面其他内容不受影响。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "为什么一块界面可以反复使用？以 ProfileCard 为例，展示 Component 的一个清楚案例。",
+      "demoKind": "narrative",
+      "visibleCopy": {
+          "labels": ["Component", "ProfileCard", "两个页面"],
+          "states": [
+            "同一组件",
+            "同步中",
+            "已同步"
+          ],
+          "feedback": [
+            "两个实例共享同一份资料",
+            "两个页面一起更新，其他内容保持不变"
+        ]
+      },
+      "effectLogic": {
+        "playback": "hero-autoplay-on-visible",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+          "primaryChanges": [
+            "同一 ProfileCard 出现在两个页面",
+            "组件收到一次资料更新",
+            "两个实例同时显示新资料"
+          ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "直接保留最终可见结果，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "component-confusion",
+      "role": "confusion",
+      "title": "组件 Component和网页结构 HTML，什么时候不能互换？",
+      "headingPlan": {
+        "outerTitle": "组件 Component与相邻控件的职责分界",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "组件 Component的身份来自它接收的值、执行的动作和最终结果，不是来自颜色或圆角。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "先看用户是在 ProfileCard 这个具体案例中填写、选择、移动还是执行动作：[[网页结构 HTML|html]] ≠ [[样式 CSS|css]]，外观相似也不代表职责相同。"
+        },
+        {
+          "type": "bullet",
+          "text": "如果用户要完成更新资料，页面必须把触发方式和结果说清楚。"
+        },
+        {
+          "type": "bullet",
+          "text": "在这个 ProfileCard 案例里，只在资料卡附近保留当前任务的状态和反馈。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "组件 Component和网页结构 HTML，什么时候不能互换？以 ProfileCard 为例展示一个清楚边界。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "组件 Component",
+          "网页结构 HTML",
+          "样式 CSS"
+        ],
+        "states": [],
+        "feedback": [
+          "先判断职责，再选择组件"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "component-anatomy",
+      "role": "anatomy",
+      "title": "组件 Component由哪些真实部分组成？",
+      "headingPlan": {
+        "outerTitle": "组件 Component在真实 DOM 中的组成",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "组件 Component的组成应该能在真实 DOM 中找到对应目标，说明、控件、值和反馈各自有清楚职责。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "看 ProfileCard 这个具体案例的真实界面：每个标注都对应一个页面部件，不用图片坐标猜位置。"
+        },
+        {
+          "type": "bullet",
+          "text": "结构预览保持只读；这里重点看 Component 的对象与标签、输入、动作和反馈如何组成当前界面。"
+        },
+        {
+          "type": "bullet",
+          "text": "资料卡本体只做静态结构展示，编号和说明行负责定位对应部件。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "组件 Component由哪些真实部分组成？以 ProfileCard 为例展示一个清楚结构。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "对象与标签",
+          "真实输入",
+          "提交动作",
+          "局部反馈"
+        ],
+        "states": [
+          "静态结构",
+          "定位部件"
+        ],
+        "feedback": [
+          "标注跟随真实 DOM"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "shared-icon-replay",
+        "reducedMotion": "保持静态布局。"
+      }
+    },
+    {
+      "id": "component-variants",
+      "role": "variants",
+      "title": "以 ProfileCard 为例，Component 有哪些组件级变体？",
+      "headingPlan": {
+        "outerTitle": "同一 ProfileCard 边界内，观察 Component 的信息密度和局部编辑差异",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "这里用 ProfileCard 说明 Component 的变体：边界保持不变，只改变信息密度或局部编辑能力。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "三张卡都保留 ProfileCard 边界，只改变信息密度或局部编辑能力。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "以 ProfileCard 为例，观察 Component 的三种组件级变体；只展示保持边界一致的资料卡表达。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "紧凑 Compact",
+          "完整 Detailed",
+          "可编辑 Editable"
+        ],
+        "states": [],
+        "feedback": [
+          "同一 ProfileCard 边界内的真实差异"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "component-behavior-scenarios",
+      "role": "behavior-scenarios",
+      "title": "以 ProfileCard 为例，Component 如何只改变自己的局部状态？",
+      "headingPlan": {
+        "outerTitle": "Component 内的 ProfileCard 只更新自己的局部状态",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "以 ProfileCard 为例，这个场景只让组件内部的昵称字段完成一次局部更新，不把它扩展成整页表单或跨页面流程。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "只更新 ProfileCard 内的昵称字段；保存后，反馈留在组件边界内，页面其他区域不变。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "以 ProfileCard 为例，观察 Component 的一次卡内编辑和局部反馈。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "ProfileCard",
+          "昵称字段",
+          "局部状态"
+        ],
+        "states": [
+          "可操作",
+          "处理中",
+          "已更新"
+        ],
+        "feedback": [
+          "昵称和卡内状态一起更新",
+          "结果留在组件边界内"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "idle",
+          "processing",
+          "success-or-failure"
+        ],
+        "primaryChanges": [
+          "主要动作进入处理中",
+          "局部反馈和最终结果可见"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留反馈顺序，不播放装饰性位移。"
+      }
+    },
+    {
+      "id": "component-usage-scenarios",
+      "role": "usage-scenarios",
+      "title": "以 ProfileCard 为例，什么时候值得抽成 Component？",
+      "headingPlan": {
+        "outerTitle": "只看两个关键卡片",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "ProfileCard 是这里的具体案例；当同一套结构和局部交互需要在多个页面保持一致时，才值得抽成 Component，单次出现且没有独立状态的内容留在页面中。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "当同一套结构和局部交互需要在多个页面保持一致时抽成 Component；只出现一次的说明留在页面中。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "用两张关键卡片做边界判断。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "ProfileCard",
+          "多个页面",
+          "一次性内容"
+        ],
+        "states": [],
+        "feedback": [
+          "结构和交互一起复用",
+          "留在当前页面"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "component-agent-brief",
+      "role": "agent-brief",
+      "title": "怎样把组件 Component需求交给 Agent？",
+      "headingPlan": {
+        "outerTitle": "组件 Component实现时必须说清的边界",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "给 Agent 说清楚组件职责、真实动作、状态变化和最终结果，就能生成可验证的实现。",
+      "body": [
+        {
+          "type": "quote",
+          "text": "请使用共享 Component 组件实现一个以 ProfileCard 为例的可复用资料卡：Component 把输入、展示和局部反馈组合成一个有边界的界面单元；保留真实值、处理中反馈和最终结果，失败时保留可重试入口。不要用 iframe、手写控件外观或硬编码颜色。",
+          "attrs": {
+            "variant": "agent-prompt"
+          }
+        }
+      ],
+      "callout": null,
+      "demoPurpose": null,
+      "demoKind": "none",
+      "visibleCopy": null,
+      "effectLogic": null
+    }
+  ],
+  "agentRequest": "请使用共享 Component 组件实现一个以 ProfileCard 为例的可复用资料卡：Component 把输入、展示和局部反馈组合成一个有边界的界面单元；保留真实值、处理中反馈和最终结果，失败时保留可重试入口。不要用 iframe、手写控件外观或硬编码颜色。",
+  "acceptance": [
+    "组件 Component的基础节点和可选节点按真实能力生成。",
+    "Hero 使用共享 Vue 组件并保留最终结果。",
+    "Anatomy 的标注来自真实 DOM，扩展节点不混入无关业务流程。",
+    "响应式宽度下没有空白占位或横向裁切。"
+  ],
+  "questions": [
+    {
+      "question": "组件 Component最主要解决什么问题？",
+      "options": [
+        "看懂组件如何把一段可复用的结构、外观和交互封装成可以反复使用的单元。",
+        "只改变颜色，不保存任何事实",
+        "替代所有其他页面结构"
+      ],
+      "answer": "看懂组件如何把一段可复用的结构、外观和交互封装成可以反复使用的单元。",
+      "explanation": "组件职责来自真实值、动作和结果。"
+    },
+    {
+      "question": "处理中时最合理的行为是什么？",
+      "options": [
+        "保留当前内容并暂时阻止重复操作",
+        "立即显示成功并清空字段",
+        "隐藏所有反馈"
+      ],
+      "answer": "保留当前内容并暂时阻止重复操作",
+      "explanation": "处理中表示动作已收到，结果还没有最终确定。"
+    },
+    {
+      "question": "给 Agent 的需求应该包含什么？",
+      "options": [
+        "组件职责、真实动作、状态变化和最终结果",
+        "只说优化一下",
+        "只给颜色和圆角"
+      ],
+      "answer": "组件职责、真实动作、状态变化和最终结果",
+      "explanation": "可执行需求必须能被实现和验收。"
+    }
+  ],
+  "takeaway": null,
+  "groupDecisions": {
+    "variants": {
+      "applicable": true,
+      "reason": "ProfileCard 在列表、个人中心和账号设置中会保持同一组件边界，同时出现紧凑、完整和可编辑三种真实呈现差异。"
+    },
+    "usageScenarios": {
+      "applicable": true,
+      "reason": "本词条存在明确的适用与不适用边界，已配置两个短案例和可见预览。"
+    }
+  }
+}

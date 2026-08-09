@@ -78,12 +78,12 @@
     {
       "role": "behavior-scenarios",
       "template": "behavior-scenarios",
-      "title": "链接 Link放进真实场景后怎样回应？"
+      "title": "点击“查看订单详情”后，入口和结果如何对应？"
     },
     {
       "role": "usage-scenarios",
       "template": "usage-scenarios",
-      "title": "链接 Link什么时候用、什么时候不用？"
+      "title": "什么时候用 Link，什么时候改用 Button？"
     },
     {
       "role": "agent-brief",
@@ -110,12 +110,23 @@
     {
       "role": "behavior-scenarios",
       "id": "link-behavior-scenarios",
-      "layout": "single-card-centered"
+      "layout": "browser-canvas-two-column",
+      "desktopTracks": "minmax(0, 1fr) minmax(260px, 0.8fr)",
+      "mobileTracks": "1fr",
+      "relationship": "左侧订单入口与右侧到达结果为同一画布中的同级区域",
+      "comparisonZoneMatrix": {
+        "subject": "link-order-row",
+        "control": "link-open-details-control",
+        "result": "link-order-destination"
+      }
     },
     {
       "role": "usage-scenarios",
       "id": "link-usage-scenarios",
-      "layout": "one-case-per-card"
+      "layout": "three-column-usage-cards",
+      "desktopTracks": "repeat(3, minmax(0, 1fr))",
+      "mobileTracks": "1fr",
+      "relationship": "三个使用判断是同级、紧凑且可并排比较的场景卡片"
     },
     {
       "role": "agent-brief",

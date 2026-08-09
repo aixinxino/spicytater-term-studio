@@ -1,0 +1,491 @@
+{
+  "subject": {
+    "title": "时间选择器 TimePicker",
+    "englishName": "TimePicker",
+    "slug": "time-picker",
+    "audience": "普通人"
+  },
+  "pageGoal": "看懂时间选择器如何让用户从小时和分钟中组成一个合法时间，并显示可选与不可选时段。",
+  "catalogScene": "会议要选一个具体开始时间，小时和分钟分开选更不容易搞错。",
+  "catalogPreview": {
+    "schemaVersion": 2,
+    "templateKey": "time-picker",
+    "sourceScenarioId": "time-picker-catalog-preview",
+    "visibleLabels": [
+      "时间选择器 TimePicker",
+      "开始时间",
+      "已预约 09:30"
+    ],
+    "caption": "小时和分钟选项落在同一个预约控件里。",
+    "behaviorContract": {
+      "schemaVersion": 2,
+      "sourceScenarioId": "time-picker-catalog-preview",
+      "scene": "会议要选一个具体开始时间，小时和分钟分开选更不容易搞错。",
+      "promise": "时间选择器 TimePicker在会议预约选择开始时间中把空白字段更新为已预约的 09:30。",
+      "preview": {
+        "title": "会议室预约时间",
+        "helper": "15 分钟步长",
+        "placeholder": "选择时间",
+        "visualGrammar": {
+          "kind": "control",
+          "model": "time-picker",
+          "visibleItems": 4
+        }
+      },
+      "visibleSubject": {
+        "id": "time-picker-catalog-subject",
+        "kind": "term-catalog-card",
+        "label": "时间选择器 TimePicker"
+      },
+      "dataFixturePolicy": {
+        "mode": "fixed-demo-fixture",
+        "referenceDate": "2026-08-08",
+        "fixedValues": [
+          "09:00",
+          "09:30",
+          "10:00"
+        ]
+      },
+      "control": {
+        "id": "time-picker-catalog-control",
+        "kind": "time-picker",
+        "label": "选择会议开始时间",
+        "interactive": true,
+        "directTrigger": true,
+        "valueSemantic": {
+          "kind": "time",
+          "unit": "HH:mm"
+        }
+      },
+      "initialValue": {
+        "value": "",
+        "semanticKind": "time",
+        "unit": "HH:mm",
+        "visible": "尚未选择时间"
+      },
+      "userAction": {
+        "event": "activate:time-picker-catalog-control",
+        "targetId": "time-picker-catalog-control",
+        "description": "选择并确认会议开始时间"
+      },
+      "processingState": {
+        "required": true,
+        "stateId": "processing",
+        "duplicateActivation": "blocked",
+        "disabledControlIds": [
+          "time-picker-catalog-control"
+        ],
+        "visibleEvidence": "时间选择器 TimePicker进入处理中，已选时间保持可见。"
+      },
+      "resultValue": {
+        "value": "09:30",
+        "semanticKind": "time",
+        "unit": "HH:mm",
+        "visible": "已预约 09:30"
+      },
+      "resultMode": "control-value",
+      "visibleResult": {
+        "summary": "已预约 09:30",
+        "value": "已预约 09:30",
+        "valueRef": "resultValue.visible",
+        "effectRefs": [
+          "time-picker-catalog-effect"
+        ]
+      },
+      "observableEffects": [
+        {
+          "id": "time-picker-catalog-effect",
+          "targetId": "time-picker-catalog-control",
+          "property": "value",
+          "from": "尚未选择时间",
+          "to": "已预约 09:30",
+          "visibleEvidence": "选择后的时间和附近结果同步更新。",
+          "persistence": "until-reset"
+        }
+      ],
+      "stateModel": {
+        "initial": "idle",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+        "transitions": [
+          {
+            "from": "idle",
+            "event": "activate:time-picker-catalog-control",
+            "to": "processing"
+          },
+          {
+            "from": "processing",
+            "event": "local result",
+            "to": "success"
+          }
+        ]
+      },
+      "failureBehavior": {
+        "trigger": null,
+        "retainedValueRef": "initialValue.value",
+        "visibleEvidence": "目录小案例不展开失败流程。",
+        "recoveryAction": "重新进入目录预览。"
+      },
+      "resetBehavior": {
+        "trigger": "重新进入目录预览",
+        "resultState": "idle",
+        "cleanup": [
+          "清除选择和结果反馈"
+        ]
+      },
+      "readOnly": false,
+      "notificationBehavior": null,
+      "accessibility": {
+        "name": "时间选择器 TimePicker目录预览",
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space"
+        ]
+      }
+    }
+  },
+  "heroContract": {
+    "sourceScenarioId": "time-picker-hero",
+    "subject": "会议开始时间",
+    "mainScene": "会议预约选择开始时间",
+    "teachingPoint": "看懂时间选择器如何让用户从小时和分钟中组成一个合法时间，并显示可选与不可选时段。",
+    "recognitionProof": {
+      "wholeObjectForm": "预约页面中的时间字段、时间候选面板和已选时间",
+      "structuralAnchors": [
+        "时间触发框",
+        "时间候选面板"
+      ],
+      "partRelationships": [
+        "候选时间从字段附近展开，选中时间回到同一字段"
+      ],
+      "plausibleAlternativeReading": "也可能被误认为是可以任意输入文字的 Input"
+    },
+    "stateCount": 3,
+    "primaryChanges": [
+      "请选择 09:30",
+      "正在确认会议室",
+      "已预约 09:30"
+    ],
+    "reentry": "共享图标按钮重新播放",
+    "reducedMotion": "直接停在最终结果。"
+  },
+  "sections": [
+    {
+      "id": "time-picker-hero",
+      "role": "hero",
+      "title": "时间怎样从小时和分钟组成一个值？",
+      "headingPlan": {
+        "outerTitle": "开始时间从初始到最终结果",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "看懂时间选择器如何让用户从小时和分钟中组成一个合法时间，并显示可选与不可选时段。",
+      "body": [],
+      "callout": null,
+      "demoPurpose": "时间怎样从小时和分钟组成一个值？只展示会议预约选择开始时间中的一个清楚例子。",
+      "demoKind": "narrative",
+      "visibleCopy": {
+        "labels": [
+          "时间选择器 TimePicker",
+          "开始时间"
+        ],
+        "states": [
+          "初始",
+          "处理中",
+          "完成"
+        ],
+        "feedback": [
+          "先选小时和分钟，再确认完整时间。",
+          "时间回到会议预约摘要。"
+        ]
+      },
+      "effectLogic": {
+        "playback": "hero-autoplay-on-visible",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+        "primaryChanges": [
+          "请选择 09:30",
+          "正在确认会议室",
+          "已预约 09:30"
+        ],
+        "completion": "hold-final",
+        "reentry": "shared-icon-replay",
+        "reducedMotion": "直接保留最终可见结果，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "time-picker-confusion",
+      "role": "confusion",
+      "title": "时间选择器 TimePicker和日期选择器 DatePicker，什么时候不能互换？",
+      "headingPlan": {
+        "outerTitle": "时间选择器 TimePicker与相邻控件的职责分界",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "时间选择器 TimePicker的身份来自它接收的值、执行的动作和最终结果，不是来自颜色或圆角。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "先看用户是在会议预约选择开始时间中填写、选择、移动还是执行动作：[[日期选择器 DatePicker|date-picker]] ≠ [[选择器 Select|select]]，外观相似也不代表职责相同。"
+        },
+        {
+          "type": "bullet",
+          "text": "如果用户要完成确认时间，页面必须把触发方式和结果说清楚。"
+        },
+        {
+          "type": "bullet",
+          "text": "在会议预约选择开始时间里，只在开始时间附近保留当前任务的状态和反馈。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "时间选择器 TimePicker和日期选择器 DatePicker，什么时候不能互换？只展示会议预约选择开始时间中的一个清楚例子。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "时间选择器 TimePicker",
+          "日期选择器 DatePicker",
+          "选择器 Select"
+        ],
+        "states": [],
+        "feedback": [
+          "先判断职责，再选择组件"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "time-picker-anatomy",
+      "role": "anatomy",
+      "title": "时间选择器 TimePicker由哪些真实部分组成？",
+      "headingPlan": {
+        "outerTitle": "时间选择器 TimePicker在真实 DOM 中的组成",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "时间选择器 TimePicker的组成应该能在真实 DOM 中找到对应目标，说明、控件、值和反馈各自有清楚职责。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "看会议预约选择开始时间里的真实界面：每个标注都对应一个页面部件，不用图片坐标猜位置。"
+        },
+        {
+          "type": "bullet",
+          "text": "结构预览保持只读；这里重点看TimePicker的字段标签和其他部件如何组成当前界面。"
+        },
+        {
+          "type": "bullet",
+          "text": "只有开始时间的控制区域可以操作，编号和说明只负责定位。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "时间选择器 TimePicker由哪些真实部分组成？只展示会议预约选择开始时间中的一个清楚例子。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "字段标签",
+          "真实控件",
+          "当前值",
+          "局部动作",
+          "反馈结果"
+        ],
+        "states": [
+          "静态结构",
+          "定位部件"
+        ],
+        "feedback": [
+          "标注跟随真实 DOM"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      }
+    },
+    {
+      "id": "time-picker-variants",
+      "role": "variants",
+      "title": "时间选择器 TimePicker有哪些组件级变体？",
+      "headingPlan": {
+        "outerTitle": "时间选择器 TimePicker自身状态的最小对照",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Variants 只描述组件本身的视觉、语义和局部状态，不带入保存订单或网络结果。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "变体只比较具体时间值是否已选和是否可操作；固定时段选择放到使用判断。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "时间选择器 TimePicker有哪些组件级变体？只展示会议预约选择开始时间中的一个清楚例子。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "Empty",
+          "Selected",
+          "Disabled"
+        ],
+        "states": [],
+        "feedback": [
+          "组件级展示，不混入业务结果"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "time-picker-behavior-scenarios",
+      "role": "behavior-scenarios",
+      "title": "时间选择器 TimePicker放进真实场景后怎样回应？",
+      "headingPlan": {
+        "outerTitle": "时间选择器 TimePicker动作后的局部反馈",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Behavior Scenario 只模拟一个真实业务外壳、一个主要动作和一个局部反馈，不做完整产品流程。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "选择会议开始时间后确认；具体时间留在字段中，确认结果统一用全局消息反馈。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "时间选择器 TimePicker放进真实场景后怎样回应？只展示会议预约选择开始时间中的一个清楚例子。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [],
+        "states": [
+          "可操作",
+          "处理中",
+          "完成或失败"
+        ],
+        "feedback": [
+          "主要动作有真实反馈",
+          "结果可重置"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "idle",
+          "processing",
+          "success-or-failure"
+        ],
+        "primaryChanges": [
+          "主要动作进入处理中",
+          "局部反馈和最终结果可见"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留反馈顺序，不播放装饰性位移。"
+      }
+    },
+    {
+      "id": "time-picker-usage-scenarios",
+      "role": "usage-scenarios",
+      "title": "时间选择器 TimePicker什么时候用、什么时候不用？",
+      "headingPlan": {
+        "outerTitle": "时间选择器 TimePicker使用判断的小案例",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Usage Scenario 只在存在真实使用判断时出现，用一张小案例说明何时使用、何时换成别的组件以及如何避免误用。",
+      "body": [],
+      "callout": null,
+      "demoPurpose": "时间选择器 TimePicker什么时候用、什么时候不用？只展示会议预约选择开始时间中的一个清楚例子。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [],
+        "states": [],
+        "feedback": [
+          "每个判断配一个小案例"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "time-picker-agent-brief",
+      "role": "agent-brief",
+      "title": "怎样把时间选择器 TimePicker需求交给 Agent？",
+      "headingPlan": {
+        "outerTitle": "时间选择器 TimePicker实现时必须说清的边界",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "给 Agent 说清楚组件职责、真实动作、状态变化和最终结果，就能生成可验证的实现。",
+      "body": [
+        {
+          "type": "quote",
+          "text": "请使用共享 TimePicker 组件实现会议预约选择开始时间：TimePicker 把时间拆成可理解的选择步骤，最后回到一个完整字段值。；保留真实值、处理中反馈和最终结果，失败时保留可重试入口。不要用 iframe、手写控件外观或硬编码颜色。",
+          "attrs": {
+            "variant": "agent-prompt"
+          }
+        }
+      ],
+      "callout": null,
+      "demoPurpose": null,
+      "demoKind": "none",
+      "visibleCopy": null,
+      "effectLogic": null
+    }
+  ],
+  "agentRequest": "请使用共享 TimePicker 组件实现会议预约选择开始时间：TimePicker 把时间拆成可理解的选择步骤，最后回到一个完整字段值。；保留真实值、处理中反馈和最终结果，失败时保留可重试入口。不要用 iframe、手写控件外观或硬编码颜色。",
+  "acceptance": [
+    "时间选择器 TimePicker的基础节点和可选节点按真实能力生成。",
+    "Hero 使用共享 Vue 组件并保留最终结果。",
+    "Anatomy 的标注来自真实 DOM，扩展节点不混入无关业务流程。",
+    "响应式宽度下没有空白占位或横向裁切。"
+  ],
+  "questions": [
+    {
+      "question": "时间选择器 TimePicker最主要解决什么问题？",
+      "options": [
+        "看懂时间选择器如何让用户从小时和分钟中组成一个合法时间，并显示可选与不可选时段。",
+        "只改变颜色，不保存任何事实",
+        "替代所有其他页面结构"
+      ],
+      "answer": "看懂时间选择器如何让用户从小时和分钟中组成一个合法时间，并显示可选与不可选时段。",
+      "explanation": "组件职责来自真实值、动作和结果。"
+    },
+    {
+      "question": "处理中时最合理的行为是什么？",
+      "options": [
+        "保留当前内容并暂时阻止重复操作",
+        "立即显示成功并清空字段",
+        "隐藏所有反馈"
+      ],
+      "answer": "保留当前内容并暂时阻止重复操作",
+      "explanation": "处理中表示动作已收到，结果还没有最终确定。"
+    },
+    {
+      "question": "给 Agent 的需求应该包含什么？",
+      "options": [
+        "组件职责、真实动作、状态变化和最终结果",
+        "只说优化一下",
+        "只给颜色和圆角"
+      ],
+      "answer": "组件职责、真实动作、状态变化和最终结果",
+      "explanation": "可执行需求必须能被实现和验收。"
+    }
+  ],
+  "takeaway": null,
+  "groupDecisions": {
+    "variants": {
+      "applicable": true,
+      "reason": "本词条有可从真实控件上识别的组件级呈现或状态差异，已配置静态变体组。"
+    },
+    "usageScenarios": {
+      "applicable": true,
+      "reason": "本词条存在明确的适用与不适用边界，已配置两个短案例和可见预览。"
+    }
+  }
+}

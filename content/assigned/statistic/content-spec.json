@@ -1,0 +1,561 @@
+{
+  "subject": {
+    "title": "统计数据 Statistic",
+    "englishName": "Statistic",
+    "slug": "statistic",
+    "audience": "普通人"
+  },
+  "pageGoal": "看懂 Statistic 如何把一个关键指标的标签、数值、单位、趋势和辅助说明放在一起，帮助用户快速判断，不负责多条记录比较或直接编辑。",
+  "catalogScene": "首页要把几个最重要的数字放大，让用户一眼看到变化。",
+  "catalogPreview": {
+    "schemaVersion": 2,
+    "templateKey": "statistic",
+    "sourceScenarioId": "statistic-catalog-preview",
+    "visibleLabels": [
+      "Statistic",
+      "本周学习概览",
+      "指标已更新"
+    ],
+    "caption": "主数字、单位和趋势放在同一块，变化可见。",
+    "behaviorContract": {
+      "schemaVersion": 2,
+      "sourceScenarioId": "statistic-catalog-preview",
+      "scene": "首页要把几个最重要的数字放大，让用户一眼看到变化。",
+      "sceneCausality": {
+        "actor": "正在查看学习进度的用户",
+        "situation": "首页需要先给出今天完成了多少项，以及和昨天相比的变化",
+        "naturalAction": "刷新指标",
+        "subject": "同一个学习指标的标签、数值和趋势",
+        "before": "指标显示旧的完成数和趋势",
+        "after": "指标更新为最新完成数，趋势仍贴着同一个数值",
+        "usefulConsequence": "用户可以先判断整体进度，再决定是否进入详细记录"
+      },
+      "promise": "点击“刷新指标”后，同一个 Statistic 会显示最新数值、单位和趋势。",
+      "visibleSubject": {
+        "id": "statistic-catalog-subject",
+        "kind": "term-catalog-card",
+        "label": "统计数据 Statistic"
+      },
+      "control": {
+        "id": "statistic-catalog-control",
+        "kind": "button",
+        "label": "刷新指标",
+        "interactive": true,
+        "directTrigger": true,
+        "valueSemantic": {
+          "kind": "metric",
+          "unit": "项"
+        }
+      },
+      "initialValue": {
+        "value": "128",
+        "semanticKind": "metric",
+        "unit": "项",
+        "visible": "128 项"
+      },
+      "userAction": {
+        "event": "activate:statistic-catalog-control",
+        "targetId": "statistic-catalog-control",
+        "description": "刷新指标"
+      },
+      "processingState": {
+        "required": true,
+        "stateId": "processing",
+        "duplicateActivation": "blocked",
+        "disabledControlIds": [
+          "statistic-catalog-control"
+        ],
+        "visibleEvidence": "正在同步今日完成数，原来的指标仍然可读。"
+      },
+      "resultValue": {
+        "value": "146",
+        "semanticKind": "metric",
+        "unit": "项",
+        "visible": "146 项"
+      },
+      "resultMode": "subject-effect",
+      "visibleResult": {
+        "summary": "指标已更新",
+        "value": "146 项",
+        "valueRef": "resultValue.visible",
+        "effectRefs": [
+          "statistic-catalog-effect"
+        ]
+      },
+      "observableEffects": [
+        {
+          "id": "statistic-catalog-effect",
+          "targetId": "statistic-catalog-layout",
+          "property": "text",
+          "from": "128 项",
+          "to": "146 项",
+          "visibleEvidence": "主数值、单位和趋势一起更新，指标标签和辅助说明仍保持清楚。",
+          "persistence": "until-reset"
+        }
+      ],
+      "stateModel": {
+        "initial": "stale",
+        "states": [
+          "stale",
+          "processing",
+          "updated"
+        ],
+        "transitions": [
+          {
+            "from": "stale",
+            "event": "activate:statistic-catalog-control",
+            "to": "processing"
+          },
+          {
+            "from": "processing",
+            "event": "local result",
+            "to": "updated"
+          }
+        ]
+      },
+      "failureBehavior": {
+        "trigger": null,
+        "retainedValueRef": "initialValue.value",
+        "visibleEvidence": "目录小案例不展开失败流程。",
+        "recoveryAction": "重新进入目录预览。"
+      },
+      "resetBehavior": {
+        "trigger": "重新进入目录预览",
+        "resultState": "stale",
+        "cleanup": [
+          "恢复旧的完成数",
+          "清除同步中和完成提示"
+        ]
+      },
+      "readOnly": false,
+      "notificationBehavior": null,
+      "accessibility": {
+        "name": "统计数据目录预览",
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space"
+        ]
+      },
+      "preview": {
+        "title": "今日完成",
+        "idleStatus": "待刷新",
+        "processingStatus": "同步中",
+        "successStatus": "指标已更新",
+        "idleValue": "128",
+        "processingValue": "…",
+        "successValue": "146",
+        "unit": "项",
+        "trend": "+12.8%",
+        "trendLabel": "较昨日",
+        "description": "Statistic 让一个关键指标的数值、单位和趋势一起被快速读到。",
+        "action": "刷新指标",
+        "processingAction": "同步中…",
+        "successAction": "指标已更新",
+        "visualGrammar": {
+          "kind": "metric",
+          "model": "single-metric",
+          "visibleItems": 1
+        }
+      }
+    }
+  },
+  "heroContract": {
+    "sourceScenarioId": "statistic-hero",
+    "subject": "学习进度指标",
+    "mainScene": "用户打开学习概览，需要先读到今天完成了多少项以及趋势如何",
+    "teachingPoint": "Statistic 用标签、主数值、单位、趋势和辅助说明表达一个关键指标；它不是多条记录的比较表，也不是可直接编辑的输入框。",
+    "recognitionProof": {
+      "wholeObjectForm": "一个指标卡里有清楚的标题、突出的主数值、单位和相邻趋势",
+      "structuralAnchors": [
+        "指标标签",
+        "主数值",
+        "单位",
+        "趋势",
+        "辅助说明"
+      ],
+      "partRelationships": [
+        "趋势和单位都服务于同一个主数值，不能离开指标标签单独猜含义"
+      ],
+      "plausibleAlternativeReading": "也可能被误认为是普通正文里的一个数字"
+    },
+    "stateCount": 3,
+    "primaryChanges": [
+      "旧指标",
+      "正在同步",
+      "最新指标"
+    ],
+    "reentry": "共享图标按钮重新播放",
+    "reducedMotion": "直接停在最新指标结果。"
+  },
+  "sections": [
+    {
+      "id": "statistic-hero",
+      "role": "hero",
+      "title": "Statistic 为什么要突出一个主数值？",
+      "headingPlan": {
+        "outerTitle": "主数值、单位和趋势保持同一阅读单元",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "Statistic 把一个关键指标的标签、主数值、单位、趋势和辅助说明放在同一个阅读单元里，用户可以先快速判断，再进入详情。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "学习概览里，用户通常先想知道今天完成了多少项。Statistic 会把“今日完成”、主数值 128、单位“项”和“较昨日”的趋势放在一起，避免用户先翻找明细。"
+        },
+        {
+          "type": "bullet",
+          "text": "开始时：指标显示上一轮同步得到的 128 项，趋势说明它和昨天相比的变化。"
+        },
+        {
+          "type": "bullet",
+          "text": "完成后：主数值更新为 146 项，标签、单位、趋势和辅助说明仍属于同一个指标。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "一个指标的主数值、单位和趋势在同一视觉单元里变化。",
+      "demoKind": "narrative",
+      "visibleCopy": {
+        "labels": [
+          "今日完成",
+          "主数值",
+          "单位",
+          "趋势"
+        ],
+        "states": [
+          "旧指标",
+          "正在同步",
+          "最新指标"
+        ],
+        "feedback": [
+          "主数值先被读到",
+          "趋势仍然贴着同一个指标"
+        ]
+      },
+      "effectLogic": {
+        "playback": "hero-autoplay-on-visible",
+        "states": [
+          "stale",
+          "processing",
+          "updated"
+        ],
+        "primaryChanges": [
+          "主数值更新",
+          "单位和趋势保持对应",
+          "指标边界保持清楚"
+        ],
+        "completion": "hold-final",
+        "reentry": "shared-icon-replay",
+        "reducedMotion": "保留最新指标结果，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "statistic-confusion",
+      "role": "confusion",
+      "title": "Statistic 和描述列表、表格，什么时候不能互换？",
+      "headingPlan": {
+        "outerTitle": "关键指标与字段摘要、记录比较的职责分界",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "Statistic 适合先读一个关键指标，[[描述列表|descriptions]] ≠ [[表格|table]]；描述列表读取一个对象的字段摘要，表格比较多条记录。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "当页面需要让用户先读一个总数、比例或趋势时，使用 Statistic；[[描述列表|descriptions]] ≠ [[表格|table]]，它们都能展示字段，但分别服务于单对象摘要和多记录比较。"
+        },
+        {
+          "type": "bullet",
+          "text": "想知道“本周完成了多少项、比昨天变化多少”，处理的是 Statistic。"
+        },
+        {
+          "type": "bullet",
+          "text": "想查看同一个配送单的收件人、方式和状态，处理的是描述列表；想比较很多订单的状态和金额，处理的是表格。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "Statistic 和描述列表、表格，什么时候不能互换？只保留学习概览的关键指标作为判断依据。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "统计数据 Statistic",
+          "描述列表 Descriptions",
+          "表格 Table"
+        ],
+        "states": [],
+        "feedback": [
+          "先判断页面要读一个结论，还是查看字段与记录"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "statistic-anatomy",
+      "role": "anatomy",
+      "title": "Statistic 由哪些真实部分组成？",
+      "headingPlan": {
+        "outerTitle": "统计数据在真实 DOM 中的组成",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "统计数据的关键不是放大字体，而是让指标标签、主数值、单位、趋势和辅助说明形成可读关系。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "看学习概览里的真实指标：标注会落在指标容器、标签、主数值、单位、趋势和辅助说明上。"
+        },
+        {
+          "type": "bullet",
+          "text": "点击编号或说明行可以固定当前部件，悬停离开后恢复已固定的部件。"
+        },
+        {
+          "type": "bullet",
+          "text": "标注来自真实 DOM 的指标部件，不用图片坐标猜趋势属于哪个数值。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "Statistic 由哪些真实部分组成？只展示一个学习指标的容器、标签、数值、单位、趋势和辅助说明。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "指标容器",
+          "指标标签",
+          "主数值",
+          "单位",
+          "趋势",
+          "辅助说明"
+        ],
+        "states": [
+          "静态结构",
+          "定位部件"
+        ],
+        "feedback": [
+          "标注跟随真实 DOM"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 Statistic DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "statistic-variants",
+      "role": "variants",
+      "title": "Statistic 有哪些组件级变体？",
+      "headingPlan": {
+        "outerTitle": "关键指标自身的最小对照",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "变体只描述指标的展示密度和辅助信息，不把 Statistic 变成明细表或编辑表单。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Statistic 的变体只回答“用户要先读哪种指标”，不扩展成可编辑控件或完整数据分析页。"
+        },
+        {
+          "type": "bullet",
+          "text": "单值型只突出一个数字和单位，适合首页快速扫描。"
+        },
+        {
+          "type": "bullet",
+          "text": "趋势型在主数值旁补充上升或下降方向；紧凑型则减少留白，适合侧栏或卡片摘要。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "Statistic 有哪些组件级变体？只展示同一个学习指标在单值、趋势和紧凑密度下的阅读关系。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "单值",
+          "趋势",
+          "紧凑"
+        ],
+        "states": [],
+        "feedback": [
+          "组件级展示，不混入明细查询"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "statistic-behavior-scenarios",
+      "role": "behavior-scenarios",
+      "title": "Statistic 放进真实场景后怎样回应？",
+      "headingPlan": {
+        "outerTitle": "刷新指标后的局部反馈",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "Behavior Scenario 只模拟一个学习概览、一个刷新动作和一个指标更新结果，主数值、单位和趋势始终保持对应。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "场景围绕学习概览中的一个主要动作：先看到旧指标，再看到同步中和最新结果，页面其他内容不被替换。"
+        },
+        {
+          "type": "bullet",
+          "text": "独立场景：今日完成数从 128 项更新为 146 项。"
+        },
+        {
+          "type": "bullet",
+          "text": "本地模拟 Statistic 的局部反馈，重新进入会清理当前结果并回到旧指标。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "Statistic 放进真实场景后怎样回应？只展示学习概览中刷新一个指标的清楚例子。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [],
+        "states": [
+          "可刷新",
+          "同步中",
+          "已更新"
+        ],
+        "feedback": [
+          "主指标局部更新",
+          "结果可重置"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "idle",
+          "processing",
+          "success-or-failure"
+        ],
+        "primaryChanges": [
+          "刷新动作进入同步中",
+          "主数值和趋势更新"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留反馈顺序，不播放装饰性位移。"
+      }
+    },
+    {
+      "id": "statistic-usage-scenarios",
+      "role": "usage-scenarios",
+      "title": "统计数据 Statistic什么时候用、什么时候不用？",
+      "headingPlan": {
+        "outerTitle": "用两个小案例判断是否适合",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "首页需要突出一个关键指标及其趋势时用 Statistic；需要查看多条记录或编辑明细时换成表格、列表或表单。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "统计数据 Statistic什么时候用、什么时候不用？先看任务边界，再看组件外观。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候用：把标签、数值、单位和趋势放在一起，用户先得到一个快速判断。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候不用：统计卡不适合承载几十条订单的逐行比较和编辑入口。"
+        },
+        {
+          "type": "paragraph",
+          "text": "怎么判断：先看用户要完成的任务和内容关系，再选择职责准确的组件。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "统计数据 Statistic什么时候用、什么时候不用？只展示两个短案例，每个判断都配一个可读的小预览。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [],
+        "states": [],
+        "feedback": [
+          "每个判断配一个小案例"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "statistic-agent-brief",
+      "role": "agent-brief",
+      "title": "怎样把 Statistic 需求交给 Agent？",
+      "headingPlan": {
+        "outerTitle": "统计数据实现时必须说清的边界",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "给 Agent 说清指标标签、主数值、单位、趋势、响应式排列和不可编辑边界，就能生成可核对的 Statistic。",
+      "body": [
+        {
+          "type": "quote",
+          "text": "请用 Statistic 实现学习概览中的“今日完成”指标：突出显示 146 项主数值，旁边保留“较昨日 +12.8%”趋势和一句辅助说明；桌面端标签、数值、单位和趋势清晰对齐，390px 和 320px 下自然堆叠但保持同一个指标关系；它只负责快速读取，不要把它做成可编辑输入框或多记录表格。",
+          "attrs": {
+            "variant": "agent-prompt"
+          }
+        }
+      ],
+      "callout": null,
+      "demoPurpose": null,
+      "demoKind": "none",
+      "visibleCopy": null,
+      "effectLogic": null
+    }
+  ],
+  "agentRequest": "请用 Statistic 实现学习概览中的“今日完成”指标：突出显示 146 项主数值，旁边保留“较昨日 +12.8%”趋势和一句辅助说明；桌面端标签、数值、单位和趋势清晰对齐，390px 和 320px 下自然堆叠但保持同一个指标关系；它只负责快速读取，不要把它做成可编辑输入框或多记录表格。",
+  "acceptance": [
+    "Hero 使用主数值、单位和趋势这一概念特有的指标结构，自动播放一次并停在最新结果。",
+    "Anatomy 的六个标注均来自真实 DOM，悬停、点击固定和离开恢复行为可验证。",
+    "目录预览只有一个代表性学习指标，点击后真实更新主数值并保留单位、趋势和指标标签。",
+    "页面在 1440px、720px、390px 和 320px 宽度下无页面横向滚动，窄屏不破坏主数值与趋势的对应关系。"
+  ],
+  "questions": [
+    {
+      "question": "Statistic 最主要解决什么问题？",
+      "options": [
+        "把一个关键指标的标签、主数值、单位和趋势放在一起，方便快速判断",
+        "让多条记录沿固定列比较所有字段",
+        "让用户直接编辑一组表单字段"
+      ],
+      "answer": "把一个关键指标的标签、主数值、单位和趋势放在一起，方便快速判断",
+      "explanation": "Statistic 组织的是一个关键指标的快速阅读关系，而不是明细记录或编辑流程。"
+    },
+    {
+      "question": "为什么 Statistic 要同时保留单位和趋势？",
+      "options": [
+        "让用户知道主数值代表什么，以及它相对参照值如何变化",
+        "因为单位和趋势可以替代指标标签",
+        "因为所有趋势都必须变成按钮"
+      ],
+      "answer": "让用户知道主数值代表什么，以及它相对参照值如何变化",
+      "explanation": "主数值脱离单位和参照趋势容易被误读，三个部分共同构成可读指标。"
+    },
+    {
+      "question": "Statistic 和表格的区别是什么？",
+      "options": [
+        "Statistic 先给出一个关键指标，表格比较多条记录的固定字段",
+        "Statistic 只是没有边框的表格",
+        "只要出现数字就必须使用表格"
+      ],
+      "answer": "Statistic 先给出一个关键指标，表格比较多条记录的固定字段",
+      "explanation": "两者都可以显示数字，但核心任务分别是快速判断一个指标和比较多条记录。"
+    }
+  ],
+  "takeaway": null,
+  "groupDecisions": {
+    "variants": {
+      "applicable": true,
+      "reason": "本词条有可从真实控件上识别的组件级呈现或状态差异，已配置静态变体组。"
+    },
+    "usageScenarios": {
+      "applicable": true,
+      "reason": "本词条存在明确的适用与不适用边界，已配置两个短案例和可见预览。"
+    }
+  }
+}

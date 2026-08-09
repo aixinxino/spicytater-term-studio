@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 3,
+  "slug": "upload",
+  "subject": {
+    "title": "上传 Upload",
+    "englishName": "Upload",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "variants",
+    "behavior-scenarios",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "upload-anatomy",
+    "upload-variants",
+    "upload-behavior-scenarios",
+    "upload-usage-scenarios"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "upload-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "upload",
+        "label": "文件名",
+        "placeholder": "sunset.jpg"
+      },
+      "parts": [
+        {
+          "key": "label",
+          "dataAnatomyPart": "label",
+          "number": 1,
+          "title": "字段标签",
+          "english": "label",
+          "description": "字段标签在上传 Upload中承担清楚、可验证的职责。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"label\"]"
+        },
+        {
+          "key": "control",
+          "dataAnatomyPart": "control",
+          "number": 2,
+          "title": "文件入口",
+          "english": "control",
+          "description": "文件入口在上传 Upload中承担清楚、可验证的职责。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"control\"]"
+        },
+        {
+          "key": "value",
+          "dataAnatomyPart": "value",
+          "number": 3,
+          "title": "文件值",
+          "english": "value",
+          "description": "文件值在上传 Upload中承担清楚、可验证的职责。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"value\"]"
+        },
+        {
+          "key": "action",
+          "dataAnatomyPart": "action",
+          "number": 4,
+          "title": "上传动作",
+          "english": "action",
+          "description": "上传动作在上传 Upload中承担清楚、可验证的职责。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"action\"]"
+        },
+        {
+          "key": "feedback",
+          "dataAnatomyPart": "feedback",
+          "number": 5,
+          "title": "进度反馈",
+          "english": "feedback",
+          "description": "进度反馈在上传 Upload中承担清楚、可验证的职责。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"feedback\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；组件展示本身不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "upload-anatomy"
+    },
+    "variants": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+    "templateKey": "variants-grid",
+    "variantsLayout": "three-column",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "上传 Upload · 组件级变体",
+      "title": "上传 Upload的组件状态",
+    "description": "未选择、已选择和出错文件共享同一上传入口与状态反馈。",
+      "effectLogic": null,
+      "variants": [
+        {
+          "id": "upload-variant-1",
+          "sourceScenarioId": "upload-variant-1",
+          "eyebrow": "未选择",
+          "title": "Empty",
+          "componentType": "Upload",
+          "presentation": "control",
+          "visualStyle": "只有选择入口",
+          "semanticPurpose": "提示文件类型和大小限制",
+          "componentStates": [
+            "未选择"
+          ],
+          "usageNote": "适合：提示文件类型和大小限制。",
+          "label": "",
+          "placeholder": "尚未选择照片",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "upload"
+        },
+        {
+          "id": "upload-variant-2",
+          "sourceScenarioId": "upload-variant-2",
+          "eyebrow": "已选择",
+          "title": "Selected",
+          "componentType": "Upload",
+          "presentation": "control",
+          "visualStyle": "文件名和预览可见",
+          "semanticPurpose": "让用户确认选对文件",
+          "componentStates": [
+            "已选择"
+          ],
+          "usageNote": "适合：让用户确认选对文件。",
+          "label": "sunset.jpg",
+          "inputValue": "sunset.jpg",
+          "placeholder": "尚未选择照片",
+          "selected": true,
+          "disabled": false,
+          "loading": false,
+          "kind": "upload"
+        },
+        {
+          "id": "upload-variant-3",
+          "sourceScenarioId": "upload-variant-3",
+          "eyebrow": "上传失败",
+          "title": "Error",
+          "componentType": "Upload",
+          "presentation": "control",
+          "visualStyle": "错误反馈靠近文件",
+          "semanticPurpose": "保留文件并提供重试",
+          "componentStates": [
+            "上传失败"
+          ],
+          "usageNote": "适合：保留文件并提供重试。",
+          "label": "sunset.jpg",
+          "inputValue": "sunset.jpg",
+          "placeholder": "尚未选择照片",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "tone": "danger",
+          "invalidMessage": "文件校验失败，保留文件后重试。",
+          "kind": "upload"
+        }
+      ],
+      "id": "upload-variants",
+      "role": "variants"
+    },
+    "behavior-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "behavior-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "上传 Upload · 短交互",
+      "title": "上传 Upload在真实场景中的局部反馈",
+    "description": "从本地选择照片后上传一次，文件名、进度和结果保持在当前相册流程。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留状态顺序和结果，不播放装饰性移动。"
+      },
+      "scenarios": [
+        {
+          "id": "upload-action",
+          "sourceScenarioId": "upload-behavior-upload-action",
+          "eyebrow": "场景 1",
+          "title": "旅行照片提交完成后，局部结果怎样更新？",
+          "shell": {
+            "mode": "surface",
+            "kind": "上传 Upload场景",
+            "title": "旅行照片提交",
+            "detail": "Upload 不只提供一个选择按钮，还要让文件名、进度、成功和重试可见。"
+          },
+          "uploadControl": {
+            "kind": "upload",
+            "label": "旅行照片",
+            "placeholder": "尚未选择照片",
+            "buttonLabel": "选择照片",
+            "accept": "image/jpeg,image/png",
+            "required": true
+          },
+          "action": {
+            "kind": "button",
+            "label": "开始上传",
+            "icon": "check"
+          },
+        "notificationMode": "shared-message-host",
+        "surfaceActionLayout": "inline-end",
+        "showSurfaceReset": false,
+          "outcome": "success",
+          "durationMs": 680,
+          "feedback": {
+            "idle": "可以开始上传。",
+            "processing": "正在旅行照片提交，当前控件暂时锁定。",
+            "success": "上传 Upload的局部结果已经更新。",
+            "failure": "上传 Upload没有完成，当前内容保留，可以重试。"
+          },
+          "result": "结果：sunset.jpg 已上传",
+          "resetLabel": "重新演示"
+        }
+      ],
+      "id": "upload-behavior-scenarios",
+      "role": "behavior-scenarios"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+    "templateKey": "usage-scenarios",
+    "usageLayout": "side-by-side",
+    "showUsageSummaries": false,
+    "flattenUsagePreviews": true,
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "上传 Upload · 使用判断",
+      "title": "上传 Upload什么时候用？",
+      "description": "每个判断配一张小案例，不堆叠重复说明。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "upload-usage-1",
+          "sourceScenarioId": "upload-usage-1",
+          "judgment": "use",
+          "title": "提交本地文件时使用 Upload",
+          "summary": "需要把用户设备中的照片带入当前任务时，提供选择文件入口。",
+          "preview": {
+            "kind": "upload",
+            "eyebrow": "本地文件入口",
+            "title": "选择旅行照片",
+            "detail": "用户从设备选择图片，文件名会留在当前提交区域。",
+            "buttonLabel": "选择照片",
+            "uploadLabel": "旅行照片",
+            "uploadAccept": "image/jpeg,image/png"
+          }
+        },
+        {
+          "id": "upload-usage-2",
+          "sourceScenarioId": "upload-usage-2",
+          "judgment": "avoid",
+          "title": "已有文件地址时不用 Upload",
+          "summary": "用户已经有可访问的 URL 时，直接输入地址更准确。",
+          "preview": {
+            "kind": "input",
+            "eyebrow": "替代示例",
+            "title": "填写文件地址",
+            "detail": "已有远程文件地址时，直接输入 URL，不必打开本地文件选择器。",
+            "inputPlaceholder": "https://example.com/photo.jpg"
+          }
+        }
+      ],
+      "id": "upload-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

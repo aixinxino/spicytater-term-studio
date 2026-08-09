@@ -1,0 +1,578 @@
+{
+  "subject": {
+    "title": "单选框 Radio",
+    "englishName": "Radio",
+    "slug": "radio",
+    "audience": "普通人"
+  },
+  "pageGoal": "看懂 Radio 是让用户从少量互斥答案中只选一个的控件，并能判断它与 Checkbox、Select 的区别。",
+  "catalogScene": "配送方式只能选一个，选中后用户马上知道当前送哪种服务。",
+  "catalogPreview": {
+    "schemaVersion": 2,
+    "templateKey": "radio",
+    "sourceScenarioId": "radio-catalog-delivery",
+    "visibleLabels": [
+      "配送方式",
+      "配送到家",
+      "当前选择：配送到家"
+    ],
+    "caption": "配送方式并排两项，只能选中其中一个。",
+    "behaviorContract": {
+      "schemaVersion": 2,
+      "sourceScenarioId": "radio-catalog-delivery",
+      "scene": "配送方式只能选一个，选中后用户马上知道当前送哪种服务。",
+      "promise": "目录卡片用一个代表性配送选项展示 Radio 的选择入口；完整互斥关系在详情页查看。",
+      "preview": {
+        "title": "配送方式",
+        "optionDetail": "预计明天送达",
+        "idleStatus": "尚未选择",
+        "selectedStatus": "已选择",
+        "idleResult": "点击后成为当前唯一答案",
+        "selectedResult": "当前选择：配送到家"
+      },
+      "visibleSubject": {
+        "id": "catalog-delivery-card",
+        "kind": "delivery-choice",
+        "label": "配送方式"
+      },
+      "control": {
+        "id": "catalog-radio-control",
+        "kind": "radio",
+        "label": "配送到家",
+        "interactive": true,
+        "directTrigger": true,
+        "valueSemantic": {
+          "kind": "selection",
+          "unit": null
+        }
+      },
+      "initialValue": {
+        "value": "",
+        "semanticKind": "selection",
+        "unit": null,
+        "visible": "尚未选择"
+      },
+      "userAction": {
+        "event": "change:catalog-radio-control",
+        "targetId": "catalog-radio-control",
+        "description": "改选目录卡片中的配送方式"
+      },
+      "processingState": {
+        "required": false,
+        "stateId": "processing",
+        "duplicateActivation": "选择会直接更新唯一 checked",
+        "disabledControlIds": [],
+        "visibleEvidence": "选择后，checked 标记和摘要同步更新"
+      },
+      "resultValue": {
+        "value": "delivery",
+        "semanticKind": "selection",
+        "unit": null,
+        "visible": "配送到家"
+      },
+      "resultMode": "control-value",
+      "visibleResult": {
+        "summary": "当前选择已更新",
+        "value": "配送到家",
+        "valueRef": "catalog-radio-control.value",
+        "effectRefs": [
+          "catalog-radio-selected"
+        ]
+      },
+      "observableEffects": [
+        {
+          "id": "catalog-radio-selected",
+          "targetId": "catalog-delivery-card",
+          "property": "selected-option",
+          "from": "尚未选择",
+          "to": "配送到家",
+          "visibleEvidence": "当前选择摘要跟随 Radio 改选",
+          "persistence": "until-reset"
+        }
+      ],
+      "stateModel": {
+        "initial": "idle",
+        "states": [
+          "idle",
+          "selected"
+        ],
+        "transitions": [
+          {
+            "from": "idle",
+            "event": "change:catalog-radio-control",
+            "to": "selected"
+          }
+        ]
+      },
+      "failureBehavior": {
+        "trigger": null,
+        "retainedValueRef": null,
+        "visibleEvidence": "目录示意没有失败路径",
+        "recoveryAction": "不适用"
+      },
+      "resetBehavior": {
+        "trigger": "重新进入目录卡片",
+        "resultState": "idle",
+        "cleanup": [
+          "checked 标记",
+          "当前选择摘要"
+        ]
+      },
+      "readOnly": false,
+      "notificationBehavior": null,
+      "accessibility": {
+        "name": "配送方式",
+        "keyboard": [
+          "Tab 聚焦",
+          "方向键移动选项",
+          "Space 确认当前选项"
+        ]
+      }
+    }
+  },
+  "heroContract": {
+    "subject": "Radio 单选框",
+    "mainScene": "结算页选择配送方式",
+    "teachingPoint": "三个互斥答案可以同时摆出来，但最终只能保留一个 checked。",
+    "recognitionProof": {
+      "wholeObjectForm": "结算卡中的配送方式标题、多个选项行和当前选择摘要",
+      "structuralAnchors": [
+        "配送方式标题",
+        "带圆形指示器的选项行"
+      ],
+      "partRelationships": [
+        "标题位于选项组上方，多个选项共享同一个组，当前摘要位于选项组下方"
+      ],
+      "plausibleAlternativeReading": "也可能被误认为是可以同时勾选多个答案的 Checkbox"
+    },
+    "stateCount": 3,
+    "primaryChanges": [
+      "配送方式从未选择变为一个 checked",
+      "改选时旧答案取消 checked",
+      "组旁当前选择同步为新答案"
+    ],
+    "reentry": "共享图标按钮重新播放",
+    "reducedMotion": "直接停在配送到家已选中的结果。"
+  },
+  "sections": [
+    {
+      "id": "radio-hero",
+      "role": "hero",
+      "title": "为什么几个答案可以同时出现，但只能选一个？",
+      "headingPlan": {
+        "outerTitle": "先看答案之间的关系",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Radio 把一组互斥答案同时放在用户面前，用户选中其中一个后，页面只保留一个明确的 checked。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "以配送方式为例，堂食、到店取餐、配送到家都可以直接比较，但一次只能选一个。选中后，当前答案要在附近保留下来。"
+        },
+        {
+          "type": "bullet",
+          "text": "同一组答案共享一个问题、name 和选择关系。"
+        },
+        {
+          "type": "bullet",
+          "text": "用户改选时，旧答案取消 checked，新答案成为唯一 checked。"
+        },
+        {
+          "type": "paragraph",
+          "text": "Radio 重点不是圆点长什么样，而是答案之间的互斥关系能不能被看懂。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "用一个简单的配送方式卡片，演示 Radio 从没有选择到只保留一个答案的变化。",
+      "demoKind": "narrative",
+      "visibleCopy": {
+        "labels": [
+          "配送方式",
+          "堂食",
+          "到店取餐",
+          "配送到家",
+          "当前选择：配送到家"
+        ],
+        "states": [
+          "尚未选择",
+          "正在选择",
+          "已选中一个答案"
+        ],
+        "feedback": [
+          "只能保留一个 checked",
+          "当前选择已同步"
+        ]
+      },
+      "effectLogic": {
+        "playback": "hero-autoplay-on-visible",
+        "states": [
+          "idle",
+          "selecting",
+          "selected"
+        ],
+        "primaryChanges": [
+          "一个答案出现 checked",
+          "旧答案取消 checked",
+          "当前选择从空白变为配送到家"
+        ],
+        "completion": "hold-final",
+        "reentry": "shared-icon-replay",
+        "reducedMotion": "保留最终 checked 和选择结果。"
+      }
+    },
+    {
+      "id": "radio-confusion",
+      "role": "confusion",
+      "title": "Radio、Checkbox 和 Select，什么时候不能互换？",
+      "headingPlan": {
+        "outerTitle": "三个控件解决三种选择关系",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "先看答案能不能同时成立：只能成立一个用 Radio，能选多个用 Checkbox，选项太多或空间有限时用 Select。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Radio ≠ Checkbox ≠ Select：配送方式只能选一个，所以用 Radio；早餐配料可以多选，所以用 [[Checkbox|checkbox]]；城市列表很长时，用 [[Select|select]] 收起选项。"
+        },
+        {
+          "type": "bullet",
+          "text": "Radio 展开少量互斥答案，让用户直接比较。"
+        },
+        {
+          "type": "bullet",
+          "text": "Checkbox 表达多个答案可以同时成立。"
+        },
+        {
+          "type": "bullet",
+          "text": "Select 不是把多个答案变成单选，而是把较长的选项列表收起来。"
+        },
+        {
+          "type": "callout",
+          "text": "颜色和圆点都不能决定控件身份；关键是用户能选几个答案，以及选完后要不要立刻比较它们。",
+          "attrs": {
+            "title": "先判断答案关系，再选控件",
+            "tone": "note"
+          }
+        }
+      ],
+      "callout": {
+        "title": "先判断答案关系，再选控件",
+        "body": "颜色和圆点都不能决定控件身份；关键是用户能选几个答案，以及选完后要不要立刻比较它们。",
+        "tone": "note"
+      },
+      "demoPurpose": "用文字和链接把互斥、多选、长列表三个边界放在一起比较。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "只能选一个",
+          "可以选多个",
+          "选项很多"
+        ],
+        "states": [],
+        "feedback": []
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "radio-anatomy",
+      "role": "anatomy",
+      "title": "一个能被正确使用的 Radio 组由哪些部分组成？",
+      "headingPlan": {
+        "outerTitle": "把一组 Radio 拆成五个责任",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Radio 不是几个圆点的集合，而是一组有标题、真实 input、选项文字、唯一 checked 和组级结果的结构。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "标题说明用户正在回答什么问题，每一行是一个可选答案，input 负责真实选择，组级结果说明当前选中了谁。"
+        },
+        {
+          "type": "bullet",
+          "text": "组标题要能说明问题，不能只写“选项”。"
+        },
+        {
+          "type": "bullet",
+          "text": "每个 input 使用同一个 name，并有稳定 value。"
+        },
+        {
+          "type": "bullet",
+          "text": "选项文字和圆点属于同一个选择路径，标签关系要保持清楚。"
+        },
+        {
+          "type": "bullet",
+          "text": "选中状态不能只靠颜色，还要有清楚的 checked 标记。"
+        },
+        {
+          "type": "paragraph",
+          "text": "键盘方向键也要能在同一组答案中移动，结果在组附近同步，而不是散落到每个选项下面。"
+        },
+        {
+          "type": "callout",
+          "text": "如果多个圆点没有同一组关系，视觉上像 Radio，也不能保证用户一次只选一个。",
+          "attrs": {
+            "title": "真正的组成关系比装饰更重要",
+            "tone": "tip"
+          }
+        }
+      ],
+      "callout": {
+        "title": "真正的组成关系比装饰更重要",
+        "body": "如果多个圆点没有同一组关系，视觉上像 Radio，也不能保证用户一次只选一个。",
+        "tone": "tip"
+      },
+      "demoPurpose": "让用户点击编号和说明，看到 group、control、label、indicator、feedback 如何对应；Radio 选项本身保持静态。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "配送方式",
+          "真实 input",
+          "选项文字",
+          "唯一 checked",
+          "当前选择"
+        ],
+        "states": [
+          "静态结构",
+          "标注已定位"
+        ],
+        "feedback": [
+          "当前选择只作结构说明"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "编号与真实 DOM 部位对应",
+          "右侧说明定位当前结构"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      }
+    },
+    {
+      "id": "radio-variants",
+      "role": "variants",
+      "title": "Radio 的直接选择和卡片选择差异",
+      "headingPlan": {
+        "outerTitle": "组件级呈现差异",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Radio 的语义始终是互斥单选，但可以用紧凑选项或带说明的选择卡呈现；呈现方式不能改变只能选一个的约束。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "变体只比较组件本身的结构、呈现和语义，不把业务流程混进来。"
+        },
+        {
+          "type": "bullet",
+          "text": "每个例子都有一个能从控件本身看出的差异。"
+        },
+        {
+          "type": "bullet",
+          "text": "相同的组件约束不会因为换了外观就消失。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "Radio 的直接选择和卡片选择差异只展示两个组件级差异。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [],
+        "states": [],
+        "feedback": [
+          "差异来自真实组件呈现"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "radio-behavior-scenarios",
+      "role": "behavior-scenarios",
+      "title": "用户改选配送方式后，局部结果怎样跟着变？",
+      "headingPlan": {
+        "outerTitle": "一次改选只影响当前选择组",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "短场景只保留一个主要动作：用户改选一个答案，Radio 的 checked 和当前选择立即在本地同步。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "在结算卡里，用户可以从堂食、到店取餐、配送到家中改选一种方式。每次改选都只改变这一组 Radio 和附近的选择摘要。"
+        },
+        {
+          "type": "bullet",
+          "text": "选择答案后点击确认配送方式，局部结果进入处理中再完成。"
+        },
+        {
+          "type": "bullet",
+          "text": "改选时旧答案取消 checked，新答案成为唯一 checked。"
+        },
+        {
+          "type": "paragraph",
+          "text": "这是确定性的本地演示，不连接真实接口；重置后可以重新选择。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "提供一个可点击、可重新进入的 Radio 短场景，直接展示唯一选择和局部结果。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "配送方式",
+          "堂食",
+          "到店取餐",
+          "配送到家",
+          "当前选择"
+        ],
+        "states": [
+          "待选择",
+          "处理中",
+          "已完成"
+        ],
+        "feedback": [
+          "只保留一个 checked",
+          "选择摘要已更新",
+          "局部确认完成"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+        "primaryChanges": [
+          "checked 从旧答案转移到新答案",
+          "局部状态从处理中转为已完成",
+          "选择摘要保留最终答案"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留最终选择和完成结果，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "radio-usage-scenarios",
+      "role": "usage-scenarios",
+      "title": "什么时候用 Radio，什么时候换成别的控件？",
+      "headingPlan": {
+        "outerTitle": "用两个小案例判断是否适合",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "有少量互斥答案并且需要让用户直接比较时用 Radio；答案可以多选或选项太多时就换控件。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "每个小案例只给出一个使用判断和一个对应的控件预览，不再堆叠重复的可用、不可用文字列表。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候用：少量互斥答案直接展开 Radio，让差异一眼可见。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候不用：答案可同时成立时使用 Checkbox，选项很多时使用 Select。"
+        },
+        {
+          "type": "paragraph",
+          "text": "怎么判断控件：先看答案关系和选项数量，再看视觉偏好。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "用两个小型案例说明 Radio 的适用边界，每个案例各自带一个简短预览。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "适合：少量互斥答案",
+          "不适合：多选或长列表"
+        ],
+        "states": [],
+        "feedback": []
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "radio-agent-brief",
+      "role": "agent-brief",
+      "title": "怎样把 Radio 需求直接告诉 Agent？",
+      "headingPlan": {
+        "outerTitle": "Radio 实现时必须说清的边界",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "把选择关系、选项数量、当前结果和键盘行为一次说清楚，Agent 才能直接实现。",
+      "body": [
+        {
+          "type": "quote",
+          "text": "请使用共享 Radio 组件实现结算页配送方式选择：展示堂食、到店取餐、配送到家三个互斥选项，用户一次只能选一个；改选后旧答案取消 checked，新答案成为唯一 checked，并在组旁同步显示当前选择。选择完成后只做本地确定性反馈并可重置；选项过多时改用 Select，支持鼠标、键盘方向键和清晰的焦点状态。不要用 iframe、手写 CSS 圆圈或硬编码颜色。",
+          "attrs": {
+            "variant": "agent-prompt"
+          }
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "直接给出一条短而完整的 Radio 实现描述，不附加故障排查清单。",
+      "demoKind": "none",
+      "visibleCopy": {
+        "labels": [],
+        "states": [],
+        "feedback": []
+      },
+      "effectLogic": null
+    }
+  ],
+  "agentRequest": "请使用共享 Radio 组件实现结算页配送方式选择：展示堂食、到店取餐、配送到家三个互斥选项，用户一次只能选一个；改选后旧答案取消 checked，新答案成为唯一 checked，并在组旁同步显示当前选择。选择完成后只做本地确定性反馈并可重置；选项过多时改用 Select，支持鼠标、键盘方向键和清晰的焦点状态。不要用 iframe、手写 CSS 圆圈或硬编码颜色。",
+  "acceptance": [
+    "目录卡片只展示一条代表性 Radio 选项，详情页展示完整选择关系。",
+    "行为场景可点击改选并确认，始终只保留一个 checked，完成后能重新进入。",
+    "使用判断用小案例表达，不显示重复的长列表。"
+  ],
+  "takeaway": null,
+  "questions": [
+    {
+      "question": "配送方式只能选择一种，最适合使用什么？",
+      "options": [
+        "Radio",
+        "Checkbox",
+        "纯文字"
+      ],
+      "answer": "Radio",
+      "explanation": "Radio 用来表达少量互斥答案，一组中只保留一个当前选择。"
+    },
+    {
+      "question": "用户改选另一个 Radio 后，哪项结果必须发生？",
+      "options": [
+        "两个答案同时保持 checked",
+        "旧答案取消 checked，新答案成为唯一 checked",
+        "只改变颜色，不改变当前值"
+      ],
+      "answer": "旧答案取消 checked，新答案成为唯一 checked",
+      "explanation": "互斥关系必须在真实状态和当前结果中保持一致。"
+    },
+    {
+      "question": "选项很多、页面空间有限时，优先考虑什么？",
+      "options": [
+        "继续堆更多 Radio",
+        "改用 Select 收起长列表",
+        "把选项隐藏起来"
+      ],
+      "answer": "改用 Select 收起长列表",
+      "explanation": "Radio 适合少量且需要直接比较的选项，长列表会增加页面负担。"
+    }
+  ],
+  "sources": [],
+  "schemaVersion": 3,
+  "groupDecisions": {
+    "variants": {
+      "applicable": true,
+      "reason": "本词条有可从真实控件上识别的组件级呈现或状态差异，已配置静态变体组。"
+    },
+    "usageScenarios": {
+      "applicable": true,
+      "reason": "本词条存在明确的适用与不适用边界，已配置两个短案例和可见预览。"
+    }
+  }
+}

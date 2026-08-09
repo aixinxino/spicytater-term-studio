@@ -1,0 +1,353 @@
+{
+  "schemaVersion": 3,
+  "slug": "date-picker",
+  "subject": {
+    "title": "日期选择器 DatePicker",
+    "englishName": "DatePicker",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "variants",
+    "behavior-scenarios",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "date-picker-anatomy",
+    "date-picker-variants",
+    "date-picker-behavior-scenarios",
+    "date-picker-usage-scenarios"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "date-picker-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "form-control",
+        "variant": "date-picker",
+        "label": "服务日期",
+        "placeholder": "输入内容"
+      },
+      "parts": [
+        {
+          "key": "label",
+          "dataAnatomyPart": "label",
+          "number": 1,
+          "title": "字段标签",
+          "english": "label",
+          "description": "说明用户要选择的日期是什么，让字段在预约表单里有明确语义。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"label\"]"
+        },
+        {
+          "key": "control",
+          "dataAnatomyPart": "control",
+          "number": 2,
+          "title": "真实控件",
+          "english": "control",
+          "description": "打开日历面板，让用户在允许的日期范围内挑选一天。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"control\"]"
+        },
+        {
+          "key": "value",
+          "dataAnatomyPart": "value",
+          "number": 3,
+          "title": "当前值",
+          "english": "value",
+          "description": "把已选日期回填到字段，方便用户复查、修改或提交。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"value\"]"
+        },
+        {
+          "key": "action",
+          "dataAnatomyPart": "action",
+          "number": 4,
+          "title": "局部动作",
+          "english": "action",
+          "description": "负责打开面板、翻月和选择日期，不替代后续的预约提交。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"action\"]"
+        },
+        {
+          "key": "feedback",
+          "dataAnatomyPart": "feedback",
+          "number": 5,
+          "title": "反馈结果",
+          "english": "feedback",
+          "description": "告诉用户当前日期已选、不可用，或需要重新选择。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"feedback\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；组件展示本身不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "date-picker-anatomy"
+    },
+    "variants": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+    "templateKey": "variants-grid",
+    "variantsLayout": "three-column",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "日期选择器 DatePicker · 组件级变体",
+      "title": "日期选择器 DatePicker的组件状态",
+    "description": "同一个日期控件在未选、已选和不可选日期时保持同一交互骨架。",
+      "effectLogic": null,
+      "variants": [
+        {
+          "id": "date-picker-variant-1",
+          "sourceScenarioId": "date-picker-variant-1",
+          "eyebrow": "未选择",
+          "title": "Empty",
+          "componentType": "DatePicker",
+          "presentation": "control",
+          "visualStyle": "字段显示日期提示",
+          "semanticPurpose": "用户还没有选日期",
+          "componentStates": [
+            "未选择"
+          ],
+          "usageNote": "适合：用户还没有选日期。",
+          "label": "选择日期",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "date-picker",
+          "dateValue": "",
+          "minDate": "2026-08-08",
+          "maxDate": "2026-09-30",
+          "disabledDates": [
+            "2026-08-19",
+            "2026-08-26"
+          ]
+        },
+        {
+          "id": "date-picker-variant-2",
+          "sourceScenarioId": "date-picker-variant-2",
+          "eyebrow": "已选择",
+          "title": "Selected",
+          "componentType": "DatePicker",
+          "presentation": "control",
+          "visualStyle": "日期回到字段",
+          "semanticPurpose": "让预约对象可复查",
+          "componentStates": [
+            "已选择"
+          ],
+          "usageNote": "适合：让预约对象可复查。",
+          "label": "8 月 16 日",
+          "selected": true,
+          "disabled": false,
+          "loading": false,
+          "kind": "date-picker",
+          "dateValue": "2026-08-16",
+          "minDate": "2026-08-08",
+          "maxDate": "2026-09-30",
+          "disabledDates": [
+            "2026-08-19",
+            "2026-08-26"
+          ]
+        },
+        {
+          "id": "date-picker-variant-3",
+          "sourceScenarioId": "date-picker-variant-3",
+          "eyebrow": "不可选",
+          "title": "Disabled",
+          "componentType": "DatePicker",
+          "presentation": "control",
+          "visualStyle": "过期日期降低对比度",
+          "semanticPurpose": "避免提交无法预约的日期",
+          "componentStates": [
+            "不可选"
+          ],
+          "usageNote": "适合：避免提交无法预约的日期。",
+          "label": "8 月 10 日",
+          "selected": false,
+          "disabled": true,
+          "loading": false,
+          "kind": "date-picker",
+          "dateValue": "",
+          "minDate": "2026-08-08",
+          "maxDate": "2026-09-30",
+          "disabledDates": [
+            "2026-08-19",
+            "2026-08-26"
+          ]
+        }
+      ],
+      "id": "date-picker-variants",
+      "role": "variants"
+    },
+    "behavior-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "behavior-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "日期选择器 DatePicker · 短交互",
+      "title": "日期选择器 DatePicker在真实场景中的局部反馈",
+    "description": "选定合法日期后提交一次预约，并把确认结果留在预约流程里。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留状态顺序和结果，不播放装饰性移动。"
+      },
+      "scenarios": [
+        {
+          "id": "date-picker-action",
+          "sourceScenarioId": "date-picker-behavior-date-picker-action",
+          "eyebrow": "场景 1",
+          "title": "预约页面选择服务日期完成后，局部结果怎样更新？",
+          "shell": {
+            "mode": "surface",
+            "kind": "日期选择器 DatePicker场景",
+            "title": "预约页面选择服务日期",
+            "detail": "DatePicker 用日历帮助用户看见可选范围、当前值和被禁用的日期。"
+          },
+          "dateControl": {
+            "kind": "date-picker",
+            "label": "服务日期",
+            "placeholder": "选择日期",
+            "minDate": "2026-08-08",
+            "maxDate": "2026-09-30",
+            "disabledDates": [
+              "2026-08-19",
+              "2026-08-26"
+            ],
+            "required": true
+          },
+          "action": {
+            "kind": "button",
+            "label": "确认日期",
+            "icon": "check"
+          },
+        "notificationMode": "shared-message-host",
+        "surfaceActionLayout": "inline-end",
+        "showSurfaceReset": false,
+          "outcome": "success",
+          "durationMs": 680,
+          "feedback": {
+            "idle": "可以确认日期。",
+            "processing": "正在预约页面选择服务日期，当前控件暂时锁定。",
+            "success": "日期选择器 DatePicker的局部结果已经更新。",
+            "failure": "日期选择器 DatePicker没有完成，当前内容保留，可以重试。"
+          },
+          "result": "结果：已预约 8 月 16 日",
+          "resetLabel": "重新演示"
+        }
+      ],
+      "id": "date-picker-behavior-scenarios",
+      "role": "behavior-scenarios"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+    "templateKey": "usage-scenarios",
+    "usageLayout": "side-by-side",
+    "showUsageSummaries": false,
+    "flattenUsagePreviews": true,
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "日期选择器 DatePicker · 使用判断",
+      "title": "日期选择器 DatePicker什么时候用？",
+  "description": "按日期值和固定时段区分使用边界，案例只保留一个实际判断。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "date-picker-usage-1",
+          "sourceScenarioId": "date-picker-usage-1",
+          "judgment": "use",
+          "title": "预约服务日期",
+          "summary": "用户需要在日历中看见可预约范围，再选定一个服务日期。",
+          "preview": {
+            "kind": "date-picker",
+            "eyebrow": "预约页面",
+            "title": "服务日期",
+            "detail": "选定可预约日期后，回到预约表单。",
+            "dateValue": "2026-08-16",
+            "dateMin": "2026-08-08",
+            "dateMax": "2026-09-30",
+            "dateDisabledDates": [
+              "2026-08-19",
+              "2026-08-26"
+            ],
+            "dateResult": "选择可预约日期后回到预约表单。"
+          }
+        },
+        {
+          "id": "date-picker-usage-2",
+          "sourceScenarioId": "date-picker-usage-2",
+          "judgment": "avoid",
+          "title": "不该用日期选择器 DatePicker代替别的职责",
+          "summary": "如果用户需要的是另一种值或动作，应选择职责更准确的组件。",
+          "preview": {
+            "kind": "select",
+            "eyebrow": "固定候选",
+            "title": "固定时段改用 Select",
+            "detail": "如果只有几个固定时段，不需要打开日历，直接从候选项里选更清楚。",
+            "initialValue": "evening",
+            "selectResult": "固定时段直接选择，不必打开日期面板。",
+            "options": [
+              {
+                "id": "noon",
+                "label": "今天 12:00—14:00",
+                "detail": "中午时段"
+              },
+              {
+                "id": "evening",
+                "label": "今天 18:00—20:00",
+                "detail": "晚间时段"
+              }
+            ]
+          }
+        }
+      ],
+      "id": "date-picker-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

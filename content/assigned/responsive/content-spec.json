@@ -1,0 +1,467 @@
+{
+  "subject": {
+    "title": "响应式布局",
+    "englishName": "Responsive Design",
+    "slug": "responsive",
+    "audience": "普通人",
+    "category": "前端与交互",
+    "subcategory": "页面布局",
+    "subcategoryKey": "PAGE_LAYOUT"
+  },
+  "pageGoal": "看懂响应式布局如何根据可用宽度调整列数、间距和内容顺序，让同一个页面在桌面和手机上都能读、能点。",
+  "catalogScene": "同一组活动在电脑和手机上都要好读，窄屏时自然改成单列。",
+  "catalogPreview": {
+    "schemaVersion": 2,
+    "templateKey": "responsive",
+    "sourceScenarioId": "responsive-catalog-preview",
+    "visibleLabels": [
+      "响应式",
+      "活动列表",
+      "手机排列"
+    ],
+    "caption": "活动卡从桌面三列切成手机单列。",
+    "behaviorContract": {
+      "schemaVersion": 2,
+      "sourceScenarioId": "responsive-catalog-preview",
+      "scene": "同一组活动在电脑和手机上都要好读，窄屏时自然改成单列。",
+      "sceneCausality": {
+        "actor": "查看活动的用户",
+        "situation": "桌面上的三张活动卡在手机上继续横排会挤掉标题和按钮",
+        "naturalAction": "切换手机排列",
+        "subject": "同一活动列表里的三张活动卡",
+        "before": "三张卡片横向并排",
+        "after": "卡片变成单列，内容和操作保持可读",
+        "usefulConsequence": "用户在手机上可以顺序浏览并点击每张活动卡"
+      },
+      "promise": "点击“切换手机排列”后，活动列表从三列变成单列，标题、说明和操作不会被挤出页面。",
+      "visibleSubject": {
+        "id": "responsive-catalog-subject",
+        "kind": "term-catalog-card",
+        "label": "响应式活动列表"
+      },
+      "control": {
+        "id": "responsive-catalog-control",
+        "kind": "button",
+        "label": "切换手机排列",
+        "interactive": true,
+        "directTrigger": true,
+        "valueSemantic": {
+          "kind": "layout",
+          "unit": "响应式排列"
+        }
+      },
+      "initialValue": {
+        "value": "desktop",
+        "semanticKind": "layout",
+        "unit": "响应式排列",
+        "visible": "桌面三列"
+      },
+      "userAction": {
+        "event": "activate:responsive-catalog-control",
+        "targetId": "responsive-catalog-control",
+        "description": "切换手机排列"
+      },
+      "processingState": {
+        "required": true,
+        "stateId": "processing",
+        "duplicateActivation": "blocked",
+        "disabledControlIds": [
+          "responsive-catalog-control"
+        ],
+        "visibleEvidence": "正在根据可用宽度重排，按钮暂时不能重复触发。"
+      },
+      "resultValue": {
+        "value": "mobile",
+        "semanticKind": "layout",
+        "unit": "响应式排列",
+        "visible": "手机单列"
+      },
+      "resultMode": "subject-effect",
+      "visibleResult": {
+        "summary": "手机排列已适配",
+        "value": "手机单列",
+        "valueRef": "resultValue.visible",
+        "effectRefs": [
+          "responsive-catalog-effect"
+        ]
+      },
+      "observableEffects": [
+        {
+          "id": "responsive-catalog-effect",
+          "targetId": "responsive-catalog-subject",
+          "property": "grid-template-columns",
+          "from": "repeat(3, minmax(0, 1fr))",
+          "to": "1fr",
+          "visibleEvidence": "三张活动卡从横向并排变成单列，标题和按钮保留在卡片内部。",
+          "persistence": "until-reset"
+        }
+      ],
+      "stateModel": {
+        "initial": "desktop",
+        "states": [
+          "desktop",
+          "processing",
+          "mobile"
+        ],
+        "transitions": [
+          {
+            "from": "desktop",
+            "event": "activate:responsive-catalog-control",
+            "to": "processing"
+          },
+          {
+            "from": "processing",
+            "event": "local result",
+            "to": "mobile"
+          }
+        ]
+      },
+      "failureBehavior": {
+        "trigger": null,
+        "retainedValueRef": "initialValue.value",
+        "visibleEvidence": "目录小案例不展开失败流程。",
+        "recoveryAction": "重新进入目录预览。"
+      },
+      "resetBehavior": {
+        "trigger": "重新进入目录预览",
+        "resultState": "desktop",
+        "cleanup": [
+          "恢复三张活动卡横向并排",
+          "清除处理中和完成提示"
+        ]
+      },
+      "readOnly": false,
+      "notificationBehavior": null,
+      "accessibility": {
+        "name": "响应式活动列表目录预览",
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space"
+        ]
+      },
+      "preview": {
+        "title": "周末活动",
+        "summary": "桌面三列",
+        "description": "响应式布局会在宽度不足时把活动卡变成可读的单列。",
+        "action": "切换手机排列",
+        "processingAction": "重排中…",
+        "successAction": "手机排列已适配",
+        "successSummary": "手机单列",
+        "cards": [
+          {
+            "label": "活动",
+            "value": "城市慢跑"
+          },
+          {
+            "label": "时间",
+            "value": "周六 09:00"
+          },
+          {
+            "label": "地点",
+            "value": "中央公园"
+          }
+        ]
+      }
+    }
+  },
+  "heroContract": {
+    "sourceScenarioId": "responsive-hero",
+    "subject": "周末活动列表的响应式容器",
+    "mainScene": "活动页面需要在桌面展示并列卡片，在手机上让每张卡保持标题、说明和按钮的可读空间",
+    "teachingPoint": "响应式布局不是另做一张手机页面，而是根据可用宽度改变列数、间距和顺序。",
+    "recognitionProof": {
+      "wholeObjectForm": "一个包含三张活动卡、宽度提示和桌面/手机排列结果的活动列表",
+      "structuralAnchors": [
+        "三张内容不同但属于同一个列表的活动卡",
+        "包住卡片并根据宽度切换列数的同一个容器"
+      ],
+      "partRelationships": [
+        "桌面状态使用三列，窄屏状态使用单列，卡片内部内容顺序保持不变"
+      ],
+      "plausibleAlternativeReading": "去掉文字后，它可能被误认为是两套独立设计，而不是同一列表对可用宽度作出的布局响应。"
+    },
+    "stateCount": 3,
+    "primaryChanges": [
+      "活动卡从三列变成单列",
+      "卡片宽度恢复为可读空间",
+      "标题、说明和操作顺序保持不变"
+    ],
+    "reentry": "共享图标按钮重新播放",
+    "reducedMotion": "直接停在当前视口对应的可读排列结果。"
+  },
+  "sections": [
+    {
+      "id": "responsive-hero",
+      "role": "hero",
+      "title": "同一组活动卡怎样适应手机？",
+      "headingPlan": {
+        "outerTitle": "响应式让内容适应可用宽度",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "响应式布局让同一个活动列表根据可用宽度调整列数和空间，而不是把桌面页面硬塞进手机。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "周末活动列表在桌面可以并排显示三张卡；到了手机，容器要让卡片回到单列，保留标题、说明和操作的可读空间。"
+        },
+        {
+          "type": "bullet",
+          "text": "开始时：三张活动卡使用桌面三列，用户能快速比较活动。"
+        },
+        {
+          "type": "bullet",
+          "text": "完成后：可用宽度变小时改成单列，内容顺序不变，也不制造页面横向滚动。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "同一组活动卡怎样适应手机？只展示活动列表根据可用宽度从三列变单列的真实变化。",
+      "demoKind": "narrative",
+      "visibleCopy": {
+        "labels": [
+          "响应式 · 活动列表",
+          "活动",
+          "时间",
+          "地点"
+        ],
+        "states": [
+          "桌面三列",
+          "正在适配宽度",
+          "手机单列"
+        ],
+        "feedback": [
+          "卡片保持可读宽度",
+          "页面不需要横向滚动"
+        ]
+      },
+      "effectLogic": {
+        "playback": "hero-autoplay-on-visible",
+        "states": [
+          "desktop",
+          "processing",
+          "mobile"
+        ],
+        "primaryChanges": [
+          "卡片从三列变成单列",
+          "卡片获得可读宽度",
+          "内容顺序保持不变"
+        ],
+        "completion": "hold-final",
+        "reentry": "shared-icon-replay",
+        "reducedMotion": "保留当前视口对应的最终排列，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "responsive-confusion",
+      "role": "confusion",
+      "title": "响应式布局和 Grid、CSS，什么时候不能互换？",
+      "headingPlan": {
+        "outerTitle": "适配策略和相邻概念的职责分界",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "响应式布局是根据环境调整界面的策略；Grid 负责行列结构，CSS 负责承载规则，三者不是同一层。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "当需求是让同一活动列表适应不同宽度时，用响应式策略安排断点和降级；[[Grid 布局|grid]] 负责行列结构，[[样式 CSS|css]] 负责写出规则。响应式 ≠ 单独一套页面，也不是 CSS 的同义词。"
+        },
+        {
+          "type": "bullet",
+          "text": "想解决手机上卡片太窄，先描述可用宽度和目标排列，再决定使用 Grid、Flex 或其他布局。"
+        },
+        {
+          "type": "bullet",
+          "text": "想改变颜色、边框或字体，处理的是 CSS 外观；想选择二维列结构，处理的是 Grid。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "响应式布局和 Grid、CSS，什么时候不能互换？只保留活动列表的宽度适配作为判断依据。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "响应式布局",
+          "Grid 布局",
+          "样式 CSS"
+        ],
+        "states": [],
+        "feedback": [
+          "先判断问题属于环境适配、行列结构还是外观规则"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "responsive-anatomy",
+      "role": "anatomy",
+      "title": "响应式布局由哪些真实部分组成？",
+      "headingPlan": {
+        "outerTitle": "响应式在真实 DOM 中的组成",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "响应式布局的关键是容器、断点、流体宽度、降级排列和同一组内容之间的真实关系。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "看活动列表的真实界面：标注会落在容器、断点提示、流体宽度、单列降级和活动卡本身。"
+        },
+        {
+          "type": "bullet",
+          "text": "点击编号或说明行可以固定当前部件，悬停离开后仍恢复已固定的部件。"
+        },
+        {
+          "type": "bullet",
+          "text": "容器和活动卡都来自真实 DOM 测量，不用图片坐标猜位置。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "响应式布局由哪些真实部分组成？只展示活动列表适配规则的一个可定位例子。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "响应式容器",
+          "断点",
+          "流体宽度",
+          "单列降级",
+          "活动项目"
+        ],
+        "states": [
+          "静态结构",
+          "定位部件"
+        ],
+        "feedback": [
+          "标注跟随真实 DOM"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实响应式 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态适配示意。"
+      }
+    },
+    {
+      "id": "responsive-usage-scenarios",
+      "role": "usage-scenarios",
+      "title": "响应式布局什么时候用、什么时候不用？",
+      "headingPlan": {
+        "outerTitle": "用两个小案例判断是否适合",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "同一内容需要适配桌面、平板和手机宽度时用响应式布局；内容职责完全不同的页面不要只靠缩放硬塞成一套。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "响应式布局什么时候用、什么时候不用？先看任务边界，再看组件外观。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候用：窄屏时调整列数、间距和顺序，内容仍然可读、可点。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候不用：移动端如果需要完全不同的任务顺序，应重新安排信息层级，而不是把桌面页面缩得很小。"
+        },
+        {
+          "type": "paragraph",
+          "text": "怎么判断：先看用户要完成的任务和内容关系，再选择职责准确的组件。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "响应式布局什么时候用、什么时候不用？只展示两个短案例，每个判断都配一个可读的小预览。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [],
+        "states": [],
+        "feedback": [
+          "每个判断配一个小案例"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "responsive-agent-brief",
+      "role": "agent-brief",
+      "title": "怎样把响应式需求交给 Agent？",
+      "headingPlan": {
+        "outerTitle": "响应式实现时必须说清的边界",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "给 Agent 说清目标视口、断点、列数变化、内容顺序和横向溢出验收，就能生成可验证的响应式布局。",
+      "body": [
+        {
+          "type": "quote",
+          "text": "请实现周末活动列表的响应式布局：1440px 展示三列活动卡，720px 以下改为两列，390px 和 320px 改为单列；保留每张卡的标题、时间、地点和操作顺序，使用真实 DOM 和项目间距变量，在所有视口下不出现页面横向滚动，也不要通过缩小文字来塞下桌面布局。",
+          "attrs": {
+            "variant": "agent-prompt"
+          }
+        }
+      ],
+      "callout": null,
+      "demoPurpose": null,
+      "demoKind": "none",
+      "visibleCopy": null,
+      "effectLogic": null
+    }
+  ],
+  "agentRequest": "请实现周末活动列表的响应式布局：1440px 展示三列活动卡，720px 以下改为两列，390px 和 320px 改为单列；保留每张卡的标题、时间、地点和操作顺序，使用真实 DOM 和项目间距变量，在所有视口下不出现页面横向滚动，也不要通过缩小文字来塞下桌面布局。",
+  "acceptance": [
+    "Hero 使用周末活动列表这一概念特有的三张卡片，自动播放一次并停在适配后的最终排列。",
+    "Anatomy 的五个标注均来自真实 DOM，悬停、点击固定和离开恢复行为可验证。",
+    "目录预览只有一个代表性活动列表，点击后真实改变列数并保留手机单列结果。",
+    "页面在 1440px、720px、390px 和 320px 宽度下无页面横向滚动，窄屏优先保持可读性。"
+  ],
+  "questions": [
+    {
+      "question": "响应式布局最主要解决什么问题？",
+      "options": [
+        "让同一界面根据可用宽度调整排列，保持内容可读和可操作",
+        "只把桌面截图缩小后放进手机",
+        "为每种设备复制一套互不相关的页面"
+      ],
+      "answer": "让同一界面根据可用宽度调整排列，保持内容可读和可操作",
+      "explanation": "响应式的重点是同一内容对环境变化作出可验证的布局响应。"
+    },
+    {
+      "question": "活动卡在手机上变成单列，主要是为了什么？",
+      "options": [
+        "给标题、说明和操作保留可读空间，并避免页面横向滚动",
+        "让所有内容尽量缩小",
+        "把活动卡的内容顺序全部随机改变"
+      ],
+      "answer": "给标题、说明和操作保留可读空间，并避免页面横向滚动",
+      "explanation": "窄屏降级首先保护内容可读性和操作空间。"
+    },
+    {
+      "question": "给 Agent 写响应式需求时，哪一项最重要？",
+      "options": [
+        "说清视口、断点、列数变化和横向溢出验收",
+        "只说“做得好看一点”",
+        "只给一个桌面截图而不说明手机结果"
+      ],
+      "answer": "说清视口、断点、列数变化和横向溢出验收",
+      "explanation": "明确环境和验收条件，Agent 才能生成可验证的响应式结果。"
+    }
+  ],
+  "takeaway": null,
+  "groupDecisions": {
+    "variants": {
+      "applicable": false,
+      "reason": "响应式布局是跨宽度的重排规则，不是多个组件外观变体；桌面/窄屏边界放进使用判断和响应式验收。"
+    },
+    "usageScenarios": {
+      "applicable": true,
+      "reason": "本词条存在明确的适用与不适用边界，已配置两个短案例和可见预览。"
+    }
+  }
+}

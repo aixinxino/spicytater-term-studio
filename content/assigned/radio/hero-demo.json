@@ -1,0 +1,32 @@
+{
+  "sectionId": "radio-hero",
+  "demoNodeId": "radio-hero-demo",
+  "title": "为什么几个答案可以同时出现，但只能选一个？",
+  "renderMode": "configured-demo",
+  "templateKey": "radio-hero",
+  "playbackMode": "hero-autoplay",
+  "canvasLayout": "subject-fill",
+  "eyebrow": "一组互斥答案，只保留一个 checked",
+  "stateCount": 3,
+  "primaryChangeCount": 2,
+  "radioHero": {
+    "name": "hero-delivery",
+    "legend": "配送方式",
+    "badge": "只能选一个",
+    "showBadge": false,
+    "helper": "少量互斥答案直接摆出来，方便比较。",
+    "showHelper": false,
+    "showResult": false,
+    "resultLabel": "当前选择",
+    "idleResult": "尚未选择",
+    "selectingResult": "正在选择配送到家",
+    "initialValue": "",
+    "autoplayValue": "delivery",
+    "autoplayDelayMs": 1500,
+    "options": [
+      { "id": "store", "label": "到店取餐", "detail": "准备好后到门店领取" },
+      { "id": "delivery", "label": "配送到家", "detail": "预计明天送达" },
+      { "id": "scheduled", "label": "预约配送", "detail": "选择指定日期和时段" }
+    ]
+  }
+}

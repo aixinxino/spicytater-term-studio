@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "slug": "card-grid",
+  "sectionId": "card-grid-hero",
+  "title": "为什么活动卡片适合排成网格？",
+  "eyebrow": "周末活动的卡片网格",
+  "text": "为什么活动卡片适合排成网格？只展示同一组周末活动卡片从单列到网格的真实布局变化。",
+  "kind": "card-grid",
+  "templateKey": "concept-hero",
+  "enabled": true,
+  "renderMode": "configured-demo",
+  "playbackMode": "hero-autoplay",
+  "sourceScenarioId": "card-grid-hero",
+  "canvasLayout": "subject-fill",
+  "heroStoryboard": "进入活动列表后，先看到卡片单列堆叠，再进入正在建立网格，最后停在同类卡片沿列和行排列的结果。",
+  "effectLogic": {
+    "playback": "hero-autoplay-on-visible",
+    "states": ["stacked", "processing", "grid"],
+    "primaryChanges": ["卡片从单列变成多列", "列行关系变清楚", "重复卡片保持统一间距"],
+    "completion": "hold-final",
+    "reentry": "shared-icon-replay",
+    "reducedMotion": "保留卡片网格最终结果，不播放装饰性移动。"
+  },
+  "conceptHero": {
+    "engineKey": "configured-demo",
+    "templateKey": "concept-hero",
+    "kind": "card-grid",
+    "sceneType": "card-grid-layout",
+    "sceneLabel": "Card Grid · 重复内容 → 可扫描网格",
+    "subjectLabel": "周末活动",
+    "title": "为什么活动卡片适合排成网格？",
+    "description": "Card Grid 让同类信息共享列宽、行关系和间距。",
+    "action": "铺开网格",
+    "processingAction": "建立网格中…",
+    "successAction": "网格已铺开",
+    "idleValue": "卡片单列",
+    "processingValue": "正在建立网格",
+    "successValue": "活动卡片已形成网格",
+    "resultIdle": "先看四张活动卡片如何连续堆叠。",
+    "resultProcessing": "正在给重复卡片分配列和行。",
+    "resultSuccess": "同类卡片现在可以在同一视野中快速比较。"
+  }
+}

@@ -1,0 +1,469 @@
+{
+  "subject": {
+    "title": "Flex 布局",
+    "englishName": "Flexbox",
+    "slug": "flex",
+    "audience": "普通人",
+    "category": "前端与交互",
+    "subcategory": "页面布局",
+    "subcategoryKey": "PAGE_LAYOUT"
+  },
+  "pageGoal": "看懂 Flex 如何让同一组卡片沿一条轴自动排列、分配间距，并在空间变小时保持内容可读。",
+  "catalogScene": "一组订单摘要要沿同一方向排开，间距会跟着容器一起调整。",
+  "catalogPreview": {
+    "schemaVersion": 2,
+    "templateKey": "flex",
+    "sourceScenarioId": "flex-catalog-preview",
+    "visibleLabels": [
+      "Flex",
+      "订单摘要",
+      "卡片已排好"
+    ],
+    "caption": "两张订单摘要沿一条轴排齐，按钮保持同宽。",
+    "behaviorContract": {
+      "schemaVersion": 2,
+      "sourceScenarioId": "flex-catalog-preview",
+      "scene": "一组订单摘要要沿同一方向排开，间距会跟着容器一起调整。",
+      "sceneCausality": {
+        "actor": "查看订单的用户",
+        "situation": "订单摘要里的菜品和配送信息上下堆叠，比较起来很慢",
+        "naturalAction": "点击排列卡片",
+        "subject": "同一个订单摘要里的两张信息卡",
+        "before": "两张卡片上下堆叠",
+        "after": "卡片沿一行排开，间距和对齐保持一致",
+        "usefulConsequence": "用户能在有限空间里一眼比较订单信息"
+      },
+      "promise": "点击“排列卡片”后，订单摘要的两张信息卡从上下堆叠变成沿一行排列，并保留统一间距。",
+      "visibleSubject": {
+        "id": "flex-catalog-subject",
+        "kind": "term-catalog-card",
+        "label": "Flex 订单摘要"
+      },
+      "control": {
+        "id": "flex-catalog-control",
+        "kind": "button",
+        "label": "排列卡片",
+        "interactive": true,
+        "directTrigger": true,
+        "valueSemantic": {
+          "kind": "layout",
+          "unit": "排列方式"
+        }
+      },
+      "initialValue": {
+        "value": "stacked",
+        "semanticKind": "layout",
+        "unit": "排列方式",
+        "visible": "上下堆叠"
+      },
+      "userAction": {
+        "event": "activate:flex-catalog-control",
+        "targetId": "flex-catalog-control",
+        "description": "排列卡片"
+      },
+      "processingState": {
+        "required": true,
+        "stateId": "processing",
+        "duplicateActivation": "blocked",
+        "disabledControlIds": [
+          "flex-catalog-control"
+        ],
+        "visibleEvidence": "正在分配卡片空间，按钮暂时不能重复触发。"
+      },
+      "resultValue": {
+        "value": "row",
+        "semanticKind": "layout",
+        "unit": "排列方式",
+        "visible": "卡片已排好"
+      },
+      "resultMode": "subject-effect",
+      "visibleResult": {
+        "summary": "卡片已排好",
+        "value": "卡片已排好",
+        "valueRef": "resultValue.visible",
+        "effectRefs": [
+          "flex-catalog-effect"
+        ]
+      },
+      "observableEffects": [
+        {
+          "id": "flex-catalog-effect",
+          "targetId": "flex-catalog-subject",
+          "property": "flex-direction",
+          "from": "column",
+          "to": "row",
+          "visibleEvidence": "两张信息卡的空间关系从上下堆叠变成同一行，并显示统一间距。",
+          "persistence": "until-reset"
+        }
+      ],
+      "stateModel": {
+        "initial": "stacked",
+        "states": [
+          "stacked",
+          "processing",
+          "row"
+        ],
+        "transitions": [
+          {
+            "from": "stacked",
+            "event": "activate:flex-catalog-control",
+            "to": "processing"
+          },
+          {
+            "from": "processing",
+            "event": "local result",
+            "to": "row"
+          }
+        ]
+      },
+      "failureBehavior": {
+        "trigger": null,
+        "retainedValueRef": "initialValue.value",
+        "visibleEvidence": "目录小案例不展开失败流程。",
+        "recoveryAction": "重新进入目录预览。"
+      },
+      "resetBehavior": {
+        "trigger": "重新进入目录预览",
+        "resultState": "stacked",
+        "cleanup": [
+          "恢复两张卡片上下堆叠",
+          "清除处理中和完成提示"
+        ]
+      },
+      "readOnly": false,
+      "notificationBehavior": null,
+      "accessibility": {
+        "name": "Flex 订单摘要目录预览",
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space"
+        ]
+      },
+      "preview": {
+        "title": "订单摘要",
+        "summary": "两张卡片上下堆叠",
+        "description": "Flex 容器可以沿一条轴安排菜品、配送和金额信息。",
+        "action": "排列卡片",
+        "processingAction": "分配空间中…",
+        "successAction": "卡片已排好",
+        "successSummary": "两张卡片已沿一行排好",
+        "visualGrammar": {
+          "kind": "layout",
+          "model": "flex",
+          "visibleItems": 2,
+          "axis": "row"
+        },
+        "cards": [
+          {
+            "label": "菜品",
+            "value": "牛肉饭"
+          },
+          {
+            "label": "配送",
+            "value": "今天 18:30"
+          }
+        ]
+      }
+    }
+  },
+  "heroContract": {
+    "sourceScenarioId": "flex-hero",
+    "subject": "外卖订单摘要的 Flex 容器",
+    "mainScene": "手机上的外卖订单摘要需要把菜品、配送和金额放在同一块空间里",
+    "teachingPoint": "Flex 由容器决定一组同级卡片沿哪条轴排列，并用间距和对齐规则分配可用空间。",
+    "recognitionProof": {
+      "wholeObjectForm": "一个包含标题、三张信息卡和配送状态的订单摘要",
+      "structuralAnchors": [
+        "三张内容不同但同级的订单卡片",
+        "包住卡片的同一个摘要容器"
+      ],
+      "partRelationships": [
+        "摘要容器包住三张同级卡片，卡片沿同一条轴排列，状态信息留在容器下方"
+      ],
+      "plausibleAlternativeReading": "去掉文字后，它可能被误认为只是三张静态并排卡片，而不是由一个容器统一安排的布局。"
+    },
+    "stateCount": 3,
+    "primaryChanges": [
+      "卡片从上下堆叠变成沿一行排列",
+      "卡片之间出现统一间距",
+      "卡片内容在同一条横向基线附近保持对齐"
+    ],
+    "reentry": "共享图标按钮重新播放",
+    "reducedMotion": "直接停在卡片已经沿空间排好的最终结果。"
+  },
+  "sections": [
+    {
+      "id": "flex-hero",
+      "role": "hero",
+      "title": "三张卡片怎样自动排成一行？",
+      "headingPlan": {
+        "outerTitle": "Flex 让同级内容沿空间排列",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "Flex 让一个容器统一安排同级卡片的方向、间距和对齐；重点不是把卡片画成一排，而是让容器负责空间分配。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "外卖订单摘要里，菜品、配送和金额是同一组信息。Flex 先让容器决定排列方向，再给同级卡片分配间距和对齐方式。"
+        },
+        {
+          "type": "bullet",
+          "text": "开始时：三张卡片上下堆叠，空间关系还没有被统一安排。"
+        },
+        {
+          "type": "bullet",
+          "text": "完成后：三张卡片沿一行排开，间距和基线保持一致。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "三张卡片怎样自动排成一行？只展示订单摘要这一组同级内容的真实排列变化。",
+      "demoKind": "narrative",
+      "visibleCopy": {
+        "labels": [
+          "Flex · 订单摘要",
+          "菜品",
+          "配送",
+          "金额"
+        ],
+        "states": [
+          "上下堆叠",
+          "正在分配空间",
+          "卡片已排好"
+        ],
+        "feedback": [
+          "容器负责方向、间距和对齐",
+          "同级内容可以一起比较"
+        ]
+      },
+      "effectLogic": {
+        "playback": "hero-autoplay-on-visible",
+        "states": [
+          "stacked",
+          "processing",
+          "row"
+        ],
+        "primaryChanges": [
+          "卡片从上下堆叠变成沿一行排列",
+          "卡片之间出现统一间距",
+          "卡片内容保持横向对齐"
+        ],
+        "completion": "hold-final",
+        "reentry": "shared-icon-replay",
+        "reducedMotion": "保留卡片沿空间排好的最终结果，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "flex-confusion",
+      "role": "confusion",
+      "title": "Flex 和 CSS、组件，什么时候不能互换？",
+      "headingPlan": {
+        "outerTitle": "布局容器和相邻概念的职责分界",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "Flex 是一套布局规则；CSS 是承载这套规则的样式语言，组件是可复用的界面单元，三者不是同一层。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "当需求是让同一组内容沿一条轴排列时，用 Flex 解决空间关系；[[样式 CSS|css]] 负责写出规则，[[组件 Component|component]] 负责把界面单元复用起来。Flex ≠ CSS，也不是组件本身。"
+        },
+        {
+          "type": "bullet",
+          "text": "想改变卡片的排列方向、间距或对齐，先检查容器的布局规则。"
+        },
+        {
+          "type": "bullet",
+          "text": "想统一按钮颜色或边框，处理的是 CSS 外观；想复用一张订单卡，处理的是组件边界。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "Flex 和 CSS、组件，什么时候不能互换？只保留订单摘要这一组同级卡片作为判断依据。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "Flex",
+          "样式 CSS",
+          "组件 Component"
+        ],
+        "states": [],
+        "feedback": [
+          "先判断问题属于空间关系、外观还是复用边界"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "flex-anatomy",
+      "role": "anatomy",
+      "title": "Flex 由哪些真实部分组成？",
+      "headingPlan": {
+        "outerTitle": "Flex 在真实 DOM 中的组成",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "Flex 的关键不是一个孤立的属性名，而是容器、方向、间距、对齐和同级项目之间的真实关系。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "看订单摘要的真实界面：标注会落在同一个 Flex 容器、它的规则和三张同级卡片上。"
+        },
+        {
+          "type": "bullet",
+          "text": "点击编号或说明行可以固定当前部件，悬停离开后仍恢复已固定的部件。"
+        },
+        {
+          "type": "bullet",
+          "text": "容器和卡片都来自真实 DOM 测量，不用图片坐标猜位置。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "Flex 由哪些真实部分组成？只展示订单摘要容器和同级卡片的一个可定位例子。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "容器",
+          "排列方向",
+          "间距",
+          "对齐方式",
+          "同级项目"
+        ],
+        "states": [
+          "静态结构",
+          "定位部件"
+        ],
+        "feedback": [
+          "标注跟随真实 DOM"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 Flex DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "flex-usage-scenarios",
+      "role": "usage-scenarios",
+      "title": "Flex 布局什么时候用、什么时候不用？",
+      "headingPlan": {
+        "outerTitle": "用两个小案例判断是否适合",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "同一组同级内容要沿一条轴排列时用 Flex；需要同时管理行列轨道和二维占位时换成 Grid。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Flex 布局什么时候用、什么时候不用？先看任务边界，再看组件外观。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候用：菜品、配送和金额沿一条轴排开，间距和对齐由同一个容器管理。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候不用：需要同时控制行、列和跨轨道关系时，不要用多个 Flex 硬拼网格。"
+        },
+        {
+          "type": "paragraph",
+          "text": "怎么判断：先看用户要完成的任务和内容关系，再选择职责准确的组件。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "Flex 布局什么时候用、什么时候不用？只展示两个短案例，每个判断都配一个可读的小预览。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [],
+        "states": [],
+        "feedback": [
+          "每个判断配一个小案例"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "flex-agent-brief",
+      "role": "agent-brief",
+      "title": "怎样把 Flex 需求交给 Agent？",
+      "headingPlan": {
+        "outerTitle": "Flex 实现时必须说清的边界",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "给 Agent 说清容器、排列方向、间距、对齐、换行边界和窄屏结果，就能生成可验证的 Flex 布局。",
+      "body": [
+        {
+          "type": "quote",
+          "text": "请使用 Flex 实现外卖订单摘要：让菜品、配送和金额三张同级卡片由一个容器沿横向排列，设置 12px 间距并保持顶部对齐；当可用宽度不足时允许卡片换行，不要把它们缩成不可读的小字；使用真实 DOM 和项目间距变量，在 390px 与 320px 宽度下不出现页面横向滚动。",
+          "attrs": {
+            "variant": "agent-prompt"
+          }
+        }
+      ],
+      "callout": null,
+      "demoPurpose": null,
+      "demoKind": "none",
+      "visibleCopy": null,
+      "effectLogic": null
+    }
+  ],
+  "agentRequest": "请使用 Flex 实现外卖订单摘要：让菜品、配送和金额三张同级卡片由一个容器沿横向排列，设置 12px 间距并保持顶部对齐；当可用宽度不足时允许卡片换行，不要把它们缩成不可读的小字；使用真实 DOM 和项目间距变量，在 390px 与 320px 宽度下不出现页面横向滚动。",
+  "acceptance": [
+    "Hero 使用订单摘要这一概念特有的三张同级卡片，自动播放一次并停在最终排列结果。",
+    "Anatomy 的五个标注均来自真实 DOM，悬停、点击固定和离开恢复行为可验证。",
+    "目录预览只有一个代表性订单摘要，点击后真实改变 flex-direction 并保留结果。",
+    "页面在 1440px、720px、390px 和 320px 宽度下无页面横向滚动，窄屏允许卡片换行。"
+  ],
+  "questions": [
+    {
+      "question": "Flex 最主要解决什么问题？",
+      "options": [
+        "让同一组内容沿一条轴排列，并由容器分配方向、间距和对齐",
+        "只负责把文字变成 Markdown",
+        "替代所有可复用组件"
+      ],
+      "answer": "让同一组内容沿一条轴排列，并由容器分配方向、间距和对齐",
+      "explanation": "Flex 的重点是容器与同级项目之间的空间关系。"
+    },
+    {
+      "question": "订单摘要中的间距应该由谁统一安排？",
+      "options": [
+        "包住同级卡片的 Flex 容器",
+        "每张卡片各自手写不同的外边距",
+        "只用颜色暗示卡片之间的关系"
+      ],
+      "answer": "包住同级卡片的 Flex 容器",
+      "explanation": "让容器统一安排间距，卡片数量和内容变化时更容易保持一致。"
+    },
+    {
+      "question": "窄屏空间不足时，Flex 布局更合理的处理是什么？",
+      "options": [
+        "允许同级卡片换行，保留可读宽度和间距",
+        "把所有文字缩到看不清",
+        "制造页面横向滚动让桌面布局硬塞进手机"
+      ],
+      "answer": "允许同级卡片换行，保留可读宽度和间距",
+      "explanation": "响应式布局应该优先保留内容可读性和可操作空间。"
+    }
+  ],
+  "takeaway": null,
+  "groupDecisions": {
+    "variants": {
+      "applicable": false,
+      "reason": "Flex 是一维空间规则，不是一个要展示多个外观版本的组件；方向边界放进使用判断和布局案例中。"
+    },
+    "usageScenarios": {
+      "applicable": true,
+      "reason": "本词条存在明确的适用与不适用边界，已配置两个短案例和可见预览。"
+    }
+  }
+}

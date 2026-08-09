@@ -1,0 +1,468 @@
+{
+  "subject": {
+    "title": "侧边栏",
+    "englishName": "Sidebar",
+    "slug": "sidebar",
+    "audience": "普通人",
+    "category": "前端与交互",
+    "subcategory": "页面布局",
+    "subcategoryKey": "PAGE_LAYOUT"
+  },
+  "pageGoal": "看懂侧边栏如何为阅读页保留目录、当前章节和返回路径，并能区分侧栏的页面骨架职责与响应式重排。",
+  "catalogScene": "阅读正文时把章节目录固定在旁边，用户随时知道读到哪一节。",
+  "catalogPreview": {
+    "schemaVersion": 2,
+    "templateKey": "sidebar",
+    "sourceScenarioId": "sidebar-catalog-preview",
+    "visibleLabels": [
+      "Sidebar",
+      "章节目录",
+      "目录已显示"
+    ],
+    "caption": "正文旁固定章节目录，点击后对准对应段落。",
+    "behaviorContract": {
+      "schemaVersion": 2,
+      "sourceScenarioId": "sidebar-catalog-preview",
+      "scene": "阅读正文时把章节目录固定在旁边，用户随时知道读到哪一节。",
+      "sceneCausality": {
+        "actor": "正在阅读教程的用户",
+        "situation": "正文很长，用户看不到当前章节和其他章节的入口",
+        "naturalAction": "显示目录",
+        "subject": "同一阅读页的目录和正文区域",
+        "before": "正文独占整块空间，目录没有被安排进页面骨架",
+        "after": "目录固定在侧边，正文保留连续阅读宽度",
+        "usefulConsequence": "用户能定位当前章节并快速回到其他章节"
+      },
+      "promise": "点击“显示目录”后，同一阅读页会显示章节侧栏，当前章节和正文关系变得清楚。",
+      "visibleSubject": {
+        "id": "sidebar-catalog-subject",
+        "kind": "term-catalog-card",
+        "label": "章节目录侧边栏"
+      },
+      "control": {
+        "id": "sidebar-catalog-control",
+        "kind": "button",
+        "label": "显示目录",
+        "interactive": true,
+        "directTrigger": true,
+        "valueSemantic": {
+          "kind": "navigation-surface",
+          "unit": "页面区域"
+        }
+      },
+      "initialValue": {
+        "value": "hidden",
+        "semanticKind": "navigation-surface",
+        "unit": "页面区域",
+        "visible": "目录未显示"
+      },
+      "userAction": {
+        "event": "activate:sidebar-catalog-control",
+        "targetId": "sidebar-catalog-control",
+        "description": "显示目录"
+      },
+      "processingState": {
+        "required": true,
+        "stateId": "processing",
+        "duplicateActivation": "blocked",
+        "disabledControlIds": [
+          "sidebar-catalog-control"
+        ],
+        "visibleEvidence": "正在为阅读页分配目录区域，按钮暂时不能重复触发。"
+      },
+      "resultValue": {
+        "value": "visible",
+        "semanticKind": "navigation-surface",
+        "unit": "页面区域",
+        "visible": "目录已显示"
+      },
+      "resultMode": "subject-effect",
+      "visibleResult": {
+        "summary": "目录已显示",
+        "value": "目录已显示",
+        "valueRef": "resultValue.visible",
+        "effectRefs": [
+          "sidebar-catalog-effect"
+        ]
+      },
+      "observableEffects": [
+        {
+          "id": "sidebar-catalog-effect",
+          "targetId": "sidebar-catalog-layout",
+          "property": "grid-template-columns",
+          "from": "1fr",
+          "to": "196px minmax(0, 1fr)",
+          "visibleEvidence": "章节目录出现在左侧，正文仍保持自己的阅读区域。",
+          "persistence": "until-reset"
+        }
+      ],
+      "stateModel": {
+        "initial": "hidden",
+        "states": [
+          "hidden",
+          "processing",
+          "visible"
+        ],
+        "transitions": [
+          {
+            "from": "hidden",
+            "event": "activate:sidebar-catalog-control",
+            "to": "processing"
+          },
+          {
+            "from": "processing",
+            "event": "local result",
+            "to": "visible"
+          }
+        ]
+      },
+      "failureBehavior": {
+        "trigger": null,
+        "retainedValueRef": "initialValue.value",
+        "visibleEvidence": "目录小案例不展开失败流程。",
+        "recoveryAction": "重新进入目录预览。"
+      },
+      "resetBehavior": {
+        "trigger": "重新进入目录预览",
+        "resultState": "hidden",
+        "cleanup": [
+          "恢复正文独占的初始布局",
+          "清除处理中和完成提示"
+        ]
+      },
+      "readOnly": false,
+      "notificationBehavior": null,
+      "accessibility": {
+        "name": "章节目录侧边栏目录预览",
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space"
+        ]
+      },
+      "preview": {
+        "title": "章节目录",
+        "summary": "目录未显示",
+        "description": "侧边栏把当前章节和其他章节固定在正文旁边，不占用正文的语义层级。",
+        "action": "显示目录",
+        "processingAction": "安排侧栏中…",
+        "successAction": "目录已显示",
+        "successSummary": "目录与正文已并排",
+        "items": [
+          {
+            "label": "01",
+            "value": "盒模型是什么？"
+          },
+          {
+            "label": "02",
+            "value": "四层空间"
+          },
+          {
+            "label": "03",
+            "value": "尺寸计算"
+          }
+        ],
+        "contentTitle": "盒模型：从内容到外部间隔"
+      }
+    }
+  },
+  "heroContract": {
+    "sourceScenarioId": "sidebar-hero",
+    "subject": "阅读页的章节目录侧边栏",
+    "mainScene": "一篇教程需要让用户知道自己读到哪一章，也能在目录和正文之间来回定位",
+    "teachingPoint": "侧边栏是页面骨架中的独立区域，负责承载目录、筛选或辅助入口；它和主内容并列，但不替代正文，也不等于响应式断点。",
+    "recognitionProof": {
+      "wholeObjectForm": "一张左侧有章节目录、右侧有教程正文的阅读页",
+      "structuralAnchors": [
+        "左侧连续的章节目录区域",
+        "右侧保持阅读宽度的主内容区域"
+      ],
+      "partRelationships": [
+        "侧栏和正文在同一个页面外壳中并列，当前章节在侧栏中高亮，正文承载完整解释"
+      ],
+      "plausibleAlternativeReading": "去掉目录文字后，它可能被误认为是普通的两列卡片，而不是为阅读定位服务的侧栏结构。"
+    },
+    "stateCount": 3,
+    "primaryChanges": [
+      "正文从独占空间变成和目录并列",
+      "侧栏显示章节列表和当前章节",
+      "主内容保留连续阅读宽度"
+    ],
+    "reentry": "共享图标按钮重新播放",
+    "reducedMotion": "直接停在目录与正文已经并列的最终结果。"
+  },
+  "sections": [
+    {
+      "id": "sidebar-hero",
+      "role": "hero",
+      "title": "阅读页为什么需要一块侧边栏？",
+      "headingPlan": {
+        "outerTitle": "侧边栏让目录和正文各有位置",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "侧边栏把目录等辅助信息安排到主内容旁边，让用户既能连续阅读，也能保持章节定位。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "教程正文需要完整的阅读宽度，但用户也需要知道当前章节。Sidebar 把章节目录作为独立区域放在旁边，主内容仍然负责解释主题。"
+        },
+        {
+          "type": "bullet",
+          "text": "开始时：正文独占空间，目录入口没有清楚的页面位置。"
+        },
+        {
+          "type": "bullet",
+          "text": "完成后：侧栏显示章节和当前项，正文保持连续阅读。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "阅读页为什么需要一块侧边栏？只展示章节目录和教程正文这一组页面区域的真实布局变化。",
+      "demoKind": "narrative",
+      "visibleCopy": {
+        "labels": [
+          "Sidebar · 阅读页",
+          "章节目录",
+          "当前章节",
+          "主内容"
+        ],
+        "states": [
+          "目录未显示",
+          "正在安排侧栏",
+          "目录与正文已并列"
+        ],
+        "feedback": [
+          "侧栏负责定位，不替代正文",
+          "主内容保持连续阅读宽度"
+        ]
+      },
+      "effectLogic": {
+        "playback": "hero-autoplay-on-visible",
+        "states": [
+          "hidden",
+          "processing",
+          "visible"
+        ],
+        "primaryChanges": [
+          "正文从独占空间变成与目录并列",
+          "侧栏显示章节列表和当前章节",
+          "主内容保留连续阅读宽度"
+        ],
+        "completion": "hold-final",
+        "reentry": "shared-icon-replay",
+        "reducedMotion": "保留侧栏与正文并列的最终结果，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "sidebar-confusion",
+      "role": "confusion",
+      "title": "侧边栏和响应式、Flex，什么时候不能互换？",
+      "headingPlan": {
+        "outerTitle": "页面区域和相邻概念的职责分界",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "Sidebar 是一个页面区域角色；响应式决定它在不同宽度下如何变化，Flex 只是可能用来排列侧栏与正文的布局规则。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "当需求是放置章节目录、筛选或辅助入口时，定义一个 Sidebar 区域；[[响应式布局|responsive]] 负责说明窄屏是否收起或改成抽屉，[[Flex 布局|flex]] 负责某一层的排列。侧边栏 ≠ 响应式，也不是 Flex 的另一个名字。"
+        },
+        {
+          "type": "bullet",
+          "text": "想改变目录在页面中的职责和内容，处理的是 Sidebar 区域；想让手机上不挤压正文，处理的是响应式策略。"
+        },
+        {
+          "type": "bullet",
+          "text": "想让侧栏和正文沿一条轴排列，可以使用 Flex；但 Flex 本身不决定哪一块是目录。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "侧边栏和响应式、Flex，什么时候不能互换？只保留阅读页的目录与正文关系作为判断依据。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "侧边栏 Sidebar",
+          "响应式 Responsive",
+          "排列 Flex"
+        ],
+        "states": [],
+        "feedback": [
+          "先判断问题属于页面区域、窄屏策略还是排列规则"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "sidebar-anatomy",
+      "role": "anatomy",
+      "title": "侧边栏由哪些真实部分组成？",
+      "headingPlan": {
+        "outerTitle": "Sidebar 在真实 DOM 中的组成",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "侧边栏的关键不是一块颜色，而是区域、开关、当前项、主内容和它们之间的页面关系。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "看阅读页的真实界面：标注会落在侧栏区域、收起入口、当前章节、主内容和页面分隔上。"
+        },
+        {
+          "type": "bullet",
+          "text": "点击编号或说明行可以固定当前部件，悬停离开后恢复已固定的部件。"
+        },
+        {
+          "type": "bullet",
+          "text": "区域和正文来自真实 DOM 测量，不用图片坐标猜页面骨架。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "侧边栏由哪些真实部分组成？只展示阅读页侧栏、当前章节和主内容的可定位例子。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "侧栏区域",
+          "显示入口",
+          "当前章节",
+          "主内容",
+          "页面分隔"
+        ],
+        "states": [
+          "静态结构",
+          "定位部件"
+        ],
+        "feedback": [
+          "标注跟随真实 DOM"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 Sidebar DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "sidebar-usage-scenarios",
+      "role": "usage-scenarios",
+      "title": "侧边栏什么时候用、什么时候不用？",
+      "headingPlan": {
+        "outerTitle": "用两个小案例判断是否适合",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "阅读型页面需要持续保留目录、当前章节或返回路径时用 Sidebar；临时的一次性操作入口不要占据固定阅读空间。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "侧边栏什么时候用、什么时候不用？先看任务边界，再看组件外观。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候用：侧边栏让用户知道当前位置，并能在长内容中快速跳转。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候不用：只需要补充一小段局部信息时，不要为了一个入口撑起固定侧栏。"
+        },
+        {
+          "type": "paragraph",
+          "text": "怎么判断：先看用户要完成的任务和内容关系，再选择职责准确的组件。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "侧边栏什么时候用、什么时候不用？只展示两个短案例，每个判断都配一个可读的小预览。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [],
+        "states": [],
+        "feedback": [
+          "每个判断配一个小案例"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "sidebar-agent-brief",
+      "role": "agent-brief",
+      "title": "怎样把侧边栏需求交给 Agent？",
+      "headingPlan": {
+        "outerTitle": "Sidebar 实现时必须说清的边界",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "给 Agent 说清侧栏内容、当前项、主内容宽度、窄屏收起方式和键盘入口，就能生成可验证的 Sidebar。",
+      "body": [
+        {
+          "type": "quote",
+          "text": "请用 Sidebar 实现教程阅读页：左侧显示“章节目录”和当前章节，右侧保留主内容的连续阅读宽度；桌面端侧栏宽 196px，目录项可键盘聚焦，390px 与 320px 时收起为“显示目录”入口，不遮挡正文、不制造页面横向滚动；使用真实 DOM 和项目布局变量。",
+          "attrs": {
+            "variant": "agent-prompt"
+          }
+        }
+      ],
+      "callout": null,
+      "demoPurpose": null,
+      "demoKind": "none",
+      "visibleCopy": null,
+      "effectLogic": null
+    }
+  ],
+  "agentRequest": "请用 Sidebar 实现教程阅读页：左侧显示“章节目录”和当前章节，右侧保留主内容的连续阅读宽度；桌面端侧栏宽 196px，目录项可键盘聚焦，390px 与 320px 时收起为“显示目录”入口，不遮挡正文、不制造页面横向滚动；使用真实 DOM 和项目布局变量。",
+  "acceptance": [
+    "Hero 使用阅读页目录这一概念特有的页面骨架，自动播放一次并停在侧栏与正文并列的结果。",
+    "Anatomy 的五个标注均来自真实 DOM，悬停、点击固定和离开恢复行为可验证。",
+    "目录预览只有一个代表性阅读页，点击后真实显示侧栏并保留当前章节结果。",
+    "页面在 1440px、720px、390px 和 320px 宽度下无页面横向滚动，窄屏不遮挡主内容。"
+  ],
+  "questions": [
+    {
+      "question": "侧边栏最主要解决什么问题？",
+      "options": [
+        "为目录、筛选或辅助入口安排独立页面区域，同时保留主内容阅读空间",
+        "只负责把所有卡片变成网格",
+        "替代正文中的全部语义结构"
+      ],
+      "answer": "为目录、筛选或辅助入口安排独立页面区域，同时保留主内容阅读空间",
+      "explanation": "Sidebar 是页面骨架中的辅助区域，主内容仍然承担主要解释和操作。"
+    },
+    {
+      "question": "手机空间不足时，侧边栏更合理的处理是什么？",
+      "options": [
+        "收起为可访问的显示入口或抽屉，不遮挡正文",
+        "把目录缩成看不清的小字并继续占一列",
+        "制造页面横向滚动硬塞进桌面布局"
+      ],
+      "answer": "收起为可访问的显示入口或抽屉，不遮挡正文",
+      "explanation": "侧栏在窄屏可以改变呈现方式，但目录入口和主内容都要保持可用。"
+    },
+    {
+      "question": "Flex 和 Sidebar 的关系是什么？",
+      "options": [
+        "Flex 可以排列侧栏和正文，但不决定哪块区域承担目录职责",
+        "Sidebar 只是 Flex 的另一个英文拼写",
+        "用了 Sidebar 就不需要任何布局规则"
+      ],
+      "answer": "Flex 可以排列侧栏和正文，但不决定哪块区域承担目录职责",
+      "explanation": "Sidebar 是页面区域角色，Flex 是可能采用的排列规则，职责层级不同。"
+    }
+  ],
+  "takeaway": null,
+  "groupDecisions": {
+    "variants": {
+      "applicable": false,
+      "reason": "Sidebar 是页面骨架区域；固定目录、折叠或抽屉是响应式行为与布局边界，不在本词条伪造组件变体。"
+    },
+    "usageScenarios": {
+      "applicable": true,
+      "reason": "本词条存在明确的适用与不适用边界，已配置两个短案例和可见预览。"
+    }
+  }
+}

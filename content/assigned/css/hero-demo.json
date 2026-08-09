@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 2,
+  "nodeId": "css-hero-demo",
+  "renderMode": "configured-demo",
+  "engineKey": "configured-demo",
+  "templateKey": "concept-hero",
+  "playbackMode": "hero-autoplay",
+  "canvasLayout": "subject-fill",
+  "eyebrow": "注册卡片的按钮样式",
+  "title": "同一个 HTML 元素为什么会长成这样？",
+  "heroStoryboard": "进入注册卡片的按钮样式后，先展示.signup-button → padding / color，再进入正在匹配选择器，最后停在按钮样式已经应用。",
+  "conceptHero": {
+    "hideResult": true,
+    "kind": "css",
+    "subjectLabel": "注册卡片样式",
+    "sceneLabel": "CSS · selector → declaration",
+    "title": "同一个 HTML 元素为什么会长成这样？",
+    "description": "CSS 用选择器找到元素，再用声明决定颜色、间距、边框和状态外观。",
+    "controlLabel": "样式规则",
+    "idleValue": ".signup-button → padding / color",
+    "processingValue": "正在匹配选择器",
+    "successValue": "按钮样式已经应用",
+    "resultIdle": "先看选择器命中了哪个元素。",
+    "resultProcessing": "规则匹配时保持结构不变。",
+    "resultSuccess": "最终外观来自声明与层叠结果。",
+    "action": "查看样式结果",
+    "processingAction": "应用中…",
+    "successAction": "样式已应用",
+    "sceneType": "css-rule",
+    "sourceScenarioId": "css-hero",
+    "autoplay": true
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 3,
+  "slug": "sidebar",
+  "subject": {
+    "title": "侧边栏",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "sidebar-anatomy",
+    "sidebar-usage-scenarios"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "sidebar-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "sidebar-layout",
+        "label": "阅读页的章节侧栏",
+        "placeholder": "点击编号查看真实部件"
+      },
+      "parts": [
+        {
+          "key": "sidebar",
+          "dataAnatomyPart": "sidebar",
+          "number": 1,
+          "title": "侧栏区域",
+          "english": "aside",
+          "description": "承载章节目录和辅助入口的独立页面区域。",
+          "placement": "left",
+          "targetSelector": "[data-anatomy-part=\"sidebar\"]"
+        },
+        {
+          "key": "toggle",
+          "dataAnatomyPart": "toggle",
+          "number": 2,
+          "title": "显示入口",
+          "english": "toggle",
+          "description": "在窄屏或侧栏收起后，重新打开目录的可访问入口。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"toggle\"]"
+        },
+        {
+          "key": "active",
+          "dataAnatomyPart": "active",
+          "number": 3,
+          "title": "当前章节",
+          "english": "active item",
+          "description": "告诉用户现在读到哪一节，并与正文标题保持对应。",
+          "placement": "left",
+          "targetSelector": "[data-anatomy-part=\"active\"]"
+        },
+        {
+          "key": "content",
+          "dataAnatomyPart": "content",
+          "number": 4,
+          "title": "主内容",
+          "english": "main content",
+          "description": "承载教程解释和主要操作的阅读区域。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"content\"]"
+        },
+        {
+          "key": "divider",
+          "dataAnatomyPart": "divider",
+          "number": 5,
+          "title": "页面分隔",
+          "english": "divider",
+          "description": "让侧栏和正文的区域边界清楚，但不抢走阅读焦点。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"divider\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；阅读页本身不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 Sidebar DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "sidebar-anatomy"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "usage-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "侧边栏 · 使用判断",
+      "title": "侧边栏什么时候用、什么时候不用？",
+      "description": "每个判断配一张小案例，不堆叠重复说明。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "sidebar-usage-1",
+          "sourceScenarioId": "sidebar-usage-1",
+          "judgment": "use",
+          "title": "文章页保留章节目录",
+          "summary": "侧边栏让用户知道当前位置，并能在长内容中快速跳转。",
+          "preview": {
+            "kind": "list",
+            "title": "文章页保留章节目录",
+            "detail": "侧边栏让用户知道当前位置，并能在长内容中快速跳转。",
+            "rows": [
+              [
+                "页面类型",
+                "长文章"
+              ],
+              [
+                "固定内容",
+                "目录 + 当前章节"
+              ]
+            ],
+            "items": [
+              {
+                "label": "当前位置",
+                "detail": "第 3 章"
+              },
+              {
+                "label": "目录",
+                "detail": "文章章节"
+              },
+              {
+                "label": "入口",
+                "detail": "快速跳转"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sidebar-usage-2",
+          "sourceScenarioId": "sidebar-usage-2",
+          "judgment": "avoid",
+          "title": "临时说明改用 Popover",
+          "summary": "只需要补充一小段局部信息时，不要为了一个入口撑起固定侧栏。",
+          "preview": {
+            "kind": "list",
+            "title": "临时说明改用 Popover",
+            "detail": "只需要补充一小段局部信息时，不要为了一个入口撑起固定侧栏。",
+            "rows": [
+              [
+                "任务",
+                "局部补充说明"
+              ],
+              [
+                "更合适",
+                "Popover"
+              ]
+            ],
+            "items": [
+              {
+                "label": "信息范围",
+                "detail": "一小段补充说明"
+              },
+              {
+                "label": "主要任务",
+                "detail": "就地阅读"
+              },
+              {
+                "label": "更合适",
+                "detail": "Popover"
+              }
+            ]
+          }
+        }
+      ],
+      "id": "sidebar-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

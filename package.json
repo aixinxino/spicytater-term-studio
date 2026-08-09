@@ -10,6 +10,7 @@
     "typecheck": "nuxt typecheck",
     "new": "node scripts/new-term.mjs",
     "check": "node scripts/check-term.mjs",
+    "sync:public": "node scripts/sync-public-terms.mjs",
     "export": "node scripts/export-term.mjs"
   },
   "dependencies": {

@@ -1,0 +1,134 @@
+{
+  "status": "approved",
+  "version": "4.0.0",
+  "subject": {
+    "slug": "descriptions",
+    "title": "描述列表 Descriptions"
+  },
+  "contentAuthority": "content-spec.json",
+  "layoutPrinciple": "布局示例只保留一个代表性配送单，让对象边界、字段组、标签和值成为可观察的阅读关系。",
+  "sharedCanvas": {
+    "width": "full",
+    "maxWidth": "1200px",
+    "sidePadding": "clamp(16px, 4vw, 48px)",
+    "background": "surface"
+  },
+  "tokens": {
+    "radiusCard": 16,
+    "radiusControl": 10,
+    "gapSection": 40,
+    "gapCard": 16,
+    "actionColor": "var(--ui-action)",
+    "mutedSurface": "var(--ui-surface-muted)"
+  },
+  "typography": {
+    "titleWeight": 700,
+    "sectionWeight": 700,
+    "bodyWeight": 400,
+    "labelWeight": 600,
+    "allowedWeights": [
+      400,
+      500,
+      600,
+      700
+    ]
+  },
+  "responsive": {
+    "breakpoints": [
+      1440,
+      720,
+      390,
+      320
+    ],
+    "rule": "桌面让标签和值并排；720px 以下逐步堆叠；390px 和 320px 下字段值自然换行但不产生整页横向滚动。"
+  },
+  "roleModel": {
+    "required": [
+      "hero",
+      "confusion",
+      "anatomy",
+      "agent-brief"
+    ],
+    "optional": [
+      "variants",
+      "behavior-scenarios",
+      "usage-scenarios"
+    ],
+    "agentLast": true
+  },
+  "changingTextContract": {
+    "rule": "整理反馈只在当前配送单区域更新，不重复生成空提示，也不改变字段语义。"
+  },
+  "sectionMapping": [
+    {
+      "role": "hero",
+      "template": "hero-autoplay",
+      "title": "为什么一个对象的字段适合用 Descriptions 展示？"
+    },
+    {
+      "role": "confusion",
+      "template": "confusion",
+      "title": "Descriptions 和表格、卡片，什么时候不能互换？"
+    },
+    {
+      "role": "anatomy",
+      "template": "component-anatomy",
+      "title": "Descriptions 由哪些真实部分组成？"
+    },
+    {
+      "role": "variants",
+      "template": "variants",
+      "title": "Descriptions 有哪些组件级变体？"
+    },
+    {
+      "role": "usage-scenarios",
+      "template": "usage-scenarios",
+      "title": "描述列表 Descriptions什么时候用、什么时候不用？"
+    },
+    {
+      "role": "agent-brief",
+      "template": "agent-quote",
+      "title": "怎样把 Descriptions 需求交给 Agent？"
+    }
+  ],
+  "sections": [
+    {
+      "role": "hero",
+      "id": "descriptions-hero",
+      "layout": "single-subject-card"
+    },
+    {
+      "role": "confusion",
+      "id": "descriptions-confusion",
+      "layout": "content"
+    },
+    {
+      "role": "anatomy",
+      "id": "descriptions-anatomy",
+      "layout": "centered-anatomy"
+    },
+    {
+      "role": "variants",
+      "id": "descriptions-variants",
+      "layout": "variants-grid"
+    },
+    {
+      "role": "usage-scenarios",
+      "id": "descriptions-usage-scenarios",
+      "layout": "comparison-grid-natural"
+    },
+    {
+      "role": "agent-brief",
+      "id": "descriptions-agent-brief",
+      "layout": "quote-last"
+    }
+  ],
+  "catalogPreviewLayout": {
+    "template": "descriptions",
+    "rows": 1,
+    "representativeOnly": true,
+    "centered": true,
+    "maxWidth": "348px",
+    "caption": "配送单的标签和值关系"
+  }
+}

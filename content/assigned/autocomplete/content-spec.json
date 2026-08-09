@@ -1,0 +1,532 @@
+{
+  "subject": {
+    "title": "自动完成 AutoComplete",
+    "englishName": "AutoComplete",
+    "slug": "autocomplete",
+    "audience": "普通人"
+  },
+  "pageGoal": "看懂 AutoComplete 如何在用户输入关键词时给出候选建议，并让键盘和选择结果都回到同一个输入框。",
+  "catalogScene": "输入几个字就给出相关目的地，用户不用把完整名称敲完。",
+  "catalogPreview": {
+    "schemaVersion": 2,
+    "templateKey": "autocomplete",
+    "sourceScenarioId": "autocomplete-catalog-preview",
+    "visibleLabels": [
+      "自动完成 AutoComplete",
+      "目的地",
+      "已选择上海虹桥"
+    ],
+    "caption": "输入“上”后给出三个车站候选。",
+    "behaviorContract": {
+      "schemaVersion": 2,
+      "sourceScenarioId": "autocomplete-catalog-preview",
+      "scene": "输入几个字就给出相关目的地，用户不用把完整名称敲完。",
+      "promise": "自动完成 AutoComplete在火车票目的地输入中从当前值为 0变成当前值为 1。",
+      "preview": {
+        "label": "火车票目的地",
+        "placeholder": "输入“上”",
+        "options": [
+          { "value": "上海虹桥站", "label": "上海虹桥站", "detail": "高铁站" },
+          { "value": "上海站", "label": "上海站", "detail": "市区车站" },
+          { "value": "上饶站", "label": "上饶站", "detail": "高铁站" }
+        ],
+        "visualGrammar": {
+          "kind": "overlay-control",
+          "model": "teleport-listbox",
+          "visibleItems": 3
+        }
+      },
+      "visibleSubject": {
+        "id": "autocomplete-catalog-subject",
+        "kind": "term-catalog-card",
+        "label": "自动完成 AutoComplete"
+      },
+      "control": {
+        "id": "autocomplete-catalog-control",
+        "kind": "autocomplete",
+        "label": "确认目的地",
+        "interactive": true,
+        "directTrigger": true,
+        "valueSemantic": {
+          "kind": "value",
+          "unit": "值"
+        }
+      },
+      "initialValue": {
+        "value": 0,
+        "semanticKind": "value",
+        "unit": "值",
+        "visible": "当前值为 0"
+      },
+      "userAction": {
+        "event": "activate:autocomplete-catalog-control",
+        "targetId": "autocomplete-catalog-control",
+        "description": "确认目的地"
+      },
+      "processingState": {
+        "required": true,
+        "stateId": "processing",
+        "duplicateActivation": "blocked",
+        "disabledControlIds": [
+          "autocomplete-catalog-control"
+        ],
+        "visibleEvidence": "自动完成 AutoComplete进入处理中，当前值仍然可见。"
+      },
+      "resultValue": {
+        "value": 1,
+        "semanticKind": "value",
+        "unit": "值",
+        "visible": "当前值为 1"
+      },
+      "resultMode": "control-value",
+      "visibleResult": {
+        "summary": "当前值为 1",
+        "value": "当前值为 1",
+        "valueRef": "resultValue.visible",
+        "effectRefs": [
+          "autocomplete-catalog-effect"
+        ]
+      },
+      "observableEffects": [
+        {
+          "id": "autocomplete-catalog-effect",
+          "targetId": "autocomplete-catalog-control",
+          "property": "value",
+          "from": "当前值为 0",
+          "to": "当前值为 1",
+          "visibleEvidence": "控件值和附近结果同步更新。",
+          "persistence": "until-reset"
+        }
+      ],
+      "stateModel": {
+        "initial": "idle",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+        "transitions": [
+          {
+            "from": "idle",
+            "event": "activate:autocomplete-catalog-control",
+            "to": "processing"
+          },
+          {
+            "from": "processing",
+            "event": "local result",
+            "to": "success"
+          }
+        ]
+      },
+      "failureBehavior": {
+        "trigger": null,
+        "retainedValueRef": "initialValue.value",
+        "visibleEvidence": "目录小案例不展开失败流程。",
+        "recoveryAction": "重新进入目录预览。"
+      },
+      "resetBehavior": {
+        "trigger": "重新进入目录预览",
+        "resultState": "idle",
+        "cleanup": [
+          "清除当前值和结果反馈"
+        ]
+      },
+      "readOnly": false,
+      "notificationBehavior": null,
+      "accessibility": {
+        "name": "自动完成 AutoComplete目录预览",
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space"
+        ]
+      }
+    }
+  },
+  "heroContract": {
+    "sourceScenarioId": "autocomplete-hero",
+    "subject": "火车票目的地",
+    "mainScene": "火车票目的地输入",
+    "teachingPoint": "看懂 AutoComplete 如何在用户输入关键词时给出候选建议，并让键盘和选择结果都回到同一个输入框。",
+    "recognitionProof": {
+      "wholeObjectForm": "火车票目的地输入框与其下方的候选建议列表",
+      "structuralAnchors": [
+        "可输入字段",
+        "候选建议列表"
+      ],
+      "partRelationships": [
+        "建议列表紧贴输入框出现，选择结果回填到同一输入字段"
+      ],
+      "plausibleAlternativeReading": "也可能被误认为是只能从固定列表选择的 Select"
+    },
+    "stateCount": 3,
+    "primaryChanges": [
+      "输入“上”查看候选",
+      "正在匹配车站建议",
+      "已选择上海虹桥"
+    ],
+    "reentry": "共享图标按钮重新播放",
+    "reducedMotion": "直接停在最终结果。"
+  },
+  "sections": [
+    {
+      "id": "autocomplete-hero",
+      "role": "hero",
+      "title": "输入关键词后，建议应该怎样出现？",
+      "headingPlan": {
+        "outerTitle": "目的地从初始到最终结果",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "看懂 AutoComplete 如何在用户输入关键词时给出候选建议，并让键盘和选择结果都回到同一个输入框。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "火车票目的地输入里，AutoComplete 把自由输入和候选建议连起来，用户仍然能保留或修改原文。"
+        },
+        {
+          "type": "bullet",
+          "text": "开始时：输入“上”查看候选。"
+        },
+        {
+          "type": "bullet",
+          "text": "完成后：已选择上海虹桥，结果留在当前场景。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "输入关键词后，建议应该怎样出现？只展示火车票目的地输入中的一个清楚例子。",
+      "demoKind": "narrative",
+      "visibleCopy": {
+        "labels": [
+          "自动完成 AutoComplete",
+          "目的地"
+        ],
+        "states": [
+          "初始",
+          "处理中",
+          "完成"
+        ],
+        "feedback": [
+          "建议列表只在有相关关键词时出现。",
+          "选中的候选回到输入框。"
+        ]
+      },
+      "effectLogic": {
+        "playback": "hero-autoplay-on-visible",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+        "primaryChanges": [
+          "输入“上”查看候选",
+          "正在匹配车站建议",
+          "已选择上海虹桥"
+        ],
+        "completion": "hold-final",
+        "reentry": "shared-icon-replay",
+        "reducedMotion": "直接保留最终可见结果，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "autocomplete-confusion",
+      "role": "confusion",
+      "title": "自动完成 AutoComplete和选择器 Select，什么时候不能互换？",
+      "headingPlan": {
+        "outerTitle": "自动完成 AutoComplete与相邻控件的职责分界",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "自动完成 AutoComplete的身份来自它接收的值、执行的动作和最终结果，不是来自颜色或圆角。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "先看用户是在火车票目的地输入中填写、选择、移动还是执行动作：[[选择器 Select|select]] ≠ [[输入框 Input|input]]，外观相似也不代表职责相同。"
+        },
+        {
+          "type": "bullet",
+          "text": "如果用户要完成确认目的地，页面必须把触发方式和结果说清楚。"
+        },
+        {
+          "type": "bullet",
+          "text": "在火车票目的地输入里，只在目的地附近保留当前任务的状态和反馈。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "自动完成 AutoComplete和选择器 Select，什么时候不能互换？只展示火车票目的地输入中的一个清楚例子。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "自动完成 AutoComplete",
+          "选择器 Select",
+          "输入框 Input"
+        ],
+        "states": [],
+        "feedback": [
+          "先判断职责，再选择组件"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "autocomplete-anatomy",
+      "role": "anatomy",
+      "title": "自动完成 AutoComplete由哪些真实部分组成？",
+      "headingPlan": {
+        "outerTitle": "自动完成 AutoComplete在真实 DOM 中的组成",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "自动完成 AutoComplete的组成应该能在真实 DOM 中找到对应目标，说明、控件、值和反馈各自有清楚职责。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "看火车票目的地输入里的真实界面：每个标注都对应一个页面部件，不用图片坐标猜位置。"
+        },
+        {
+          "type": "bullet",
+          "text": "结构预览保持只读；这里重点看AutoComplete的字段标签和其他部件如何组成当前界面。"
+        },
+        {
+          "type": "bullet",
+          "text": "只有目的地的控制区域可以操作，编号和说明只负责定位。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "自动完成 AutoComplete由哪些真实部分组成？只展示火车票目的地输入中的一个清楚例子。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "字段标签",
+          "真实控件",
+          "当前值",
+          "局部动作",
+          "反馈结果"
+        ],
+        "states": [
+          "静态结构",
+          "定位部件"
+        ],
+        "feedback": [
+          "标注跟随真实 DOM"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      }
+    },
+    {
+      "id": "autocomplete-variants",
+      "role": "variants",
+      "title": "自动完成 AutoComplete有哪些组件级变体？",
+      "headingPlan": {
+        "outerTitle": "自动完成 AutoComplete自身状态的最小对照",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Variants 只描述组件本身的视觉、语义和局部状态，不带入保存订单或网络结果。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "自动完成 AutoComplete的变体只回答“它当前是什么状态、适合承载什么含义”，不扩展成业务流程。"
+        },
+        {
+          "type": "bullet",
+          "text": "每张卡只放一个AutoComplete代表性展示，说明视觉和语义用途。"
+        },
+        {
+          "type": "bullet",
+          "text": "自动完成 AutoComplete的业务成功、失败和网络反馈放到 Behavior Scenario。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "自动完成 AutoComplete有哪些组件级变体？只展示火车票目的地输入中的一个清楚例子。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "Idle",
+          "Suggestions",
+          "Empty"
+        ],
+        "states": [],
+        "feedback": [
+          "组件级展示，不混入业务结果"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "autocomplete-behavior-scenarios",
+      "role": "behavior-scenarios",
+      "title": "自动完成 AutoComplete放进真实场景后怎样回应？",
+      "headingPlan": {
+        "outerTitle": "自动完成 AutoComplete动作后的局部反馈",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Behavior Scenario 只模拟一个真实业务外壳、一个主要动作和一个局部反馈，不做完整产品流程。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "每个场景都围绕火车票目的地输入中的一个主要动作：先看到处理中，再看到成功、异常或可以重试的结果。"
+        },
+        {
+          "type": "bullet",
+          "text": "独立场景：目的地的局部反馈。"
+        },
+        {
+          "type": "bullet",
+          "text": "本地模拟自动完成 AutoComplete的结果，重新进入会清理当前反馈并回到初始状态。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "自动完成 AutoComplete放进真实场景后怎样回应？只展示火车票目的地输入中的一个清楚例子。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [],
+        "states": [
+          "可操作",
+          "处理中",
+          "完成或失败"
+        ],
+        "feedback": [
+          "主要动作有真实反馈",
+          "结果可重置"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "idle",
+          "processing",
+          "success-or-failure"
+        ],
+        "primaryChanges": [
+          "主要动作进入处理中",
+          "局部反馈和最终结果可见"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留反馈顺序，不播放装饰性位移。"
+      }
+    },
+    {
+      "id": "autocomplete-usage-scenarios",
+      "role": "usage-scenarios",
+      "title": "自动完成 AutoComplete什么时候用、什么时候不用？",
+      "headingPlan": {
+        "outerTitle": "自动完成 AutoComplete使用判断的小案例",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Usage Scenario 只在存在真实使用判断时出现，用一张小案例说明何时使用、何时换成别的组件以及如何避免误用。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "什么时候用？看用户是否真的需要目的地来完成火车票目的地输入。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候不用：固定候选且不需要自由输入时，使用 Select。"
+        },
+        {
+          "type": "bullet",
+          "text": "案例：自动完成 AutoComplete用一个真实页面案例说明选择理由。"
+        },
+        {
+          "type": "bullet",
+          "text": "怎么用？让自动完成 AutoComplete适合的变体和结果靠近当前动作，避免堆叠重复的可用/不可用清单。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "自动完成 AutoComplete什么时候用、什么时候不用？只展示火车票目的地输入中的一个清楚例子。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [],
+        "states": [],
+        "feedback": [
+          "每个判断配一个小案例"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "autocomplete-agent-brief",
+      "role": "agent-brief",
+      "title": "怎样把自动完成 AutoComplete需求交给 Agent？",
+      "headingPlan": {
+        "outerTitle": "自动完成 AutoComplete实现时必须说清的边界",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "给 Agent 说清楚组件职责、真实动作、状态变化和最终结果，就能生成可验证的实现。",
+      "body": [
+        {
+          "type": "quote",
+          "text": "请使用共享 AutoComplete 组件实现火车票目的地输入：AutoComplete 把自由输入和候选建议连起来，用户仍然能保留或修改原文。；保留真实值、处理中反馈和最终结果，失败时保留可重试入口。不要用 iframe、手写控件外观或硬编码颜色。",
+          "attrs": {
+            "variant": "agent-prompt"
+          }
+        }
+      ],
+      "callout": null,
+      "demoPurpose": null,
+      "demoKind": "none",
+      "visibleCopy": null,
+      "effectLogic": null
+    }
+  ],
+  "agentRequest": "请使用共享 AutoComplete 组件实现火车票目的地输入：AutoComplete 把自由输入和候选建议连起来，用户仍然能保留或修改原文。；保留真实值、处理中反馈和最终结果，失败时保留可重试入口。不要用 iframe、手写控件外观或硬编码颜色。",
+  "acceptance": [
+    "自动完成 AutoComplete的基础节点和可选节点按真实能力生成。",
+    "Hero 使用共享 Vue 组件并保留最终结果。",
+    "Anatomy 的标注来自真实 DOM，扩展节点不混入无关业务流程。",
+    "响应式宽度下没有空白占位或横向裁切。"
+  ],
+  "questions": [
+    {
+      "question": "自动完成 AutoComplete最主要解决什么问题？",
+      "options": [
+        "看懂 AutoComplete 如何在用户输入关键词时给出候选建议，并让键盘和选择结果都回到同一个输入框。",
+        "只改变颜色，不保存任何事实",
+        "替代所有其他页面结构"
+      ],
+      "answer": "看懂 AutoComplete 如何在用户输入关键词时给出候选建议，并让键盘和选择结果都回到同一个输入框。",
+      "explanation": "组件职责来自真实值、动作和结果。"
+    },
+    {
+      "question": "处理中时最合理的行为是什么？",
+      "options": [
+        "保留当前内容并暂时阻止重复操作",
+        "立即显示成功并清空字段",
+        "隐藏所有反馈"
+      ],
+      "answer": "保留当前内容并暂时阻止重复操作",
+      "explanation": "处理中表示动作已收到，结果还没有最终确定。"
+    },
+    {
+      "question": "给 Agent 的需求应该包含什么？",
+      "options": [
+        "组件职责、真实动作、状态变化和最终结果",
+        "只说优化一下",
+        "只给颜色和圆角"
+      ],
+      "answer": "组件职责、真实动作、状态变化和最终结果",
+      "explanation": "可执行需求必须能被实现和验收。"
+    }
+  ],
+  "takeaway": null,
+  "groupDecisions": {
+    "variants": {
+      "applicable": true,
+      "reason": "本词条有可从真实控件上识别的组件级呈现或状态差异，已配置静态变体组。"
+    },
+    "usageScenarios": {
+      "applicable": true,
+      "reason": "本词条存在明确的适用与不适用边界，已配置两个短案例和可见预览。"
+    }
+  }
+}

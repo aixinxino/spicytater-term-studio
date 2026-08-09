@@ -1,0 +1,353 @@
+{
+  "schemaVersion": 3,
+  "slug": "slider",
+  "subject": {
+    "title": "滑块 Slider",
+    "englishName": "Slider",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "variants",
+    "behavior-scenarios",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "slider-anatomy",
+    "slider-variants",
+    "slider-behavior-scenarios",
+    "slider-usage-scenarios"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "slider-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "form-control",
+        "variant": "slider",
+        "label": "音量",
+        "placeholder": "0–100"
+      },
+      "parts": [
+        {
+          "key": "label",
+          "dataAnatomyPart": "label",
+          "number": 1,
+          "title": "字段标签",
+          "english": "label",
+          "description": "先说明这条连续控制调节的是播放音量，用户不用把它误认成提交动作。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"label\"]"
+        },
+        {
+          "key": "control",
+          "dataAnatomyPart": "control",
+          "number": 2,
+          "title": "真实控件",
+          "english": "control",
+          "description": "轨道和拇指共同组成真正的 Slider；拖动或用方向键都能改变数值。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"control\"]"
+        },
+        {
+          "key": "value",
+          "dataAnatomyPart": "value",
+          "number": 3,
+          "title": "当前值",
+          "english": "value",
+          "description": "当前百分比说明播放器将采用的音量，必须和拇指位置保持一致。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"value\"]"
+        },
+        {
+          "key": "action",
+          "dataAnatomyPart": "action",
+          "number": 4,
+          "title": "局部动作",
+          "english": "action",
+          "description": "调整到目标值后，点击保存音量把这次选择提交到当前场景。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"action\"]"
+        },
+        {
+          "key": "feedback",
+          "dataAnatomyPart": "feedback",
+          "number": 5,
+          "title": "反馈结果",
+          "english": "feedback",
+          "description": "保存完成后，结果显示刚刚提交的音量；失败时保留当前值并允许重试。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"feedback\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；组件展示本身不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "slider-anatomy"
+    },
+    "variants": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+    "templateKey": "variants-grid",
+    "variantsLayout": "three-column",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "滑块 Slider · 组件级变体",
+      "title": "滑块 Slider的组件状态",
+    "description": "连续范围的最小值、当前值和最大值使用同一条可调轨道表达。",
+      "effectLogic": null,
+      "variants": [
+        {
+          "id": "slider-variant-1",
+          "sourceScenarioId": "slider-variant-1",
+          "eyebrow": "最小端点",
+          "title": "Min",
+          "componentType": "Slider",
+          "presentation": "control",
+          "visibleFacts": [],
+          "visualStyle": "到达 0 时不能继续减",
+          "semanticPurpose": "让范围边界可感知",
+          "componentStates": [
+            "最小端点"
+          ],
+          "usageNote": "适合：让范围边界可感知。",
+          "label": "0",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "slider",
+          "min": 0,
+          "max": 100,
+          "step": 10,
+          "value": 0,
+          "unit": "%",
+          "sliderLabel": "音量",
+          "readonly": true
+        },
+        {
+          "id": "slider-variant-2",
+          "sourceScenarioId": "slider-variant-2",
+          "eyebrow": "中间值",
+          "title": "Current",
+          "componentType": "Slider",
+          "presentation": "control",
+          "visibleFacts": [],
+          "visualStyle": "滑块位置与数字同步",
+          "semanticPurpose": "快速找到大致数值",
+          "componentStates": [
+            "中间值"
+          ],
+          "usageNote": "适合：快速找到大致数值。",
+          "label": "60",
+          "selected": true,
+          "disabled": false,
+          "loading": false,
+          "kind": "slider",
+          "min": 0,
+          "max": 100,
+          "step": 10,
+          "value": 60,
+          "unit": "%",
+          "sliderLabel": "音量",
+          "readonly": true
+        },
+        {
+          "id": "slider-variant-3",
+          "sourceScenarioId": "slider-variant-3",
+          "eyebrow": "最大端点",
+          "title": "Max",
+          "componentType": "Slider",
+          "presentation": "control",
+          "visibleFacts": [],
+          "visualStyle": "到达 100 时不能继续加",
+          "semanticPurpose": "说明可调上限",
+          "componentStates": [
+            "最大端点"
+          ],
+          "usageNote": "适合：说明可调上限。",
+          "label": "100",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "slider",
+          "min": 0,
+          "max": 100,
+          "step": 10,
+          "value": 100,
+          "unit": "%",
+          "sliderLabel": "音量",
+          "readonly": true
+        }
+      ],
+      "id": "slider-variants",
+      "role": "variants"
+    },
+    "behavior-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "behavior-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "滑块 Slider · 短交互",
+      "title": "滑块 Slider在真实场景中的局部反馈",
+    "description": "播放器调整音量后保存当前连续数值，不把离散档位伪装成拖动范围。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留状态顺序和结果，不播放装饰性移动。"
+      },
+      "scenarios": [
+        {
+          "id": "slider-action",
+          "sourceScenarioId": "slider-behavior-slider-action",
+          "eyebrow": "场景 1",
+          "title": "音乐播放器调整音量完成后，局部结果怎样更新？",
+          "shell": {
+            "mode": "surface",
+            "kind": "滑块 Slider场景",
+            "title": "音乐播放器调整音量",
+            "detail": "Slider 让用户沿着一个明确范围拖动或用键盘微调数值。"
+          },
+          "sliderControl": {
+            "kind": "slider",
+            "label": "播放音量",
+            "min": 0,
+            "max": 100,
+            "step": 10,
+            "initialValue": 30,
+            "unit": "%",
+            "required": true
+          },
+          "action": {
+            "kind": "button",
+            "label": "保存音量",
+            "icon": "check"
+          },
+        "notificationMode": "shared-message-host",
+        "surfaceActionLayout": "inline-end",
+        "showSurfaceReset": false,
+          "outcome": "success",
+          "durationMs": 680,
+          "feedback": {
+            "idle": "可以保存音量。",
+            "processing": "正在音乐播放器调整音量，当前控件暂时锁定。",
+            "success": "滑块 Slider的局部结果已经更新。",
+            "failure": "滑块 Slider没有完成，当前内容保留，可以重试。"
+          },
+          "result": "结果：音量偏好已保存为 {{value}}",
+          "resetLabel": "重新演示"
+        }
+      ],
+      "id": "slider-behavior-scenarios",
+      "role": "behavior-scenarios"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+    "templateKey": "usage-scenarios",
+    "usageLayout": "side-by-side",
+    "showUsageSummaries": false,
+    "flattenUsagePreviews": true,
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "滑块 Slider · 使用判断",
+      "title": "滑块 Slider什么时候用？",
+  "description": "按连续数值与固定档位区分使用边界，案例只保留一个实际判断。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "slider-usage-1",
+          "sourceScenarioId": "slider-usage-1",
+          "judgment": "use",
+          "title": "需要连续调节时使用 Slider",
+          "summary": "音量这类连续数值适合拖动微调，并把当前值直接显示出来。",
+          "preview": {
+            "kind": "slider",
+            "eyebrow": "滑块 Slider小案例",
+            "title": "滑块 Slider适合连续范围",
+            "detail": "需要在一段范围内快速调节音量时，拖动或用键盘微调都很直接。",
+            "sliderMin": 0,
+            "sliderMax": 100,
+            "sliderStep": 10,
+            "sliderValue": 30,
+            "sliderUnit": "%"
+          }
+        },
+        {
+          "id": "slider-usage-2",
+          "sourceScenarioId": "slider-usage-2",
+          "judgment": "avoid",
+          "title": "固定档位时不要用 Slider",
+          "summary": "只有低、中、高等固定选项时，直接选择比拖动轨道更清楚。",
+          "preview": {
+            "kind": "select",
+            "eyebrow": "滑块 Slider小案例",
+            "title": "固定音量档位应改用 Select",
+            "detail": "只有低、中、高等固定档位时，直接选择比拖动连续轨道更清楚。",
+            "initialValue": "medium",
+            "options": [
+              {
+                "id": "low",
+                "label": "低音量"
+              },
+              {
+                "id": "medium",
+                "label": "中音量"
+              },
+              {
+                "id": "high",
+                "label": "高音量"
+              }
+            ],
+            "selectResult": "固定档位用 Select，选择结果清楚可回看。"
+          }
+        }
+      ],
+      "id": "slider-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

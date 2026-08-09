@@ -1,0 +1,28 @@
+{
+  "sectionId": "checkbox-hero",
+  "demoNodeId": "checkbox-hero-demo",
+  "title": "为什么多个选项可以同时选中？",
+  "renderMode": "configured-demo",
+  "templateKey": "checkbox-hero",
+  "playbackMode": "hero-autoplay",
+  "canvasLayout": "subject-fill",
+  "eyebrow": "一组独立选项，可以同时保留多个 checked",
+  "stateCount": 3,
+  "primaryChangeCount": 3,
+  "checkboxHero": {
+    "eyebrow": "清单选择",
+    "name": "hero-picnic",
+    "legend": "准备带什么？",
+    "resultLabel": "当前选择",
+    "idleResult": "尚未选择",
+    "selectingResult": "正在勾选野餐用品",
+    "initialValues": [],
+    "autoplayValues": ["water", "fruit"],
+    "autoplayDelayMs": 1500,
+    "options": [
+      { "id": "water", "label": "带水壶", "detail": "路上补充饮水" },
+      { "id": "mat", "label": "带野餐垫", "detail": "到公园后铺开" },
+      { "id": "fruit", "label": "准备水果", "detail": "切好后装盒" }
+    ]
+  }
+}

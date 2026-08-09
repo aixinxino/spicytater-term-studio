@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 3,
+  "slug": "list",
+  "subject": {
+    "title": "列表",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "variants",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "list-anatomy",
+    "list-variants",
+    "list-usage-scenarios"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "list-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "list-layout",
+        "label": "本周任务列表",
+        "placeholder": "点击编号查看真实部件"
+      },
+      "parts": [
+        {
+          "key": "list",
+          "dataAnatomyPart": "list",
+          "number": 1,
+          "title": "列表容器",
+          "english": "ol",
+          "description": "承载项目并定义从上到下的阅读顺序。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"list\"]"
+        },
+        {
+          "key": "item",
+          "dataAnatomyPart": "item",
+          "number": 2,
+          "title": "列表项目",
+          "english": "li",
+          "description": "代表一条独立任务，保留自己的内容和动作。",
+          "placement": "left",
+          "targetSelector": "[data-anatomy-part=\"item\"]"
+        },
+        {
+          "key": "marker",
+          "dataAnatomyPart": "marker",
+          "number": 3,
+          "title": "顺序标记",
+          "english": "marker",
+          "description": "让用户知道当前项目在清单中的先后位置。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"marker\"]"
+        },
+        {
+          "key": "content",
+          "dataAnatomyPart": "content",
+          "number": 4,
+          "title": "项目内容",
+          "english": "content",
+          "description": "承载任务标题、截止时间等当前项目的信息。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"content\"]"
+        },
+        {
+          "key": "action",
+          "dataAnatomyPart": "action",
+          "number": 5,
+          "title": "项目动作",
+          "english": "action",
+          "description": "只处理当前项目的查看或完成入口。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"action\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；记录内容不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 List DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "list-anatomy"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "usage-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "列表 · 使用判断",
+      "title": "列表什么时候用、什么时候不用？",
+      "description": "每个判断配一张小案例，不堆叠重复说明。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "list-usage-1",
+          "sourceScenarioId": "list-usage-1",
+          "judgment": "use",
+          "title": "展示通知或评论流",
+          "summary": "每一行是一个同类项目，用户按顺序阅读并在行内找到自己的入口。",
+          "preview": {
+            "kind": "list",
+            "title": "展示通知或评论流",
+            "detail": "每一行是一个同类项目，用户按顺序阅读并在行内找到自己的入口。",
+            "rows": [
+              [
+                "项目关系",
+                "同类逐项"
+              ],
+              [
+                "顺序",
+                "稳定阅读顺序"
+              ]
+            ],
+            "items": [
+              {
+                "label": "项目",
+                "detail": "周末活动"
+              },
+              {
+                "label": "时间",
+                "detail": "周六 09:00"
+              },
+              {
+                "label": "地点",
+                "detail": "中央公园"
+              }
+            ]
+          }
+        },
+        {
+          "id": "list-usage-2",
+          "sourceScenarioId": "list-usage-2",
+          "judgment": "avoid",
+          "title": "跨字段比较改用表格",
+          "summary": "当用户要比较价格、状态和更新时间时，列表不如列对齐的表格清楚。",
+          "preview": {
+            "kind": "list",
+            "title": "跨字段比较改用表格",
+            "detail": "当用户要比较价格、状态和更新时间时，列表不如列对齐的表格清楚。",
+            "rows": [
+              [
+                "任务",
+                "比较字段"
+              ],
+              [
+                "更合适",
+                "Table"
+              ]
+            ],
+            "items": [
+              {
+                "label": "主要任务",
+                "detail": "比较价格 / 状态"
+              },
+              {
+                "label": "记录形式",
+                "detail": "固定字段"
+              },
+              {
+                "label": "更合适",
+                "detail": "Table"
+              }
+            ]
+          }
+        }
+      ],
+      "id": "list-usage-scenarios",
+      "role": "usage-scenarios"
+    },
+    "variants": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "variants-grid",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "列表 · 组件级变体",
+      "title": "列表的内容密度和动作差异",
+      "description": "只看组件本身的呈现和语义差异，不带入业务流程。",
+      "effectLogic": null,
+      "variants": [
+        {
+          "id": "list-variant-1",
+          "title": "顺序列表",
+          "componentType": "List",
+          "kind": "list",
+          "presentation": "plain",
+          "visualStyle": "单列逐项阅读",
+          "semanticPurpose": "按稳定顺序扫描同类内容",
+          "usageNote": "适合：项目主要需要被阅读。",
+          "label": "评论列表",
+          "items": [
+            {
+              "label": "评论 1",
+              "value": "刚刚"
+            },
+            {
+              "label": "评论 2",
+              "value": "昨天"
+            }
+          ],
+          "siblingDifference": {
+            "differsFromSiblingCardsBy": [
+              "每行是否保留独立动作槽"
+            ]
+          }
+        },
+        {
+          "id": "list-variant-2",
+          "title": "带动作列表",
+          "componentType": "List",
+          "kind": "list",
+          "presentation": "actionable",
+          "visualStyle": "单列内容 + 行内入口",
+          "semanticPurpose": "逐项阅读并处理当前项目",
+          "usageNote": "适合：每个项目都有独立操作。",
+          "label": "待处理清单",
+          "items": [
+            {
+              "label": "审核资料",
+              "value": "查看"
+            },
+            {
+              "label": "确认地址",
+              "value": "处理"
+            }
+          ],
+          "siblingDifference": {
+            "differsFromSiblingCardsBy": [
+              "每行保留独立动作入口"
+            ]
+          }
+        }
+      ],
+      "id": "list-variants",
+      "role": "variants"
+    }
+  }
+}

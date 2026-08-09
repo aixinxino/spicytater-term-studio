@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "nodeId": "select-hero-demo",
+  "renderMode": "configured-demo",
+  "engineKey": "configured-demo",
+  "templateKey": "concept-hero",
+  "playbackMode": "hero-autoplay",
+  "canvasLayout": "subject-fill",
+  "eyebrow": "结算页选择配送时段",
+  "title": "候选答案很多时，怎样选得清楚？",
+  "heroStoryboard": "进入结算页选择配送时段后，先展示尚未选择配送时段，再进入正在保存配送时段，最后停在已选择明天 18:00–20:00。",
+  "conceptHero": {
+    "kind": "select",
+    "subjectLabel": "配送时段",
+    "sceneLabel": "结算页 · 选择时间",
+    "title": "候选答案很多时，怎样选得清楚？",
+    "description": "Select 把固定候选收在一个入口里，选择完成后把当前值带回字段。",
+    "controlLabel": "配送时段",
+    "showContext": false,
+    "showFieldLabel": false,
+    "hideResult": true,
+    "showControlHint": false,
+    "idleValue": "尚未选择配送时段",
+    "processingValue": "正在保存配送时段",
+    "successValue": "已选择明天 18:00–20:00",
+    "resultIdle": "打开列表查看候选答案。",
+    "resultProcessing": "选择值保留在字段中，提交暂时锁定。",
+    "resultSuccess": "当前时段在结算摘要中可见。",
+    "action": "确认配送时段",
+    "processingAction": "保存中…",
+    "successAction": "已确认",
+    "placeholder": "选择时段",
+    "initialValue": "",
+    "options": [
+      {
+        "value": "evening",
+        "label": "明天 18:00–20:00"
+      },
+      {
+        "value": "night",
+        "label": "明天 20:00–22:00"
+      }
+    ],
+    "sceneType": "select-field",
+    "sourceScenarioId": "select-hero",
+    "autoplay": true
+  }
+}

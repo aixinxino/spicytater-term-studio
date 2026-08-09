@@ -1,0 +1,141 @@
+{
+  "status": "approved",
+  "version": "4.0.0",
+  "subject": {
+    "slug": "sidebar",
+    "title": "侧边栏"
+  },
+  "contentAuthority": "content-spec.json",
+  "layoutPrinciple": "布局示例只保留一个阅读页，让侧栏、当前章节、页面分隔和主内容成为可观察的页面骨架事实。",
+  "sharedCanvas": {
+    "width": "full",
+    "maxWidth": "1200px",
+    "sidePadding": "clamp(16px, 4vw, 48px)",
+    "background": "surface"
+  },
+  "tokens": {
+    "radiusCard": 12,
+    "radiusControl": 9,
+    "gapSection": 40,
+    "gapCard": 16,
+    "actionColor": "var(--ui-action)",
+    "mutedSurface": "var(--ui-surface-muted)"
+  },
+  "typography": {
+    "titleWeight": 700,
+    "sectionWeight": 700,
+    "bodyWeight": 400,
+    "labelWeight": 600,
+    "allowedWeights": [
+      400,
+      500,
+      600,
+      700
+    ]
+  },
+  "responsive": {
+    "breakpoints": [
+      1440,
+      720,
+      390,
+      320
+    ],
+    "rule": "桌面展示侧栏与正文并列；720px 以下侧栏改成顶部入口，390px 和 320px 不遮挡正文且不制造页面横向滚动。"
+  },
+  "roleModel": {
+    "required": [
+      "hero",
+      "confusion",
+      "anatomy",
+      "agent-brief"
+    ],
+    "optional": [
+      "variants",
+      "behavior-scenarios",
+      "usage-scenarios"
+    ],
+    "agentLast": true
+  },
+  "changingTextContract": {
+    "rule": "侧栏状态、当前章节、按钮文案和结果提示只在阅读页同一局部序列内同步更新。"
+  },
+  "sectionMapping": [
+    {
+      "role": "hero",
+      "template": "hero-autoplay",
+      "title": "阅读页为什么需要一块侧边栏？"
+    },
+    {
+      "role": "confusion",
+      "template": "confusion",
+      "title": "侧边栏和响应式、Flex，什么时候不能互换？"
+    },
+    {
+      "role": "anatomy",
+      "template": "component-anatomy",
+      "title": "侧边栏由哪些真实部分组成？"
+    },
+    {
+      "role": "usage-scenarios",
+      "template": "usage-scenarios",
+      "title": "侧边栏什么时候用、什么时候不用？"
+    },
+    {
+      "role": "agent-brief",
+      "template": "agent-quote",
+      "title": "怎样把侧边栏需求交给 Agent？"
+    }
+  ],
+  "sections": [
+    {
+      "role": "hero",
+      "id": "sidebar-hero",
+      "layout": "single-subject-card"
+    },
+    {
+      "role": "confusion",
+      "id": "sidebar-confusion",
+      "layout": "content"
+    },
+    {
+      "role": "anatomy",
+      "id": "sidebar-anatomy",
+      "layout": "centered-anatomy"
+    },
+    {
+      "role": "usage-scenarios",
+      "id": "sidebar-usage-scenarios",
+      "layout": "comparison-grid-natural"
+    },
+    {
+      "role": "agent-brief",
+      "id": "sidebar-agent-brief",
+      "layout": "quote-last"
+    }
+  ],
+  "catalogPreviewLayout": {
+    "template": "sidebar",
+    "rows": 1,
+    "representativeOnly": true,
+    "centered": true,
+    "maxWidth": "320px",
+    "caption": "阅读页的章节目录侧边栏",
+    "comparisonZoneMatrix": {
+      "groupId": "sidebar-catalog-single-subject",
+      "cardIds": [
+        "sidebar-catalog-subject"
+      ],
+      "tracks": [
+        {
+          "id": "sidebar-catalog-subject-track",
+          "semanticRole": "primary-subject",
+          "targets": {
+            "sidebar-catalog-subject": "sidebar-catalog-layout"
+          },
+          "alignment": "stretch-to-natural-row"
+        }
+      ],
+      "nonHomologousPolicy": "use-noncomparative-layout"
+    }
+  }
+}

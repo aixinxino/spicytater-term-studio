@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "nodeId": "popover-hero-demo",
+  "renderMode": "configured-demo",
+  "engineKey": "configured-demo",
+  "templateKey": "concept-hero",
+  "playbackMode": "hero-autoplay",
+  "canvasLayout": "subject-fill",
+  "eyebrow": "订单页展开配送说明",
+  "title": "点一下入口，补充说明应该出现在哪里？",
+  "heroStoryboard": "进入订单页后先展示查看订单说明入口，再演示入口被触发，最后停在贴着入口展开的配送说明面板。",
+  "conceptHero": {
+    "kind": "popover",
+    "subjectLabel": "订单说明入口",
+    "sceneLabel": "订单页 · 查看说明",
+    "title": "点一下入口，补充说明应该出现在哪里？",
+    "description": "Popover 贴着入口补充局部信息，不替换当前订单页。",
+    "controlLabel": "查看订单说明",
+    "idleValue": "订单页 · 说明未展开",
+    "processingValue": "正在展开配送说明",
+    "successValue": "配送说明已展开",
+    "resultIdle": "入口旁暂时没有展开面板。",
+    "resultProcessing": "面板正在贴着入口出现。",
+    "resultSuccess": "配送说明可读，订单页主体仍保留。",
+    "action": "查看订单说明",
+    "processingAction": "展开中…",
+    "successAction": "说明已展开",
+    "sceneType": "popover-overlay",
+    "sourceScenarioId": "popover-hero-order-details",
+    "autoplay": true
+  }
+}

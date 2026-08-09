@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "nodeId": "state-hero-demo",
+  "renderMode": "configured-demo",
+  "engineKey": "configured-demo",
+  "templateKey": "concept-hero",
+  "playbackMode": "hero-autoplay",
+  "canvasLayout": "subject-fill",
+  "eyebrow": "State · 订单配送状态",
+  "title": "订单进度为什么会变成另一种状态？",
+  "heroStoryboard": "以订单配送为例，先显示待发货，再进入配送中，最后停在已送达的订单状态。",
+  "conceptHero": {
+    "kind": "state",
+    "subjectLabel": "State：订单当前配送状态",
+    "sceneLabel": "State · 订单配送案例",
+    "title": "订单进度为什么会变成另一种状态？",
+    "description": "这里用订单配送作为具体案例，State 记住订单当前处于哪一步；物流事件发生后，用户再次进入仍能看到最新阶段。",
+    "controlLabel": "配送状态",
+    "idleValue": "待发货",
+    "processingValue": "配送中",
+    "successValue": "已送达",
+    "resultIdle": "订单已确认，当前状态是待发货。",
+    "resultProcessing": "物流已接单，当前状态变为配送中。",
+    "resultSuccess": "包裹已送达，下次进入订单仍能看到已送达。",
+    "action": "查看物流",
+    "processingAction": "更新中…",
+    "successAction": "已送达",
+    "sceneType": "state-card",
+    "sourceScenarioId": "state-hero",
+    "autoplay": true
+  }
+}

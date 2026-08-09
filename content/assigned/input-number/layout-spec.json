@@ -1,0 +1,144 @@
+{
+  "status": "approved",
+  "version": "4.0.0",
+  "subject": {
+    "slug": "input-number",
+    "title": "数字输入框 InputNumber"
+  },
+  "contentAuthority": "content-spec.json",
+  "layoutPrinciple": "基础内容保持清楚，扩展节点只展示当前词条真正需要的组件、短交互和使用判断。",
+  "sharedCanvas": {
+    "width": "full",
+    "maxWidth": "1200px",
+    "sidePadding": "clamp(16px, 4vw, 48px)",
+    "background": "surface"
+  },
+  "tokens": {
+    "radiusCard": 16,
+    "radiusControl": 10,
+    "gapSection": 40,
+    "gapCard": 16,
+    "actionColor": "var(--ui-action)",
+    "mutedSurface": "var(--ui-surface-muted)"
+  },
+  "typography": {
+    "titleWeight": 700,
+    "sectionWeight": 700,
+    "bodyWeight": 400,
+    "labelWeight": 600,
+    "allowedWeights": [
+      400,
+      500,
+      600,
+      700
+    ]
+  },
+  "responsive": {
+    "breakpoints": [
+      1440,
+      720,
+      390,
+      320
+    ],
+    "rule": "1440px 居中；720px 以下单列；390px 和 320px 保持合理左右留白并允许文字换行。"
+  },
+  "roleModel": {
+    "required": [
+      "hero",
+      "confusion",
+      "anatomy",
+      "agent-brief"
+    ],
+    "optional": [
+      "variants",
+      "behavior-scenarios",
+      "usage-scenarios"
+    ],
+    "agentLast": true
+  },
+  "changingTextContract": {
+    "rule": "状态反馈只在当前控件或场景附近更新，不制造重复空提示。"
+  },
+  "sectionMapping": [
+    {
+      "role": "hero",
+      "template": "hero-autoplay",
+      "title": "数量怎样既能输入又能按步长调整？"
+    },
+    {
+      "role": "confusion",
+      "template": "confusion",
+      "title": "数字输入框 InputNumber和滑块 Slider，什么时候不能互换？"
+    },
+    {
+      "role": "anatomy",
+      "template": "component-anatomy",
+      "title": "数字输入框 InputNumber由哪些真实部分组成？"
+    },
+    {
+      "role": "variants",
+      "template": "variants",
+      "title": "数字输入框 InputNumber有哪些组件级变体？"
+    },
+    {
+      "role": "behavior-scenarios",
+      "template": "behavior-scenarios",
+      "title": "数字输入框 InputNumber放进真实场景后怎样回应？"
+    },
+    {
+      "role": "usage-scenarios",
+      "template": "usage-scenarios",
+      "title": "数字输入框 InputNumber什么时候用、什么时候不用？"
+    },
+    {
+      "role": "agent-brief",
+      "template": "agent-quote",
+      "title": "怎样把数字输入框 InputNumber需求交给 Agent？"
+    }
+  ],
+  "sections": [
+    {
+      "role": "hero",
+      "id": "input-number-hero",
+      "layout": "single-subject-card"
+    },
+    {
+      "role": "confusion",
+      "id": "input-number-confusion",
+      "layout": "content"
+    },
+    {
+      "role": "anatomy",
+      "id": "input-number-anatomy",
+      "layout": "centered-anatomy"
+    },
+    {
+      "role": "variants",
+      "id": "input-number-variants",
+      "layout": "variants-grid"
+    },
+    {
+      "role": "behavior-scenarios",
+      "id": "input-number-behavior-scenarios",
+      "layout": "single-card-centered"
+    },
+    {
+      "role": "usage-scenarios",
+      "id": "input-number-usage-scenarios",
+      "layout": "one-case-per-card"
+    },
+    {
+      "role": "agent-brief",
+      "id": "input-number-agent-brief",
+      "layout": "quote-last"
+    }
+  ],
+  "catalogPreviewLayout": {
+    "template": "input-number",
+    "rows": 1,
+    "representativeOnly": true,
+    "centered": true,
+    "maxWidth": "320px",
+    "caption": "购物车调整购买数量"
+  }
+}

@@ -1,0 +1,509 @@
+{
+  "subject": {
+    "title": "描述列表 Descriptions",
+    "englishName": "Descriptions",
+    "slug": "descriptions",
+    "audience": "普通人"
+  },
+  "pageGoal": "看懂 Descriptions 如何把一个对象的标签和值成组展示，快速读取订单、个人资料或设置摘要，并能区分它与表格、卡片的职责。",
+  "catalogScene": "详情页把名称、时间、状态列清楚，让人一项一项找得到。",
+  "catalogPreview": {
+    "schemaVersion": 2,
+    "templateKey": "descriptions",
+    "sourceScenarioId": "descriptions-catalog-preview",
+    "visibleLabels": [
+      "Descriptions",
+      "配送单详情",
+      "详情已展开"
+    ],
+    "caption": "标签和值成对排开，详情字段不用来回找。",
+    "behaviorContract": {
+      "schemaVersion": 2,
+      "sourceScenarioId": "descriptions-catalog-preview",
+      "scene": "详情页把名称、时间、状态列清楚，让人一项一项找得到。",
+      "sceneCausality": {
+        "actor": "正在核对配送信息的用户",
+        "situation": "收件人、配送方式和时间挤在一条摘要里，读取顺序不清楚",
+        "naturalAction": "展开详情",
+        "subject": "同一个配送单的标签和值",
+        "before": "信息连续堆在摘要行里",
+        "after": "每个标签和对应的值成组出现",
+        "usefulConsequence": "用户能快速找到某一个字段，不必猜它属于哪段文字"
+      },
+      "promise": "点击“展开详情”后，同一个配送单会按标签和值成组呈现。",
+      "visibleSubject": {
+        "id": "descriptions-catalog-subject",
+        "kind": "term-catalog-card",
+        "label": "配送单详情"
+      },
+      "control": {
+        "id": "descriptions-catalog-control",
+        "kind": "button",
+        "label": "展开详情",
+        "interactive": true,
+        "directTrigger": true,
+        "valueSemantic": {
+          "kind": "key-value-reading",
+          "unit": "标签和值"
+        }
+      },
+      "initialValue": {
+        "value": "summary",
+        "semanticKind": "key-value-reading",
+        "unit": "标签和值",
+        "visible": "连续摘要"
+      },
+      "userAction": {
+        "event": "activate:descriptions-catalog-control",
+        "targetId": "descriptions-catalog-control",
+        "description": "展开详情"
+      },
+      "processingState": {
+        "required": true,
+        "stateId": "processing",
+        "duplicateActivation": "blocked",
+        "disabledControlIds": [
+          "descriptions-catalog-control"
+        ],
+        "visibleEvidence": "正在整理配送字段，按钮暂时不能重复触发。"
+      },
+      "resultValue": {
+        "value": "descriptions",
+        "semanticKind": "key-value-reading",
+        "unit": "标签和值",
+        "visible": "详情已展开"
+      },
+      "resultMode": "subject-effect",
+      "visibleResult": {
+        "summary": "详情已展开",
+        "value": "详情已展开",
+        "valueRef": "resultValue.visible",
+        "effectRefs": [
+          "descriptions-catalog-effect"
+        ]
+      },
+      "observableEffects": [
+        {
+          "id": "descriptions-catalog-effect",
+          "targetId": "descriptions-catalog-layout",
+          "property": "display",
+          "from": "连续摘要",
+          "to": "标签和值分组",
+          "visibleEvidence": "收件人、配送、时间和状态分别有自己的标签和值，仍然属于同一个配送单。",
+          "persistence": "until-reset"
+        }
+      ],
+      "stateModel": {
+        "initial": "summary",
+        "states": [
+          "summary",
+          "processing",
+          "descriptions"
+        ],
+        "transitions": [
+          {
+            "from": "summary",
+            "event": "activate:descriptions-catalog-control",
+            "to": "processing"
+          },
+          {
+            "from": "processing",
+            "event": "local result",
+            "to": "descriptions"
+          }
+        ]
+      },
+      "failureBehavior": {
+        "trigger": null,
+        "retainedValueRef": "initialValue.value",
+        "visibleEvidence": "详情小案例不展开失败流程。",
+        "recoveryAction": "重新进入目录预览。"
+      },
+      "resetBehavior": {
+        "trigger": "重新进入目录预览",
+        "resultState": "summary",
+        "cleanup": [
+          "恢复连续摘要",
+          "清除整理中和完成提示"
+        ]
+      },
+      "readOnly": false,
+      "notificationBehavior": null,
+      "accessibility": {
+        "name": "配送单详情目录预览",
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space"
+        ]
+      },
+      "preview": {
+        "title": "配送单详情",
+        "summary": "连续摘要",
+        "description": "Descriptions 让一个对象的标签和值成组出现，方便快速找字段。",
+        "action": "展开详情",
+        "processingAction": "整理字段中…",
+        "successAction": "详情已展开",
+        "successSummary": "标签和值已分组",
+        "items": [
+          {
+            "label": "收件人",
+            "value": "阿宁"
+          },
+          {
+            "label": "配送方式",
+            "value": "顺丰 · 标准件"
+          },
+          {
+            "label": "送达时间",
+            "value": "今天 18:30 前"
+          },
+          {
+            "label": "当前状态",
+            "value": "待收货"
+          }
+        ]
+      }
+    }
+  },
+  "heroContract": {
+    "sourceScenarioId": "descriptions-hero",
+    "subject": "配送单详情",
+    "mainScene": "用户需要查看一个配送单的收件人、方式、时间和状态，页面要让每个标签和值彼此对应",
+    "teachingPoint": "Descriptions 是一组标签和值的内容结构；它帮助用户读取一个对象的字段摘要，不等于表格的多记录比较，也不等于卡片的对象容器。",
+    "recognitionProof": {
+      "wholeObjectForm": "同一配送单中，左侧或上方是字段标签，旁边是对应的值",
+      "structuralAnchors": [
+        "字段标签",
+        "对应值",
+        "同一对象边界"
+      ],
+      "partRelationships": [
+        "每个标签只对应当前对象的一个值，多个字段共同描述同一配送单"
+      ],
+      "plausibleAlternativeReading": "也可能被误认为是没有字段关系的普通文本段落"
+    },
+    "stateCount": 3,
+    "primaryChanges": [
+      "连续摘要",
+      "正在整理字段",
+      "标签和值成组出现"
+    ],
+    "reentry": "共享图标按钮重新播放",
+    "reducedMotion": "直接停在标签和值已经对应的最终结果。"
+  },
+  "sections": [
+    {
+      "id": "descriptions-hero",
+      "role": "hero",
+      "title": "为什么一个对象的字段适合用 Descriptions 展示？",
+      "headingPlan": {
+        "outerTitle": "Descriptions 让标签和值保持对应",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "Descriptions 把一个对象的多个字段按标签和值成组展示，让用户能快速读懂订单、资料或设置摘要。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "配送单通常同时有收件人、配送方式、送达时间和当前状态。当这些信息要放在一个对象旁边快速读取时，Descriptions 会让每个字段的标签和值保持明确对应。"
+        },
+        {
+          "type": "bullet",
+          "text": "开始时：字段挤在连续摘要里，用户需要从文字顺序中猜每一段属于什么。"
+        },
+        {
+          "type": "bullet",
+          "text": "完成后：标签和值成组出现，用户可以直接扫到自己关心的字段。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "为什么一个对象的字段适合用 Descriptions 展示？只展示同一个配送单从连续摘要到标签和值成组出现的真实布局变化。",
+      "demoKind": "narrative",
+      "visibleCopy": {
+        "labels": [
+          "Descriptions · 标签 → 值",
+          "字段标签",
+          "对应值",
+          "对象边界"
+        ],
+        "states": [
+          "连续摘要",
+          "正在整理字段",
+          "详情已展开"
+        ],
+        "feedback": [
+          "每个标签都指向一个值",
+          "多个字段仍属于同一个对象"
+        ]
+      },
+      "effectLogic": {
+        "playback": "hero-autoplay-on-visible",
+        "states": [
+          "summary",
+          "processing",
+          "descriptions"
+        ],
+        "primaryChanges": [
+          "摘要变成字段组",
+          "标签和值建立对应",
+          "对象边界保持清楚"
+        ],
+        "completion": "hold-final",
+        "reentry": "shared-icon-replay",
+        "reducedMotion": "保留详情最终结果，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "descriptions-confusion",
+      "role": "confusion",
+      "title": "Descriptions 和表格、卡片，什么时候不能互换？",
+      "headingPlan": {
+        "outerTitle": "字段摘要与记录比较、对象容器的职责分界",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "Descriptions 适合读取一个对象的字段摘要，[[表格|table]] ≠ [[卡片|card]]；表格强调多条记录的字段比较，卡片强调一个对象的独立边界。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "当用户想快速查看一个配送单的字段时，使用 Descriptions；[[表格|table]] ≠ [[卡片|card]]，它们都能装信息，但一个负责跨记录比较，一个负责承载对象和入口。"
+        },
+        {
+          "type": "bullet",
+          "text": "想知道同一订单的收件人、方式和状态，处理的是 Descriptions；想比较很多订单的状态和金额，处理的是表格。"
+        },
+        {
+          "type": "bullet",
+          "text": "想突出商品图片、标题和“查看详情”入口，处理的是卡片；不要因为字段很多就自动把它变成表格。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "Descriptions 和表格、卡片，什么时候不能互换？只保留配送单字段这一组内容作为判断依据。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "描述列表 Descriptions",
+          "表格 Table",
+          "卡片 Card"
+        ],
+        "states": [],
+        "feedback": [
+          "先判断是在读一个对象，还是比较多条记录"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "descriptions-anatomy",
+      "role": "anatomy",
+      "title": "Descriptions 由哪些真实部分组成？",
+      "headingPlan": {
+        "outerTitle": "Descriptions 在真实 DOM 中的组成",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "描述列表的关键不是装饰线，而是对象边界、字段组、标签和值以及可读的分隔关系。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "看配送单的真实界面：标注会落在详情容器、字段组、字段标签、字段值和分隔关系上。"
+        },
+        {
+          "type": "bullet",
+          "text": "点击编号或说明行可以固定当前部件，悬停离开后恢复已固定的部件。"
+        },
+        {
+          "type": "bullet",
+          "text": "标注来自真实 DOM 的字段部件，不用图片坐标猜标签和值属于哪一组。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "Descriptions 由哪些真实部分组成？只展示配送单详情容器、字段组、标签、值和分隔关系的可定位例子。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "详情容器",
+          "字段组",
+          "标签",
+          "值",
+          "分隔"
+        ],
+        "states": [
+          "静态结构",
+          "定位部件"
+        ],
+        "feedback": [
+          "标注跟随真实 DOM"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 Descriptions DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "descriptions-variants",
+      "role": "variants",
+      "title": "Descriptions 有哪些组件级变体？",
+      "headingPlan": {
+        "outerTitle": "描述列表自身的最小对照",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "变体只描述字段组的排列方向、边框和密度，不把描述列表扩展成编辑表单或完整详情页。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Descriptions 的变体只回答“字段怎样被读到”，不把字段摘要变成可以直接编辑的表单。"
+        },
+        {
+          "type": "bullet",
+          "text": "横向布局适合桌面宽度，标签和值并排，扫读速度快。"
+        },
+        {
+          "type": "bullet",
+          "text": "纵向布局适合窄屏或字段较长的场景，标签和值上下排列，仍然保持成组关系。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "Descriptions 有哪些组件级变体？只展示同一配送单在横向、纵向和紧凑密度下的字段关系。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "横向",
+          "纵向",
+          "紧凑"
+        ],
+        "states": [],
+        "feedback": [
+          "组件级展示，不混入编辑流程"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "descriptions-usage-scenarios",
+      "role": "usage-scenarios",
+      "title": "描述列表 Descriptions什么时候用、什么时候不用？",
+      "headingPlan": {
+        "outerTitle": "用两个小案例判断是否适合",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "一个对象需要快速读取标签和值时用 Descriptions；需要比较多条记录或排序时换成表格。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "描述列表 Descriptions什么时候用、什么时候不用？先看任务边界，再看组件外观。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候用：标签和值成组排列，用户能快速读完一个对象的关键信息。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候不用：当每一行代表一个对象并且需要比较字段时，不要把所有记录塞进一张描述列表。"
+        },
+        {
+          "type": "paragraph",
+          "text": "怎么判断：先看用户要完成的任务和内容关系，再选择职责准确的组件。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "描述列表 Descriptions什么时候用、什么时候不用？只展示两个短案例，每个判断都配一个可读的小预览。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [],
+        "states": [],
+        "feedback": [
+          "每个判断配一个小案例"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "descriptions-agent-brief",
+      "role": "agent-brief",
+      "title": "怎样把 Descriptions 需求交给 Agent？",
+      "headingPlan": {
+        "outerTitle": "Descriptions 实现时必须说清的边界",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "给 Agent 说清对象字段、标签和值的对应、窄屏排列和读屏语义，就能生成可核对的 Descriptions。",
+      "body": [
+        {
+          "type": "quote",
+          "text": "请用 Descriptions 实现配送单详情：同一个对象展示“收件人、配送方式、送达时间、当前状态”四组标签和值，桌面端标签和值并排，390px 和 320px 下自然堆叠但保持每组对应；使用真实的字段语义和可读顺序，不要把它做成可编辑表单，也不要把一个对象拆成表格。",
+          "attrs": {
+            "variant": "agent-prompt"
+          }
+        }
+      ],
+      "callout": null,
+      "demoPurpose": null,
+      "demoKind": "none",
+      "visibleCopy": null,
+      "effectLogic": null
+    }
+  ],
+  "agentRequest": "请用 Descriptions 实现配送单详情：同一个对象展示“收件人、配送方式、送达时间、当前状态”四组标签和值，桌面端标签和值并排，390px 和 320px 下自然堆叠但保持每组对应；使用真实的字段语义和可读顺序，不要把它做成可编辑表单，也不要把一个对象拆成表格。",
+  "acceptance": [
+    "Hero 使用标签和值这一概念特有的分组结构，自动播放一次并停在字段关系清楚的结果。",
+    "Anatomy 的五个标注均来自真实 DOM，悬停、点击固定和离开恢复行为可验证。",
+    "目录预览只有一个代表性配送单，点击后真实形成字段组并保留对象边界。",
+    "页面在 1440px、720px、390px 和 320px 宽度下无页面横向滚动，窄屏不破坏标签和值的对应关系。"
+  ],
+  "questions": [
+    {
+      "question": "Descriptions 最主要解决什么问题？",
+      "options": [
+        "把一个对象的多个字段按标签和值成组展示，方便快速读取",
+        "让多条记录沿固定列比较所有数值",
+        "把商品图片、标题和入口包装成独立营销卡片"
+      ],
+      "answer": "把一个对象的多个字段按标签和值成组展示，方便快速读取",
+      "explanation": "Descriptions 组织的是一个对象的字段摘要，重点是标签和值的对应关系。"
+    },
+    {
+      "question": "窄屏下描述列表更合理的处理是什么？",
+      "options": [
+        "让每组标签和值自然堆叠，但仍保持属于同一个字段组",
+        "隐藏标签只留下值，让用户自己猜字段",
+        "让整页横向溢出以保持桌面排列"
+      ],
+      "answer": "让每组标签和值自然堆叠，但仍保持属于同一个字段组",
+      "explanation": "响应式可以改变方向，但不能丢失字段标签和值之间的关系。"
+    },
+    {
+      "question": "Descriptions 和表格的区别是什么？",
+      "options": [
+        "Descriptions 读取一个对象的字段摘要，表格比较多条记录的固定字段",
+        "Descriptions 只是没有边框的表格",
+        "只要出现两个标签就一定是表格"
+      ],
+      "answer": "Descriptions 读取一个对象的字段摘要，表格比较多条记录的固定字段",
+      "explanation": "两者都能展示字段，但核心任务分别是读取单个对象和比较多条记录。"
+    }
+  ],
+  "takeaway": null,
+  "groupDecisions": {
+    "variants": {
+      "applicable": true,
+      "reason": "本词条有可从真实控件上识别的组件级呈现或状态差异，已配置静态变体组。"
+    },
+    "usageScenarios": {
+      "applicable": true,
+      "reason": "本词条存在明确的适用与不适用边界，已配置两个短案例和可见预览。"
+    }
+  }
+}

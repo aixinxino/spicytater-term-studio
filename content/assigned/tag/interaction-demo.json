@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 3,
+  "slug": "tag",
+  "subject": {
+    "title": "标签",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "variants",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "tag-anatomy",
+    "tag-variants",
+    "tag-usage-scenarios"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "tag-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "tagging",
+        "label": "文章筛选标签",
+        "placeholder": "点击说明查看真实部件"
+      },
+      "parts": [
+        {
+          "key": "content",
+          "dataAnatomyPart": "content",
+          "number": 1,
+          "title": "文章内容",
+          "english": "article",
+          "description": "承载文章标题和摘要，标签只补充它的分类线索。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"content\"]"
+        },
+        {
+          "key": "group",
+          "dataAnatomyPart": "group",
+          "number": 2,
+          "title": "标签组",
+          "english": "tag-list",
+          "description": "把同一篇文章的多个分类标签放在一起。",
+          "placement": "left",
+          "targetSelector": "[data-anatomy-part=\"group\"]"
+        },
+        {
+          "key": "tag",
+          "dataAnatomyPart": "tag",
+          "number": 3,
+          "title": "单个标签",
+          "english": "tag",
+          "description": "代表一个主题或筛选集合的入口。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"tag\"]"
+        },
+        {
+          "key": "label",
+          "dataAnatomyPart": "label",
+          "number": 4,
+          "title": "标签文字",
+          "english": "label",
+          "description": "让用户读懂这个标签代表的分类含义。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"label\"]"
+        },
+        {
+          "key": "action",
+          "dataAnatomyPart": "action",
+          "number": 5,
+          "title": "移除动作",
+          "english": "remove",
+          "description": "只移除当前标签，不改写文章正文和其他标签。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"action\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "标签和说明行可以固定当前部件；记录内容不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 Tag DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "tag-anatomy"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "usage-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "标签 Tag · 使用判断",
+      "title": "标签 Tag什么时候用、什么时候不用？",
+      "description": "每个判断配一张小案例，不堆叠重复说明。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "tag-usage-1",
+          "sourceScenarioId": "tag-usage-1",
+          "judgment": "use",
+          "title": "给文章标记主题",
+          "summary": "短标签帮助用户筛选或理解分类，不承担主要内容和复杂说明。",
+          "preview": {
+            "kind": "list",
+            "title": "给文章标记主题",
+            "detail": "短标签帮助用户筛选或理解分类，不承担主要内容和复杂说明。",
+            "rows": [
+              [
+                "对象",
+                "文章"
+              ],
+              [
+                "分类",
+                "教程 / 新闻"
+              ]
+            ],
+            "items": [
+              {
+                "label": "对象",
+                "detail": "文章"
+              },
+              {
+                "label": "主题",
+                "detail": "教程 / 新闻"
+              },
+              {
+                "label": "作用",
+                "detail": "筛选与理解"
+              }
+            ]
+          }
+        },
+        {
+          "id": "tag-usage-2",
+          "sourceScenarioId": "tag-usage-2",
+          "judgment": "avoid",
+          "title": "结果状态改用 Badge",
+          "summary": "“已完成”这种结果事实应由状态徽章表达，不要让可筛选标签承担结果语义。",
+          "preview": {
+            "kind": "list",
+            "title": "结果状态改用 Badge",
+            "detail": "“已完成”这种结果事实应由状态徽章表达，不要让可筛选标签承担结果语义。",
+            "rows": [
+              [
+                "事实",
+                "已完成"
+              ],
+              [
+                "更合适",
+                "Badge"
+              ]
+            ],
+            "items": [
+              {
+                "label": "结果事实",
+                "detail": "已完成"
+              },
+              {
+                "label": "表达方式",
+                "detail": "状态"
+              },
+              {
+                "label": "更合适",
+                "detail": "Badge"
+              }
+            ]
+          }
+        }
+      ],
+      "id": "tag-usage-scenarios",
+      "role": "usage-scenarios"
+    },
+    "variants": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "variants-grid",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "标签 · 组件级变体",
+      "title": "标签的分类和可移除差异",
+      "description": "只看组件本身的呈现和语义差异，不带入业务流程。",
+      "effectLogic": null,
+      "variants": [
+        {
+          "id": "tag-variant-1",
+          "title": "分类标签",
+          "componentType": "Tag",
+          "kind": "tag",
+          "presentation": "category",
+          "visualStyle": "轻量分类胶囊",
+          "semanticPurpose": "补充对象分类线索",
+          "usageNote": "适合：用户只需要看懂对象属于哪类。",
+          "label": "教程",
+          "siblingDifference": {
+            "differsFromSiblingCardsBy": [
+              "标签是否代表可移除的当前筛选"
+            ]
+          }
+        },
+        {
+          "id": "tag-variant-2",
+          "title": "筛选标签",
+          "componentType": "Tag",
+          "kind": "tag",
+          "presentation": "closable",
+          "visualStyle": "分类胶囊 + 移除入口",
+          "semanticPurpose": "表达当前筛选条件",
+          "usageNote": "适合：筛选条件可以被单独移除。",
+          "label": "前端 ×",
+          "siblingDifference": {
+            "differsFromSiblingCardsBy": [
+              "标签提供移除当前筛选的入口"
+            ]
+          }
+        }
+      ],
+      "id": "tag-variants",
+      "role": "variants"
+    }
+  }
+}

@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 3,
+  "slug": "tabs",
+  "subject": {
+    "title": "标签页 Tabs",
+    "englishName": "Tabs",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "variants",
+    "behavior-scenarios",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "tabs-anatomy",
+    "tabs-variants",
+    "tabs-behavior-scenarios"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "tabs-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "tabs",
+        "label": "课程详情",
+        "placeholder": "点击说明查看真实部件"
+      },
+      "parts": [
+        {
+          "key": "tablist",
+          "dataAnatomyPart": "tablist",
+          "number": 1,
+          "title": "标签栏",
+          "english": "tablist",
+          "description": "标签栏把同一组相关面板的入口放在一起。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"tablist\"]"
+        },
+        {
+          "key": "tab",
+          "dataAnatomyPart": "tab",
+          "number": 2,
+          "title": "标签",
+          "english": "tab",
+          "description": "单个 tab 表示一个可以打开的内容面板。",
+          "placement": "left",
+          "targetSelector": "[data-anatomy-part=\"tab\"]"
+        },
+        {
+          "key": "active",
+          "dataAnatomyPart": "active",
+          "number": 3,
+          "title": "当前状态",
+          "english": "selected",
+          "description": "当前标签用 aria-selected 和视觉状态说明它正在控制哪个 panel。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"active\"]"
+        },
+        {
+          "key": "tabpanel",
+          "dataAnatomyPart": "tabpanel",
+          "number": 4,
+          "title": "内容面板",
+          "english": "tabpanel",
+          "description": "panel 只显示当前标签对应的课程内容，并通过 aria-labelledby 建立关联。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"tabpanel\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": true,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；标签页本身仍可用键盘切换。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 Tabs DOM 对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "tabs-anatomy"
+    },
+    "variants": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "variants-grid",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "Tabs · 组件级变体",
+      "title": "标签页怎样适应不同密度？",
+      "description": "只看标签栏的密度和窄屏处理，不改变 tab 与 panel 的对应关系。",
+      "variants": [
+        {
+          "id": "tabs-variant-1",
+          "sourceScenarioId": "tabs-variant-1",
+          "eyebrow": "默认间距",
+          "title": "默认",
+          "componentType": "Tabs",
+          "presentation": "default",
+          "visualStyle": "标签与面板清楚分层",
+          "semanticPurpose": "课程详情主内容",
+          "componentStates": [
+            "当前项突出"
+          ],
+          "usageNote": "适合：标签数量较少的详情页。",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "interactive": true,
+          "kind": "tabs",
+          "tabs": [
+            {
+              "id": "overview",
+              "label": "课程概览",
+              "summary": "课程摘要",
+              "items": [
+                "学习目标",
+                "预计 12 分钟"
+              ]
+            },
+            {
+              "id": "materials",
+              "label": "学习资料",
+              "summary": "资料清单",
+              "items": [
+                "课件 PDF",
+                "练习：盒模型"
+              ]
+            },
+            {
+              "id": "discussion",
+              "label": "讨论",
+              "summary": "学习讨论",
+              "items": [
+                "3 条新回复",
+                "向同学提问"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tabs-variant-2",
+          "sourceScenarioId": "tabs-variant-2",
+          "eyebrow": "紧凑排列",
+          "title": "紧凑",
+          "componentType": "Tabs",
+          "presentation": "compact",
+          "visualStyle": "减少标签内边距",
+          "semanticPurpose": "卡片顶部快速切换",
+          "componentStates": [
+            "密度收紧"
+          ],
+          "usageNote": "适合：空间较小但仍在同一上下文。",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "interactive": true,
+          "kind": "tabs",
+          "tabs": [
+            {
+              "id": "overview",
+              "label": "概览",
+              "summary": "课程摘要",
+              "items": [
+                "学习目标"
+              ]
+            },
+            {
+              "id": "materials",
+              "label": "资料",
+              "summary": "资料清单",
+              "items": [
+                "课件 PDF"
+              ]
+            },
+            {
+              "id": "discussion",
+              "label": "讨论",
+              "summary": "学习讨论",
+              "items": [
+                "3 条新回复"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tabs-variant-3",
+          "sourceScenarioId": "tabs-variant-3",
+          "eyebrow": "窄屏滚动",
+          "title": "可滚动",
+          "componentType": "Tabs",
+          "presentation": "scrollable",
+          "visualStyle": "标签栏局部滚动",
+          "semanticPurpose": "窄屏容纳较多标签",
+          "componentStates": [
+            "页面不横溢"
+          ],
+          "usageNote": "适合：标签较多的移动端详情页。",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "interactive": true,
+          "kind": "tabs",
+          "tabs": [
+            {
+              "id": "overview",
+              "label": "概览",
+              "summary": "课程摘要",
+              "items": [
+                "学习目标"
+              ]
+            },
+            {
+              "id": "materials",
+              "label": "资料",
+              "summary": "资料清单",
+              "items": [
+                "课件 PDF"
+              ]
+            },
+            {
+              "id": "discussion",
+              "label": "讨论",
+              "summary": "学习讨论",
+              "items": [
+                "3 条新回复"
+              ]
+            },
+            {
+              "id": "practice",
+              "label": "练习",
+              "summary": "练习清单",
+              "items": [
+                "盒模型练习"
+              ]
+            }
+          ]
+        }
+      ],
+      "id": "tabs-variants",
+      "role": "variants"
+    },
+    "behavior-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "behavior-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "Tabs · 真实场景",
+      "title": "切换资料面板后怎样给出局部反馈？",
+      "description": "只模拟课程详情里从概览切换到资料的动作。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+        "primaryChanges": [
+          "激活资料标签",
+          "切换当前面板"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留反馈顺序。"
+      },
+      "scenarios": [
+        {
+          "id": "tabs-behavior-switch",
+          "sourceScenarioId": "tabs-behavior-switch",
+          "eyebrow": "课程详情",
+          "title": "打开学习资料",
+          "shell": {
+            "mode": "surface",
+            "kind": "Tabs",
+            "title": "课程详情",
+            "detail": "切换标签后，只替换当前课程面板。",
+            "value": "课程概览",
+            "badge": "当前标签"
+          },
+          "tabsControl": {
+            "kind": "tabs",
+            "ariaLabel": "课程详情标签页",
+            "initialValue": "overview",
+            "targetValue": "materials",
+            "tabs": [
+              {
+                "id": "overview",
+                "label": "课程概览",
+                "summary": "课程摘要",
+                "items": [
+                  "学习目标",
+                  "预计 12 分钟"
+                ]
+              },
+              {
+                "id": "materials",
+                "label": "学习资料",
+                "summary": "资料清单",
+                "items": [
+                  "课件 PDF",
+                  "练习：盒模型"
+                ]
+              },
+              {
+                "id": "discussion",
+                "label": "讨论",
+                "summary": "学习讨论",
+                "items": [
+                  "3 条新回复",
+                  "向同学提问"
+                ]
+              }
+            ]
+          },
+          "action": {
+            "kind": "button",
+            "label": "打开学习资料",
+            "processingLabel": "切换中…",
+            "successLabel": "资料面板已打开",
+            "icon": "arrow-right",
+            "tone": "primary"
+          },
+          "notificationMode": "shared-message-host",
+          "outcome": "success",
+          "durationMs": 680,
+          "feedback": {
+            "idle": "课程概览仍然可读。",
+            "processing": "正在切换标签，当前课程上下文不变。",
+            "success": "当前标签：学习资料 · 面板：课件和练习。",
+            "failure": "切换失败，课程概览仍然保留。"
+          },
+          "result": "学习资料 · 课件 PDF · 练习：盒模型",
+          "resetLabel": "重新进入课程详情",
+          "retryToSuccess": false
+        }
+      ],
+      "id": "tabs-behavior-scenarios",
+      "role": "behavior-scenarios"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "usage-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "标签页 Tabs · 使用判断",
+      "title": "标签页 Tabs什么时候用、什么时候不用？",
+      "description": "每个判断配一张小案例，不堆叠重复说明。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "tabs-usage-1",
+          "sourceScenarioId": "tabs-usage-1",
+          "judgment": "use",
+          "title": "切换课程概览和评论",
+          "summary": "用户仍在同一课程上下文中，只是切换当前要看的内容面板。",
+          "preview": {
+            "kind": "list",
+            "title": "切换课程概览和评论",
+            "detail": "用户仍在同一课程上下文中，只是切换当前要看的内容面板。",
+            "rows": [
+              [
+                "上下文",
+                "同一课程"
+              ],
+              [
+                "切换",
+                "概览 / 评论"
+              ]
+            ],
+            "items": [
+              {
+                "label": "当前课程",
+                "detail": "网页基础"
+              },
+              {
+                "label": "当前面板",
+                "detail": "课程概览"
+              },
+              {
+                "label": "可切换",
+                "detail": "评论"
+              }
+            ]
+          }
+        },
+        {
+          "id": "tabs-usage-2",
+          "sourceScenarioId": "tabs-usage-2",
+          "judgment": "avoid",
+          "title": "不同页面路径改用 Link",
+          "summary": "如果每个入口都要独立分享、返回或保留历史记录，就不要用 Tabs 假装页面导航。",
+          "preview": {
+            "kind": "list",
+            "title": "不同页面路径改用 Link",
+            "detail": "如果每个入口都要独立分享、返回或保留历史记录，就不要用 Tabs 假装页面导航。",
+            "rows": [
+              [
+                "任务",
+                "独立页面导航"
+              ],
+              [
+                "更合适",
+                "Link"
+              ]
+            ],
+            "items": [
+              {
+                "label": "入口",
+                "detail": "设置 / 订单 / 帮助"
+              },
+              {
+                "label": "主要任务",
+                "detail": "独立页面路径"
+              },
+              {
+                "label": "更合适",
+                "detail": "Link"
+              }
+            ]
+          }
+        }
+      ],
+      "id": "tabs-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

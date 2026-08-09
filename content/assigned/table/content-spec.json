@@ -1,0 +1,514 @@
+{
+  "subject": {
+    "title": "表格",
+    "englishName": "Table",
+    "slug": "table",
+    "audience": "普通人",
+    "category": "前端与交互",
+    "subcategory": "内容展示",
+    "subcategoryKey": "CONTENT_DISPLAY"
+  },
+  "pageGoal": "看懂表格如何把多条记录放进稳定的列和行，能快速比较字段，并能区分表格与卡片网格、列表的职责。",
+  "catalogScene": "订单字段要对齐排好，编号、状态和金额才能横着比较。",
+  "catalogPreview": {
+    "schemaVersion": 2,
+    "templateKey": "table",
+    "sourceScenarioId": "table-catalog-preview",
+    "visibleLabels": [
+      "Table",
+      "订单记录",
+      "表格已展开"
+    ],
+    "caption": "编号、状态、金额对齐成列，横向比较不费劲。",
+    "behaviorContract": {
+      "schemaVersion": 2,
+      "sourceScenarioId": "table-catalog-preview",
+      "scene": "订单字段要对齐排好，编号、状态和金额才能横着比较。",
+      "sceneCausality": {
+        "actor": "正在核对订单的用户",
+        "situation": "订单信息只有连续摘要，难以按字段逐行比较",
+        "naturalAction": "展开表格",
+        "subject": "同一订单列表中的记录和字段",
+        "before": "记录只显示成连续摘要，字段关系不稳定",
+        "after": "每条记录沿编号、状态、金额和更新时间对齐",
+        "usefulConsequence": "用户能快速找到订单状态和金额变化"
+      },
+      "promise": "点击“展开表格”后，同一批订单会按字段列和记录行对齐。",
+      "visibleSubject": {
+        "id": "table-catalog-subject",
+        "kind": "term-catalog-card",
+        "label": "订单记录表格"
+      },
+      "control": {
+        "id": "table-catalog-control",
+        "kind": "button",
+        "label": "展开表格",
+        "interactive": true,
+        "directTrigger": true,
+        "valueSemantic": {
+          "kind": "data-comparison",
+          "unit": "字段和记录"
+        }
+      },
+      "initialValue": {
+        "value": "summary",
+        "semanticKind": "data-comparison",
+        "unit": "字段和记录",
+        "visible": "连续摘要"
+      },
+      "userAction": {
+        "event": "activate:table-catalog-control",
+        "targetId": "table-catalog-control",
+        "description": "展开表格"
+      },
+      "processingState": {
+        "required": true,
+        "stateId": "processing",
+        "duplicateActivation": "blocked",
+        "disabledControlIds": [
+          "table-catalog-control"
+        ],
+        "visibleEvidence": "正在对齐订单字段，按钮暂时不能重复触发。"
+      },
+      "resultValue": {
+        "value": "table",
+        "semanticKind": "data-comparison",
+        "unit": "字段和记录",
+        "visible": "表格已展开"
+      },
+      "resultMode": "subject-effect",
+      "visibleResult": {
+        "summary": "表格已展开",
+        "value": "表格已展开",
+        "valueRef": "resultValue.visible",
+        "effectRefs": [
+          "table-catalog-effect"
+        ]
+      },
+      "observableEffects": [
+        {
+          "id": "table-catalog-effect",
+          "targetId": "table-catalog-layout",
+          "property": "grid-template-columns",
+          "from": "1fr",
+          "to": "repeat(4, minmax(0, 1fr))",
+          "visibleEvidence": "订单记录沿四个字段列对齐，表头和数据行关系清楚。",
+          "persistence": "until-reset"
+        }
+      ],
+      "stateModel": {
+        "initial": "summary",
+        "states": [
+          "summary",
+          "processing",
+          "table"
+        ],
+        "transitions": [
+          {
+            "from": "summary",
+            "event": "activate:table-catalog-control",
+            "to": "processing"
+          },
+          {
+            "from": "processing",
+            "event": "local result",
+            "to": "table"
+          }
+        ]
+      },
+      "failureBehavior": {
+        "trigger": null,
+        "retainedValueRef": "initialValue.value",
+        "visibleEvidence": "表格小案例不展开失败流程。",
+        "recoveryAction": "重新进入目录预览。"
+      },
+      "resetBehavior": {
+        "trigger": "重新进入目录预览",
+        "resultState": "summary",
+        "cleanup": [
+          "恢复订单连续摘要的初始布局",
+          "清除处理中和完成提示"
+        ]
+      },
+      "readOnly": false,
+      "notificationBehavior": null,
+      "accessibility": {
+        "name": "订单记录表格目录预览",
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space"
+        ]
+      },
+      "preview": {
+        "title": "订单记录",
+        "summary": "连续摘要",
+        "description": "表格把每条订单的同一字段排在同一列，方便逐行核对。",
+        "action": "展开表格",
+        "processingAction": "对齐字段中…",
+        "successAction": "表格已展开",
+        "successSummary": "字段已对齐",
+        "columns": [
+          "订单",
+          "状态",
+          "金额",
+          "更新"
+        ],
+        "rows": [
+          [
+            "#2048",
+            "待发货",
+            "¥49",
+            "09:20"
+          ],
+          [
+            "#2047",
+            "配送中",
+            "¥32",
+            "08:45"
+          ],
+          [
+            "#2046",
+            "已完成",
+            "¥86",
+            "昨天"
+          ]
+        ]
+      }
+    }
+  },
+  "heroContract": {
+    "sourceScenarioId": "table-hero",
+    "subject": "订单记录表格",
+    "mainScene": "用户需要核对多条订单的状态和金额，页面要让相同字段在每一行的相同位置出现",
+    "teachingPoint": "Table 是按字段列和记录行组织数据的内容结构；它让同类值在同一列对齐，不等于卡片网格的视觉排列，也不替代字段和记录本身。",
+    "recognitionProof": {
+      "wholeObjectForm": "顶部有字段表头、下面有多条记录行的订单数据表",
+      "structuralAnchors": [
+        "稳定的字段表头",
+        "每条记录沿同一列对齐"
+      ],
+      "partRelationships": [
+        "表头定义字段语义，记录行提供每个字段的值，状态和金额仍是同一条订单的不同单元"
+      ],
+      "plausibleAlternativeReading": "也可能被误认为是按段落排列的订单摘要"
+    },
+    "stateCount": 3,
+    "primaryChanges": [
+      "订单摘要变成字段列",
+      "多条记录沿行对齐",
+      "状态和金额可快速比较"
+    ],
+    "reentry": "共享图标按钮重新播放",
+    "reducedMotion": "直接停在表头和记录行已经对齐的最终结果。"
+  },
+  "sections": [
+    {
+      "id": "table-hero",
+      "role": "hero",
+      "title": "为什么多条订单适合放进表格？",
+      "headingPlan": {
+        "outerTitle": "表格让相同字段沿列对齐",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "表格把字段放在表头，把每条记录放进一行，让用户能按同一列快速比较多个订单。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "订单通常都有编号、状态、金额和更新时间。当记录数量变多时，Table 让这些字段在固定列中出现，每一行仍然代表一条完整订单。"
+        },
+        {
+          "type": "bullet",
+          "text": "开始时：订单只显示成连续摘要，状态和金额的位置随内容变化。"
+        },
+        {
+          "type": "bullet",
+          "text": "完成后：表头说明字段，记录沿行对齐，用户可以直接向下比较同一列。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "为什么多条订单适合放进表格？只展示同一批订单从连续摘要到字段列对齐的真实布局变化。",
+      "demoKind": "narrative",
+      "visibleCopy": {
+        "labels": [
+          "Table · 字段 → 记录",
+          "字段表头",
+          "记录行",
+          "单元格"
+        ],
+        "states": [
+          "连续摘要",
+          "正在对齐字段",
+          "表格已展开"
+        ],
+        "feedback": [
+          "一列只表达一个字段",
+          "一行仍是一条完整记录"
+        ]
+      },
+      "effectLogic": {
+        "playback": "hero-autoplay-on-visible",
+        "states": [
+          "summary",
+          "processing",
+          "table"
+        ],
+        "primaryChanges": [
+          "摘要变成字段列",
+          "记录沿行对齐",
+          "同一列可以直接比较"
+        ],
+        "completion": "hold-final",
+        "reentry": "shared-icon-replay",
+        "reducedMotion": "保留表格最终结果，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "table-confusion",
+      "role": "confusion",
+      "title": "表格和卡片网格、列表，什么时候不能互换？",
+      "headingPlan": {
+        "outerTitle": "数据对齐和内容浏览的职责分界",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "Table 适合比较固定字段，[[卡片网格|card-grid]] 适合浏览重复内容，列表适合按顺序阅读项目；表格不等于把任何内容都排成网格。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "当用户需要核对订单编号、状态、金额和更新时间时，定义 Table；[[卡片网格|card-grid]] 更强调每个对象的独立信息块，[[Grid 布局|grid]] 只负责可能采用的排列规则。表格 ≠ 卡片网格，也不是所有列表加上边框后的名字。"
+        },
+        {
+          "type": "bullet",
+          "text": "想比较同一字段在多条记录中的值，处理的是 Table；想让每个活动独立展示标题、说明和入口，处理的是卡片网格。"
+        },
+        {
+          "type": "bullet",
+          "text": "手机空间不足时，表格可以横向滚动或改成字段摘要，但不能把列标题和数据关系悄悄打乱。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "表格和卡片网格、列表，什么时候不能互换？只保留订单记录这一组数据作为判断依据。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "表格 Table",
+          "卡片网格 Card Grid",
+          "顺序列表 List"
+        ],
+        "states": [],
+        "feedback": [
+          "先判断用户是在比较字段还是浏览对象"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "table-anatomy",
+      "role": "anatomy",
+      "title": "表格由哪些真实部分组成？",
+      "headingPlan": {
+        "outerTitle": "Table 在真实 DOM 中的组成",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "表格的关键不是线条，而是表格主体、表头、记录行、单元格和汇总关系。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "看订单记录的真实界面：标注会落在表格容器、字段表头、记录行、单元格和汇总区上。"
+        },
+        {
+          "type": "bullet",
+          "text": "点击编号或说明行可以固定当前部件，悬停离开后恢复已固定的部件。"
+        },
+        {
+          "type": "bullet",
+          "text": "标注来自真实 DOM 的表格部件，不用图片坐标猜字段位置。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "表格由哪些真实部分组成？只展示订单表头、记录行和字段单元格的可定位例子。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "表格主体",
+          "字段表头",
+          "记录行",
+          "单元格",
+          "汇总"
+        ],
+        "states": [
+          "静态结构",
+          "定位部件"
+        ],
+        "feedback": [
+          "标注跟随真实 DOM"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 Table DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "table-variants",
+      "role": "variants",
+      "title": "表格的只读和可选择差异",
+      "headingPlan": {
+        "outerTitle": "组件级呈现差异",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Table 的列和行关系不变，但可以只读比较，也可以让用户选择行继续处理；选择状态必须由真实控件表达。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "变体只比较组件本身的结构、呈现和语义，不把业务流程混进来。"
+        },
+        {
+          "type": "bullet",
+          "text": "每个例子都有一个能从控件本身看出的差异。"
+        },
+        {
+          "type": "bullet",
+          "text": "相同的组件约束不会因为换了外观就消失。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "表格的只读和可选择差异只展示两个组件级差异。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [],
+        "states": [],
+        "feedback": [
+          "差异来自真实组件呈现"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "table-usage-scenarios",
+      "role": "usage-scenarios",
+      "title": "表格什么时候用、什么时候不用？",
+      "headingPlan": {
+        "outerTitle": "用两个小案例判断是否适合",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "多条记录需要按同一组字段逐列比较时用 Table；单个对象摘要或顺序阅读流不要硬塞成表格。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "表格什么时候用、什么时候不用？先看任务边界，再看组件外观。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候用：每一行代表一个项目，每一列固定表达状态、负责人和更新时间。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候不用：一个订单只需要读名称、时间和状态时，用描述列表更轻、更容易扫读。"
+        },
+        {
+          "type": "paragraph",
+          "text": "怎么判断：先看用户要完成的任务和内容关系，再选择职责准确的组件。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "表格什么时候用、什么时候不用？只展示两个短案例，每个判断都配一个可读的小预览。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [],
+        "states": [],
+        "feedback": [
+          "每个判断配一个小案例"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "table-agent-brief",
+      "role": "agent-brief",
+      "title": "怎样把表格需求交给 Agent？",
+      "headingPlan": {
+        "outerTitle": "Table 实现时必须说清的边界",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "给 Agent 说清字段列、记录顺序、状态样式、窄屏策略和可访问表头，就能生成可核对的 Table。",
+      "body": [
+        {
+          "type": "quote",
+          "text": "请用 Table 实现订单记录页：表头固定为“订单、状态、金额、更新时间”，每行代表一条订单；状态使用项目状态颜色，表格使用真实 caption、thead、tbody、th 和 td，390px 与 320px 时保持表头与数据关系，可采用局部横向滚动但不要让整页横向滚动；键盘和读屏能够理解每个单元格属于哪个字段。",
+          "attrs": {
+            "variant": "agent-prompt"
+          }
+        }
+      ],
+      "callout": null,
+      "demoPurpose": null,
+      "demoKind": "none",
+      "visibleCopy": null,
+      "effectLogic": null
+    }
+  ],
+  "agentRequest": "请用 Table 实现订单记录页：表头固定为“订单、状态、金额、更新时间”，每行代表一条订单；状态使用项目状态颜色，表格使用真实 caption、thead、tbody、th 和 td，390px 与 320px 时保持表头与数据关系，可采用局部横向滚动但不要让整页横向滚动；键盘和读屏能够理解每个单元格属于哪个字段。",
+  "acceptance": [
+    "Hero 使用订单字段和记录行这一概念特有的表格结构，自动播放一次并停在表头与数据行对齐的结果。",
+    "Anatomy 的五个标注均来自真实 DOM，悬停、点击固定和离开恢复行为可验证。",
+    "目录预览只有一个代表性订单列表，点击后真实形成字段列并保留记录值。",
+    "页面在 1440px、720px、390px 和 320px 宽度下无页面横向滚动，窄屏不破坏字段关系。"
+  ],
+  "questions": [
+    {
+      "question": "表格最主要解决什么问题？",
+      "options": [
+        "让多条记录的相同字段沿列对齐，方便逐行比较",
+        "把每条记录都变成互不相关的装饰卡片",
+        "替代所有数据的标题和字段语义"
+      ],
+      "answer": "让多条记录的相同字段沿列对齐，方便逐行比较",
+      "explanation": "Table 组织字段列和记录行，让用户可以沿同一列核对值。"
+    },
+    {
+      "question": "手机空间不足时，表格更合理的处理是什么？",
+      "options": [
+        "保持表头与数据关系，可用局部横向滚动或明确的字段摘要",
+        "悄悄隐藏列标题，只保留一串没有上下文的数字",
+        "让整个页面横向溢出并遮挡其他内容"
+      ],
+      "answer": "保持表头与数据关系，可用局部横向滚动或明确的字段摘要",
+      "explanation": "响应式可以改变呈现方式，但不能丢失字段和数据之间的关系。"
+    },
+    {
+      "question": "表格和卡片网格的区别是什么？",
+      "options": [
+        "表格强调固定字段的对齐比较，卡片网格强调每个对象的独立信息块",
+        "表格只是卡片网格去掉圆角后的名字",
+        "只要有两列内容就一定是表格"
+      ],
+      "answer": "表格强调固定字段的对齐比较，卡片网格强调每个对象的独立信息块",
+      "explanation": "两者都能重复展示内容，但用户的核心任务分别是比较字段和浏览对象。"
+    }
+  ],
+  "takeaway": null,
+  "groupDecisions": {
+    "variants": {
+      "applicable": true,
+      "reason": "本词条有可从真实控件上识别的组件级呈现或状态差异，已配置静态变体组。"
+    },
+    "usageScenarios": {
+      "applicable": true,
+      "reason": "本词条存在明确的适用与不适用边界，已配置两个短案例和可见预览。"
+    }
+  }
+}

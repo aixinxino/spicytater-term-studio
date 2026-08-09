@@ -1,0 +1,439 @@
+{
+  "subject": {
+    "title": "Markdown",
+    "englishName": "Markdown",
+    "slug": "markdown",
+    "audience": "普通人"
+  },
+  "pageGoal": "看懂 Markdown 如何用简短标记表达标题、列表、强调和链接，并由渲染器变成可读页面。",
+  "catalogScene": "写几行简单标记，就想让 README 自动变成有标题和目录的文档。",
+  "catalogPreview": {
+    "schemaVersion": 2,
+    "templateKey": "markdown",
+    "sourceScenarioId": "markdown-catalog-preview",
+    "visibleLabels": [
+      "Markdown",
+      "文档结构",
+      "文档预览已展开"
+    ],
+    "caption": "标题、列表和代码块组成一页 README 目录。",
+    "behaviorContract": {
+      "schemaVersion": 2,
+      "sourceScenarioId": "markdown-catalog-preview",
+      "scene": "写几行简单标记，就想让 README 自动变成有标题和目录的文档。",
+      "promise": "点击“查看文档预览”后，项目 README 的 Markdown 源文本和渲染结果展开，并保持标题、列表和链接对应。",
+      "visibleSubject": {
+        "id": "markdown-catalog-subject",
+        "kind": "term-catalog-card",
+        "label": "Markdown"
+      },
+      "control": {
+        "id": "markdown-catalog-control",
+        "kind": "button",
+        "label": "查看文档预览",
+        "interactive": true,
+        "directTrigger": true,
+        "valueSemantic": {
+          "kind": "state",
+          "unit": ""
+        }
+      },
+      "initialValue": {
+        "value": "idle",
+        "semanticKind": "state",
+        "unit": "",
+        "visible": "预览待查看"
+      },
+      "userAction": {
+        "event": "activate:markdown-catalog-control",
+        "targetId": "markdown-catalog-control",
+        "description": "查看文档预览"
+      },
+      "processingState": {
+        "required": true,
+        "stateId": "processing",
+        "duplicateActivation": "blocked",
+        "disabledControlIds": [
+          "markdown-catalog-control"
+        ],
+        "visibleEvidence": "正在展开文档预览，源文本和结果保持对应。"
+      },
+      "resultValue": {
+        "value": "success",
+        "semanticKind": "state",
+        "unit": "",
+        "visible": "文档预览已展开"
+      },
+      "resultMode": "subject-effect",
+      "visibleResult": {
+        "summary": "文档预览已展开",
+        "value": "文档预览已展开",
+        "valueRef": "resultValue.visible",
+        "effectRefs": [
+          "markdown-catalog-effect"
+        ]
+      },
+      "observableEffects": [
+        {
+          "id": "markdown-catalog-effect",
+          "targetId": "markdown-catalog-subject",
+          "property": "preview",
+          "from": "预览待查看",
+          "to": "文档预览已展开",
+          "visibleEvidence": "源文本和渲染结果在同一张文档卡片中展开。",
+          "persistence": "until-reset"
+        }
+      ],
+      "stateModel": {
+        "initial": "idle",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+        "transitions": [
+          {
+            "from": "idle",
+            "event": "activate:markdown-catalog-control",
+            "to": "processing"
+          },
+          {
+            "from": "processing",
+            "event": "local result",
+            "to": "success"
+          }
+        ]
+      },
+      "failureBehavior": {
+        "trigger": null,
+        "retainedValueRef": "initialValue.value",
+        "visibleEvidence": "目录小案例不展开失败流程。",
+        "recoveryAction": "重新进入目录预览。"
+      },
+      "resetBehavior": {
+        "trigger": "重新进入目录预览",
+        "resultState": "idle",
+        "cleanup": [
+          "清除当前值和结果反馈"
+        ]
+      },
+      "readOnly": false,
+      "notificationBehavior": null,
+      "accessibility": {
+        "name": "Markdown目录预览",
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space"
+        ]
+      },
+      "preview": {
+        "title": "项目 README",
+        "summary": "文档结构",
+        "description": "# 标题、- 列表、[链接] 等标记会对应到可读页面。",
+        "action": "查看文档预览",
+        "successAction": "文档预览已展开",
+        "tree": [
+          "# 项目 README",
+          "## 使用说明",
+          "- 安装步骤",
+          "[继续阅读] 页面入口"
+        ]
+      }
+    }
+  },
+  "heroContract": {
+    "sourceScenarioId": "markdown-hero",
+    "subject": "README 文档预览",
+    "mainScene": "项目 README 的文档预览",
+    "teachingPoint": "看懂 Markdown 如何用简短标记表达标题、列表、强调和链接，并由渲染器变成可读页面。",
+    "recognitionProof": {
+      "wholeObjectForm": "README 预览中的标题、列表和链接组成的文档页面",
+      "structuralAnchors": [
+        "原始标记行",
+        "渲染后的文档区"
+      ],
+      "partRelationships": [
+        "标记表达在左侧或上游，渲染结果按相同层级出现在文档区"
+      ],
+      "plausibleAlternativeReading": "也可能被误认为是 HTML 标签本身"
+    },
+    "stateCount": 3,
+    "primaryChanges": [
+      "# 标题 · - 列表 · [链接]",
+      "正在渲染文档",
+      "README 预览已生成"
+    ],
+    "reentry": "共享图标按钮重新播放",
+    "reducedMotion": "直接停在最终结果。"
+  },
+  "sections": [
+    {
+      "id": "markdown-hero",
+      "role": "hero",
+      "title": "几行符号怎样变成一页可读文档？",
+      "headingPlan": {
+        "outerTitle": "文档结构从初始到最终结果",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "看懂 Markdown 如何用简短标记表达标题、列表、强调和链接，并由渲染器变成可读页面。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "项目 README 的文档预览里，Markdown 负责表达内容结构，渲染结果仍然要保持标题、列表和链接的含义。"
+        },
+        {
+          "type": "bullet",
+          "text": "开始时：# 标题 · - 列表 · [链接]。"
+        },
+        {
+          "type": "bullet",
+          "text": "完成后：README 预览已生成，结果留在当前场景。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "几行符号怎样变成一页可读文档？只展示项目 README 的文档预览中的一个清楚例子。",
+      "demoKind": "narrative",
+      "visibleCopy": {
+        "labels": [
+          "Markdown",
+          "文档结构"
+        ],
+        "states": [
+          "初始",
+          "处理中",
+          "完成"
+        ],
+        "feedback": [
+          "先看原始标记表达了什么。",
+          "页面预览和文档结构保持对应。"
+        ]
+      },
+      "effectLogic": {
+        "playback": "hero-autoplay-on-visible",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+        "primaryChanges": [
+          "# 标题 · - 列表 · [链接]",
+          "正在渲染文档",
+          "README 预览已生成"
+        ],
+        "completion": "hold-final",
+        "reentry": "shared-icon-replay",
+        "reducedMotion": "直接保留最终可见结果，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "markdown-confusion",
+      "role": "confusion",
+      "title": "Markdown和HTML，什么时候不能互换？",
+      "headingPlan": {
+        "outerTitle": "Markdown与相邻控件的职责分界",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Markdown 是文档源文本的轻量标记；HTML负责页面结构，Textarea负责接收用户输入，三者不能因为都能显示文字而互换。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "[[Markdown Markdown|markdown]] ≠ [[网页结构 HTML|html]]：文档标题、列表、强调或链接的源文本用 Markdown 表达；HTML负责页面结构，Textarea负责让用户填写内容。"
+        },
+        {
+          "type": "bullet",
+          "text": "要改变页面结构和语义标签，改 HTML，不要在 Markdown 里堆没有文档意义的标签。"
+        },
+        {
+          "type": "bullet",
+          "text": "要让用户填写或修改内容，使用 Textarea；Markdown 本身只描述文档，不是输入控件。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "Markdown和HTML，什么时候不能互换？只展示项目 README 的文档预览中的一个清楚例子。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "Markdown",
+          "HTML",
+          "富文本输入 Textarea"
+        ],
+        "states": [],
+        "feedback": [
+          "先判断职责，再选择组件"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "markdown-anatomy",
+      "role": "anatomy",
+      "title": "Markdown由哪些真实部分组成？",
+      "headingPlan": {
+        "outerTitle": "Markdown在真实 DOM 中的组成",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "每个标注都要能在 Markdown 原始标记或渲染后的 DOM 中找到对应部件，让源文本和预览保持可追溯。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "看项目 README 的文档预览里的真实界面：每个标注都对应一个页面部件，不用图片坐标猜位置。"
+        },
+        {
+          "type": "bullet",
+          "text": "结构预览保持只读；这里重点看Markdown的原始标记和其他部件如何组成当前界面。"
+        },
+        {
+          "type": "bullet",
+          "text": "点击编号或说明行可以定位对应部件；文档结构预览本身保持静态。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "Markdown由哪些真实部分组成？只展示项目 README 的文档预览中的一个清楚例子。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "原始标记",
+          "Markdown 符号",
+          "渲染预览",
+          "标题",
+          "列表",
+          "强调"
+        ],
+        "states": [
+          "静态结构",
+          "定位部件"
+        ],
+        "feedback": [
+          "标注跟随真实 DOM"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      }
+    },
+    {
+      "id": "markdown-usage-scenarios",
+      "role": "usage-scenarios",
+      "title": "Markdown什么时候用、什么时候不用？",
+      "headingPlan": {
+        "outerTitle": "用两个小案例判断是否适合",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "需要快速书写结构化文档时用 Markdown；需要复杂表单、动态布局或精细交互时不要把 Markdown 当应用界面。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Markdown什么时候用、什么时候不用？先看任务边界，再看组件外观。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候用：用标题、列表、强调和链接表达内容，渲染器再把它变成可读页面。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候不用：日期选择、校验和实时结果需要输入控件与状态，不要只在 Markdown 里写一段假表单。"
+        },
+        {
+          "type": "paragraph",
+          "text": "怎么判断：先看用户要完成的任务和内容关系，再选择职责准确的组件。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "Markdown什么时候用、什么时候不用？只展示两个短案例，每个判断都配一个可读的小预览。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [],
+        "states": [],
+        "feedback": [
+          "每个判断配一个小案例"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "markdown-agent-brief",
+      "role": "agent-brief",
+      "title": "怎样把Markdown需求交给 Agent？",
+      "headingPlan": {
+        "outerTitle": "Markdown实现时必须说清的边界",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "给 Agent 说清楚源文本规则、渲染目标和页面入口，就能生成可验证的 Markdown 文档。",
+      "body": [
+        {
+          "type": "quote",
+          "text": "请使用 Markdown 源文本实现项目 README 的文档预览：用 # 表达标题，用 - 表达列表，用 ** 表达强调，用 [文字](地址) 提供链接。保留源文本和渲染结果的对应关系；不要把 Markdown 当成 HTML 结构或输入控件，也不要用 iframe、手写颜色或 CSS 去替代文档语义。",
+          "attrs": {
+            "variant": "agent-prompt"
+          }
+        }
+      ],
+      "callout": null,
+      "demoPurpose": null,
+      "demoKind": "none",
+      "visibleCopy": null,
+      "effectLogic": null
+    }
+  ],
+  "agentRequest": "请使用 Markdown 源文本实现项目 README 的文档预览：用 # 表达标题，用 - 表达列表，用 ** 表达强调，用 [文字](地址) 提供链接。保留源文本和渲染结果的对应关系；不要把 Markdown 当成 HTML 结构或输入控件，也不要用 iframe、手写颜色或 CSS 去替代文档语义。",
+  "acceptance": [
+    "Markdown的基础节点和可选节点按真实能力生成。",
+    "Hero 使用共享 Vue 组件并保留最终结果。",
+    "Anatomy 的标注来自真实 DOM，扩展节点不混入无关业务流程。",
+    "响应式宽度下没有空白占位或横向裁切。"
+  ],
+  "questions": [
+    {
+      "question": "Markdown最主要解决什么问题？",
+      "options": [
+        "看懂 Markdown 如何用简短标记表达标题、列表、强调和链接，并由渲染器变成可读页面。",
+        "只改变颜色，不保存任何事实",
+        "替代所有其他页面结构"
+      ],
+      "answer": "看懂 Markdown 如何用简短标记表达标题、列表、强调和链接，并由渲染器变成可读页面。",
+      "explanation": "Markdown 用轻量标记表达文档结构，再由渲染器生成可读页面。"
+    },
+    {
+      "question": "Markdown 与 HTML 的职责怎样区分？",
+      "options": [
+        "Markdown 表达文档源文本，HTML 表达页面结构",
+        "Markdown 只负责颜色，HTML 只负责按钮",
+        "两者可以随意互换，不需要渲染边界"
+      ],
+      "answer": "Markdown 表达文档源文本，HTML 表达页面结构",
+      "explanation": "源文本和页面结构是不同层次，渲染器负责把前者转换成后者。"
+    },
+    {
+      "question": "哪一行 Markdown 会生成列表项？",
+      "options": [
+        "- 安装步骤",
+        "安装步骤 {color: blue}",
+        "<button>安装步骤</button>"
+      ],
+      "answer": "- 安装步骤",
+      "explanation": "短标记表达结构，具体的视觉样式由渲染结果和设计系统决定。"
+    }
+  ],
+  "takeaway": null,
+  "groupDecisions": {
+    "variants": {
+      "applicable": false,
+      "reason": "Markdown 是文档表达语法，不存在本词条要比较的组件级呈现变体。"
+    },
+    "usageScenarios": {
+      "applicable": true,
+      "reason": "本词条存在明确的适用与不适用边界，已配置两个短案例和可见预览。"
+    }
+  }
+}

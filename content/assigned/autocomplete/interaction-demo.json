@@ -1,0 +1,394 @@
+{
+  "schemaVersion": 3,
+  "slug": "autocomplete",
+  "subject": {
+    "title": "自动完成 AutoComplete",
+    "englishName": "AutoComplete",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "variants",
+    "behavior-scenarios",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "autocomplete-anatomy",
+    "autocomplete-variants",
+    "autocomplete-behavior-scenarios",
+    "autocomplete-usage-scenarios"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "autocomplete-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "form-control",
+        "variant": "autocomplete",
+        "label": "目的地",
+        "placeholder": "输入城市或车站"
+      },
+      "parts": [
+        {
+          "key": "label",
+          "dataAnatomyPart": "label",
+          "number": 1,
+          "title": "字段标签",
+          "english": "label",
+          "description": "字段标签在自动完成 AutoComplete中承担清楚、可验证的职责。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"label\"]"
+        },
+        {
+          "key": "control",
+          "dataAnatomyPart": "control",
+          "number": 2,
+          "title": "真实控件",
+          "english": "control",
+          "description": "真实控件在自动完成 AutoComplete中承担清楚、可验证的职责。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"control\"]"
+        },
+        {
+          "key": "value",
+          "dataAnatomyPart": "value",
+          "number": 3,
+          "title": "当前值",
+          "english": "value",
+          "description": "当前值在自动完成 AutoComplete中承担清楚、可验证的职责。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"value\"]"
+        },
+        {
+          "key": "action",
+          "dataAnatomyPart": "action",
+          "number": 4,
+          "title": "局部动作",
+          "english": "action",
+          "description": "局部动作在自动完成 AutoComplete中承担清楚、可验证的职责。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"action\"]"
+        },
+        {
+          "key": "feedback",
+          "dataAnatomyPart": "feedback",
+          "number": 5,
+          "title": "反馈结果",
+          "english": "feedback",
+          "description": "反馈结果在自动完成 AutoComplete中承担清楚、可验证的职责。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"feedback\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；组件展示本身不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "autocomplete-anatomy"
+    },
+    "variants": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "variants-grid",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "自动完成 AutoComplete · 组件级变体",
+      "title": "自动完成 AutoComplete的组件状态",
+      "description": "只看组件本身，不带入业务流程。",
+      "effectLogic": null,
+      "variants": [
+        {
+          "id": "autocomplete-variant-1",
+          "sourceScenarioId": "autocomplete-variant-1",
+          "eyebrow": "未输入",
+      "title": "等待关键词",
+          "componentType": "AutoComplete",
+          "presentation": "control",
+          "visualStyle": "没有打开建议",
+          "semanticPurpose": "等待用户提供关键词",
+          "componentStates": [
+            "未输入"
+          ],
+          "usageNote": "适合：等待用户提供关键词。",
+          "label": "",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "autocomplete",
+          "options": [
+            {
+              "id": "shanghai-hongqiao",
+              "label": "上海虹桥站",
+              "detail": "高铁站"
+            },
+            {
+              "id": "shanghai",
+              "label": "上海站",
+              "detail": "市区车站"
+            }
+          ],
+          "previewOpen": false,
+          "emptyText": "没有相关候选，可以修改关键词。"
+        },
+        {
+          "id": "autocomplete-variant-2",
+          "sourceScenarioId": "autocomplete-variant-2",
+          "eyebrow": "有候选",
+      "title": "输入“上”",
+          "componentType": "AutoComplete",
+          "presentation": "control",
+          "visualStyle": "候选紧邻输入框",
+          "semanticPurpose": "支持键盘定位和点击选择",
+          "componentStates": [
+            "有候选"
+          ],
+          "usageNote": "适合：支持键盘定位和点击选择。",
+          "label": "上",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "autocomplete",
+          "options": [
+            {
+              "id": "shanghai-hongqiao",
+              "label": "上海虹桥站",
+              "detail": "高铁站"
+            },
+            {
+              "id": "shanghai",
+              "label": "上海站",
+              "detail": "市区车站"
+            }
+          ],
+          "previewOpen": true,
+          "emptyText": "没有相关候选，可以修改关键词。"
+        },
+        {
+          "id": "autocomplete-variant-3",
+          "sourceScenarioId": "autocomplete-variant-3",
+          "eyebrow": "无结果",
+      "title": "修改关键词",
+          "componentType": "AutoComplete",
+          "presentation": "control",
+          "visualStyle": "明确说明没有匹配",
+          "semanticPurpose": "允许修改关键词后重试",
+          "componentStates": [
+            "无结果"
+          ],
+          "usageNote": "适合：允许修改关键词后重试。",
+          "label": "下沙",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "autocomplete",
+          "options": [
+            {
+              "id": "shanghai-hongqiao",
+              "label": "上海虹桥站",
+              "detail": "高铁站"
+            },
+            {
+              "id": "shanghai",
+              "label": "上海站",
+              "detail": "市区车站"
+            }
+          ],
+          "previewOpen": true,
+          "emptyText": "没有相关候选，可以修改关键词。"
+        }
+      ],
+      "id": "autocomplete-variants",
+      "role": "variants"
+    },
+    "behavior-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "behavior-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "自动完成 AutoComplete · 短交互",
+      "title": "自动完成 AutoComplete在真实场景中的局部反馈",
+      "description": "每个场景只有一个主要动作，结果可以重新进入。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留状态顺序和结果，不播放装饰性移动。"
+      },
+      "scenarios": [
+        {
+          "id": "autocomplete-action",
+          "sourceScenarioId": "autocomplete-behavior-autocomplete-action",
+          "eyebrow": "场景 1",
+          "title": "确认火车票目的地",
+          "showShellHeader": false,
+          "shell": {
+            "mode": "surface",
+            "kind": "购票输入",
+            "title": "火车票目的地输入",
+            "detail": "候选值会回填目的地字段。"
+          },
+          "autocompleteControl": {
+            "kind": "autocomplete",
+            "label": "目的地",
+            "placeholder": "输入“上”",
+            "initialValue": "上",
+            "options": [
+              {
+                "id": "shanghai-hongqiao",
+                "label": "上海虹桥站",
+                "detail": "高铁站"
+              },
+              {
+                "id": "shanghai",
+                "label": "上海站",
+                "detail": "市区车站"
+              },
+              {
+                "id": "shangrao",
+                "label": "上饶站",
+                "detail": "高铁站"
+              }
+            ],
+            "required": true
+          },
+          "action": {
+            "kind": "button",
+            "label": "确认目的地",
+            "icon": "check"
+          },
+          "notificationMode": "shared-message-host",
+          "outcome": "success",
+          "durationMs": 680,
+          "feedback": {
+            "idle": "可以确认目的地。",
+            "processing": "正在火车票目的地输入，当前控件暂时锁定。",
+            "success": "自动完成 AutoComplete的局部结果已经更新。",
+            "failure": "自动完成 AutoComplete没有完成，当前内容保留，可以重试。"
+          },
+          "result": "结果：已选择上海虹桥",
+          "resetLabel": "重新演示",
+          "showSurfaceReset": false,
+          "surfaceActionLayout": "inline-end"
+        }
+      ],
+      "id": "autocomplete-behavior-scenarios",
+      "role": "behavior-scenarios"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "usage-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "usageLayout": "side-by-side",
+      "showUsageSummaries": false,
+      "flattenUsagePreviews": true,
+      "eyebrow": "自动完成 AutoComplete · 使用判断",
+      "title": "自动完成 AutoComplete什么时候用？",
+      "description": "每个判断配一张小案例，不堆叠重复说明。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "autocomplete-usage-1",
+          "sourceScenarioId": "autocomplete-usage-1",
+          "judgment": "use",
+          "title": "输入火车票目的地",
+          "summary": "用户在火车票目的地输入中确实需要它来完成一次清楚的操作。",
+          "preview": {
+            "kind": "autocomplete",
+            "eyebrow": "购票页",
+            "title": "目的地输入",
+            "detail": "输入“上”后，从候选中选定上海虹桥。",
+            "inputType": "text",
+            "inputValue": "上",
+            "inputPlaceholder": "输入城市或车站",
+            "previewOpen": true,
+            "options": [
+              {
+                "id": "shanghai-hongqiao",
+                "label": "上海虹桥站",
+                "detail": "高铁站"
+              },
+              {
+                "id": "shanghai",
+                "label": "上海站",
+                "detail": "市区车站"
+              }
+            ]
+          }
+        },
+        {
+          "id": "autocomplete-usage-2",
+          "sourceScenarioId": "autocomplete-usage-2",
+          "judgment": "avoid",
+          "title": "固定站点直接用 Select",
+          "summary": "如果用户需要的是另一种值或动作，应选择职责更准确的组件。",
+          "preview": {
+            "kind": "select",
+            "eyebrow": "购票页",
+            "title": "固定候选时改用 Select",
+            "detail": "如果候选集合固定且不需要自由输入，就用职责更准确的组件。",
+            "initialValue": "shanghai-hongqiao",
+            "selectResult": "固定候选时直接选择，不必输入关键词。",
+            "options": [
+              {
+                "id": "shanghai-hongqiao",
+                "label": "上海虹桥站",
+                "detail": "高铁站"
+              },
+              {
+                "id": "shanghai",
+                "label": "上海站",
+                "detail": "市区车站"
+              }
+            ]
+          }
+        }
+      ],
+      "id": "autocomplete-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

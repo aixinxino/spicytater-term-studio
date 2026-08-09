@@ -8,7 +8,8 @@
   "metadata": { "trigger": "hero-autoplay-on-visible" },
   "replay": { "control": "shared-icon-only" },
   "canvasLayout": "subject-fill",
-  "eyebrow": "个人资料页的一次保存更新",
+  "hideArticleBody": true,
+  "eyebrow": "",
   "title": "一次保存，前端负责哪一段？",
   "heroStoryboard": "进入个人资料页的一次保存更新后，先展示展示资料、接收输入、反馈结果，再进入正在提交资料更新，最后停在页面已显示最新昵称。",
   "conceptHero": {

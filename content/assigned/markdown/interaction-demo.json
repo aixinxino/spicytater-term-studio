@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 3,
+  "slug": "markdown",
+  "subject": {
+    "title": "Markdown",
+    "englishName": "Markdown",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "markdown-anatomy"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "markdown-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "markdown-card",
+        "label": "文档结构",
+        "placeholder": "项目 README"
+      },
+      "parts": [
+        {
+          "key": "source",
+          "dataAnatomyPart": "source",
+          "number": 1,
+          "title": "原始标记",
+          "english": "source",
+          "description": "保存文档源文本，渲染器会根据它生成页面内容。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"source\"]"
+        },
+        {
+          "key": "syntax",
+          "dataAnatomyPart": "syntax",
+          "number": 2,
+          "title": "Markdown 符号",
+          "english": "syntax",
+          "description": "#、-、** 等符号告诉渲染器如何组织标题、列表和强调。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"syntax\"]"
+        },
+        {
+          "key": "preview",
+          "dataAnatomyPart": "preview",
+          "number": 3,
+          "title": "渲染预览",
+          "english": "preview",
+          "description": "显示渲染器输出的可读文档区域，并保持源文本的层级。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"preview\"]"
+        },
+        {
+          "key": "heading",
+          "dataAnatomyPart": "heading",
+          "number": 4,
+          "title": "标题",
+          "english": "heading",
+          "description": "由 # 标记生成，表达文档主题和标题层级。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"heading\"]"
+        },
+        {
+          "key": "list",
+          "dataAnatomyPart": "list",
+          "number": 5,
+          "title": "列表",
+          "english": "list",
+          "description": "由 - 标记生成，表达多个并列的文档项目。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"list\"]"
+        },
+        {
+          "key": "emphasis",
+          "dataAnatomyPart": "emphasis",
+          "number": 6,
+          "title": "强调",
+          "english": "emphasis",
+          "description": "由成对的 ** 标记生成，突出一条仍属于正文的重点。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"emphasis\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；组件展示本身不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "markdown-anatomy"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "usage-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "usageLayout": "side-by-side",
+      "showUsageSummaries": false,
+      "flattenUsagePreviews": true,
+      "eyebrow": "Markdown · 使用判断",
+      "title": "Markdown什么时候用、什么时候不用？",
+      "description": "每个判断配一张小案例，不堆叠重复说明。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "markdown-usage-1",
+          "sourceScenarioId": "markdown-usage-1",
+          "judgment": "use",
+          "title": "写项目说明或教程",
+          "summary": "用标题、列表、强调和链接表达内容，渲染器再把它变成可读页面。",
+          "preview": {
+            "kind": "markdown",
+            "markdownMode": "document",
+            "title": "写项目说明或教程",
+            "detail": "用标题、列表、强调和链接表达内容，渲染器再把它变成可读页面。",
+            "markdownSource": [
+              "# 课程安排",
+              "- 今日任务",
+              "**交付时间**",
+              "[文档入口](#docs)"
+            ],
+            "markdownHeading": "课程安排",
+            "markdownItems": ["今日任务"],
+            "markdownEmphasis": "交付时间",
+            "markdownLinkLabel": "文档入口"
+          }
+        },
+        {
+          "id": "markdown-usage-2",
+          "sourceScenarioId": "markdown-usage-2",
+          "judgment": "avoid",
+          "title": "复杂交互改用真实组件",
+          "summary": "日期选择、校验和实时结果需要输入控件与状态，不要只在 Markdown 里写一段假表单。",
+          "preview": {
+            "kind": "markdown",
+            "markdownMode": "interactive-boundary",
+            "title": "复杂交互改用真实组件",
+            "detail": "日期选择、校验和实时结果需要输入控件与状态，不要只在 Markdown 里写一段假表单。",
+            "markdownSource": [
+              "- 联系方式",
+              "- 预约日期",
+              "- 提交后显示错误"
+            ],
+            "markdownControlLabel": "联系电话",
+            "markdownControlPlaceholder": "真实输入控件",
+            "markdownActionLabel": "校验并提交",
+            "markdownResult": "组件负责输入、校验和局部反馈。"
+          }
+        }
+      ],
+      "id": "markdown-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

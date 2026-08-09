@@ -1,0 +1,134 @@
+{
+  "status": "approved",
+  "version": "1.0.0",
+  "subject": {
+    "slug": "popover",
+    "title": "弹出层 Popover"
+  },
+  "contentAuthority": "content-spec.json",
+  "layoutPrinciple": "目录预览只展示一个代表性入口；文章区按真实内容契约自然布局，弹出层面板不被伪装成第二张业务卡片。",
+  "sharedCanvas": {
+    "width": "full",
+    "maxWidth": "1200px",
+    "sidePadding": "clamp(16px, 4vw, 48px)",
+    "background": "surface"
+  },
+  "tokens": {
+    "radiusCard": 16,
+    "radiusControl": 10,
+    "gapSection": 40,
+    "gapCard": 16,
+    "actionColor": "var(--ui-action)",
+    "mutedSurface": "var(--ui-surface-muted)"
+  },
+  "typography": {
+    "titleWeight": 700,
+    "sectionWeight": 700,
+    "bodyWeight": 400,
+    "labelWeight": 600,
+    "allowedWeights": [
+      400,
+      500,
+      600,
+      700
+    ]
+  },
+  "responsive": {
+    "breakpoints": [
+      1440,
+      720,
+      390,
+      320
+    ],
+    "rule": "1440px 保持内容居中；720px 以下单列；390px 和 320px 保持左右留白，弹出面板允许换行并不超出视口。"
+  },
+  "roleModel": {
+    "required": [
+      "hero",
+      "confusion",
+      "anatomy",
+      "agent-brief"
+    ],
+    "optional": [
+      "variants",
+      "behavior-scenarios",
+      "usage-scenarios"
+    ],
+    "agentLast": true
+  },
+  "changingTextContract": {
+    "rule": "打开、关闭和焦点反馈只在 Popover 入口与面板附近更新，不制造重复空提示。"
+  },
+  "sectionMapping": [
+    {
+      "role": "hero",
+      "template": "hero-autoplay",
+      "title": "点一下入口，补充说明应该出现在哪里？"
+    },
+    {
+      "role": "confusion",
+      "template": "confusion",
+      "title": "Popover和对话框，为什么不能只看有没有遮罩？"
+    },
+    {
+      "role": "anatomy",
+      "template": "component-anatomy",
+      "title": "Popover由哪些真实部分组成？"
+    },
+    {
+      "role": "behavior-scenarios",
+      "template": "behavior-scenarios",
+      "title": "Popover放进订单页后怎样打开和收起？"
+    },
+    {
+      "role": "usage-scenarios",
+      "template": "usage-scenarios",
+      "title": "Popover什么时候用、什么时候不用？"
+    },
+    {
+      "role": "agent-brief",
+      "template": "agent-quote",
+      "title": "怎样把 Popover需求交给 Agent？"
+    }
+  ],
+  "sections": [
+    {
+      "role": "hero",
+      "id": "popover-hero",
+      "layout": "single-subject-card"
+    },
+    {
+      "role": "confusion",
+      "id": "popover-confusion",
+      "layout": "content"
+    },
+    {
+      "role": "anatomy",
+      "id": "popover-anatomy",
+      "layout": "centered-anatomy"
+    },
+    {
+      "role": "behavior-scenarios",
+      "id": "popover-behavior-scenarios",
+      "layout": "single-card-centered"
+    },
+    {
+      "role": "usage-scenarios",
+      "id": "popover-usage-scenarios",
+      "layout": "comparison-grid-natural"
+    },
+    {
+      "role": "agent-brief",
+      "id": "popover-agent-brief",
+      "layout": "quote-last"
+    }
+  ],
+  "catalogPreviewLayout": {
+    "template": "popover",
+    "rows": 1,
+    "representativeOnly": true,
+    "centered": true,
+    "maxWidth": "320px",
+    "caption": "订单页展开配送说明"
+  }
+}

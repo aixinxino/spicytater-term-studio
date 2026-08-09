@@ -1,0 +1,34 @@
+{
+  "status": "approved",
+  "version": "3.0.0",
+  "subject": { "slug": "checkbox", "title": "复选框 Checkbox" },
+  "contentAuthority": "content-spec.json",
+  "layoutPrinciple": "基础内容保持清楚，扩展节点只展示 Checkbox 真正需要的变体、多选反馈和使用判断。",
+  "sharedCanvas": { "width": "full", "maxWidth": "1200px", "sidePadding": "clamp(16px, 4vw, 48px)", "background": "surface" },
+  "tokens": { "radiusCard": 16, "radiusControl": 10, "gapSection": 40, "gapCard": 16, "actionColor": "var(--ui-action)", "mutedSurface": "var(--ui-surface-muted)" },
+  "typography": { "titleWeight": 700, "sectionWeight": 700, "bodyWeight": 400, "labelWeight": 600, "allowedWeights": [400, 500, 600, 700] },
+  "responsive": { "breakpoints": [1440, 720, 390, 320], "rule": "1440px 保持内容居中；720px 以下单列；卡片内部保持合理左右留白，文字允许换行，不产生横向滚动。" },
+  "roleModel": { "required": ["hero", "confusion", "anatomy", "agent-brief"], "optional": ["variants", "behavior-scenarios", "usage-scenarios"], "agentLast": true },
+  "changingTextContract": { "rule": "多选结果只在当前 Checkbox 组附近更新；不使用空提示或重复的结果文案。" },
+  "checkboxGroupContract": { "rule": "每个选项有独立 checked；多个 checked 可以同时保留；组级结果总结当前选择。" },
+  "sectionMapping": [
+    { "role": "hero", "template": "hero-autoplay", "title": "为什么多个选项可以同时选中？" },
+    { "role": "confusion", "template": "content-only", "title": "Checkbox 和 Radio，什么时候不能互换？" },
+    { "role": "anatomy", "template": "component-anatomy", "title": "一个能被正确使用的 Checkbox 组由哪些部分组成？" },
+    { "role": "variants", "template": "variants-grid", "title": "Checkbox 需要区分哪些展示状态？" },
+    { "role": "behavior-scenarios", "template": "behavior-scenarios", "title": "用户勾选野餐用品后，清单结果怎样局部更新？" },
+    { "role": "usage-scenarios", "template": "usage-scenarios", "title": "什么时候用 Checkbox，怎么避免把它当成单选？" },
+    { "role": "agent-brief", "template": "agent-quote", "title": "怎样把 Checkbox 需求直接告诉 Agent？" }
+  ],
+  "sections": [
+    { "role": "hero", "id": "checkbox-hero", "layout": "single-subject-card", "demo": "checkbox-hero-demo" },
+    { "role": "confusion", "id": "checkbox-confusion", "layout": "content" },
+    { "role": "anatomy", "id": "checkbox-anatomy", "layout": "centered-anatomy" },
+    { "role": "variants", "id": "checkbox-variants", "layout": "variants-grid" },
+    { "role": "behavior-scenarios", "id": "checkbox-behavior-scenarios", "layout": "single-card-centered" },
+    { "role": "usage-scenarios", "id": "checkbox-usage-scenarios", "layout": "one-case-per-card" },
+    { "role": "agent-brief", "id": "checkbox-agent-brief", "layout": "quote-last" }
+  ],
+  "catalogPreviewLayout": { "template": "checkbox", "rows": 1, "representativeOnly": true, "centered": true, "maxWidth": "320px", "caption": "周末野餐清单 · 可以多选" },
+  "layoutAcceptance": ["节点数量按实际角色生成，agent-brief 始终最后。", "目录卡片只展示一条 Checkbox 代表性选项，不撑高菜单卡片。", "Checkbox 行、文字和结果在 720px、390px、320px 下不被裁切。"]
+}

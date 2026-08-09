@@ -1,0 +1,148 @@
+{
+  "status": "approved",
+  "version": "4.0.0",
+  "subject": {
+    "slug": "card-grid",
+    "title": "卡片网格"
+  },
+  "contentAuthority": "content-spec.json",
+  "layoutPrinciple": "布局示例只保留周末活动这一组代表性卡片，让重复内容、列、行和间距成为可观察的页面事实。",
+  "sharedCanvas": {
+    "width": "full",
+    "maxWidth": "1200px",
+    "sidePadding": "clamp(16px, 4vw, 48px)",
+    "background": "surface"
+  },
+  "tokens": {
+    "radiusCard": 12,
+    "radiusControl": 9,
+    "gapSection": 40,
+    "gapCard": 16,
+    "actionColor": "var(--ui-action)",
+    "mutedSurface": "var(--ui-surface-muted)"
+  },
+  "typography": {
+    "titleWeight": 700,
+    "sectionWeight": 700,
+    "bodyWeight": 400,
+    "labelWeight": 600,
+    "allowedWeights": [
+      400,
+      500,
+      600,
+      700
+    ]
+  },
+  "responsive": {
+    "breakpoints": [
+      1440,
+      720,
+      390,
+      320
+    ],
+    "rule": "桌面展示同类活动卡片的多列关系；720px 以下减少列数，390px 和 320px 改成单列并保持卡片顺序、文字和入口可读，不制造页面横向滚动。"
+  },
+  "roleModel": {
+    "required": [
+      "hero",
+      "confusion",
+      "anatomy",
+      "agent-brief"
+    ],
+    "optional": [
+      "variants",
+      "behavior-scenarios",
+      "usage-scenarios"
+    ],
+    "agentLast": true
+  },
+  "changingTextContract": {
+    "rule": "卡片列数、按钮文案和结果提示只在周末活动这一局部序列内同步更新。"
+  },
+  "sectionMapping": [
+    {
+      "role": "hero",
+      "template": "hero-autoplay",
+      "title": "为什么活动卡片适合排成网格？"
+    },
+    {
+      "role": "confusion",
+      "template": "confusion",
+      "title": "卡片网格和 Grid、Flex，什么时候不能互换？"
+    },
+    {
+      "role": "anatomy",
+      "template": "component-anatomy",
+      "title": "卡片网格由哪些真实部分组成？"
+    },
+    {
+      "role": "usage-scenarios",
+      "template": "usage-scenarios",
+      "title": "卡片网格什么时候用、什么时候不用？"
+    },
+    {
+      "role": "agent-brief",
+      "template": "agent-quote",
+      "title": "怎样把卡片网格需求交给 Agent？"
+    }
+  ],
+  "sections": [
+    {
+      "role": "hero",
+      "id": "card-grid-hero",
+      "layout": "single-subject-card"
+    },
+    {
+      "role": "confusion",
+      "id": "card-grid-confusion",
+      "layout": "content"
+    },
+    {
+      "role": "anatomy",
+      "id": "card-grid-anatomy",
+      "layout": "centered-anatomy"
+    },
+    {
+      "role": "usage-scenarios",
+      "id": "card-grid-usage-scenarios",
+      "layout": "comparison-grid-natural"
+    },
+    {
+      "role": "agent-brief",
+      "id": "card-grid-agent-brief",
+      "layout": "quote-last"
+    }
+  ],
+  "catalogPreviewLayout": {
+    "template": "card-grid",
+    "rows": 2,
+    "representativeOnly": true,
+    "centered": true,
+    "maxWidth": "348px",
+    "visualGrammar": {
+      "kind": "layout",
+      "model": "card-grid",
+      "visibleItems": 2,
+      "columns": 2,
+      "rows": 1
+    },
+    "caption": "周末活动卡片的列行关系",
+    "comparisonZoneMatrix": {
+      "groupId": "card-grid-catalog-single-subject",
+      "cardIds": [
+        "card-grid-catalog-subject"
+      ],
+      "tracks": [
+        {
+          "id": "card-grid-catalog-subject-track",
+          "semanticRole": "primary-subject",
+          "targets": {
+            "card-grid-catalog-subject": "card-grid-catalog-layout"
+          },
+          "alignment": "stretch-to-natural-row"
+        }
+      ],
+      "nonHomologousPolicy": "use-noncomparative-layout"
+    }
+  }
+}

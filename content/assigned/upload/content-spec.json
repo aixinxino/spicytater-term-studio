@@ -1,0 +1,472 @@
+{
+  "subject": {
+    "title": "上传 Upload",
+    "englishName": "Upload",
+    "slug": "upload",
+    "audience": "普通人"
+  },
+  "pageGoal": "看懂上传控件如何接收文件、显示文件值和进度，并在失败时保留可重试入口。",
+  "catalogScene": "选择一张照片并上传，进度和完成结果都要让用户看得见。",
+  "catalogPreview": {
+    "schemaVersion": 2,
+    "templateKey": "upload",
+    "sourceScenarioId": "upload-catalog-preview",
+    "visibleLabels": [
+      "上传 Upload",
+      "文件名",
+      "sunset.jpg 已上传"
+    ],
+    "caption": "照片选择、进度和完成状态压缩在一个小面板。",
+    "behaviorContract": {
+      "schemaVersion": 2,
+      "sourceScenarioId": "upload-catalog-preview",
+      "scene": "选择一张照片并上传，进度和完成结果都要让用户看得见。",
+      "promise": "上传 Upload在旅行照片提交中把尚未选择的文件更新为已上传的 sunset.jpg。",
+      "visibleSubject": {
+        "id": "upload-catalog-subject",
+        "kind": "term-catalog-card",
+        "label": "上传 Upload"
+      },
+      "control": {
+        "id": "upload-catalog-control",
+        "kind": "upload",
+        "label": "上传照片",
+        "interactive": true,
+        "directTrigger": true,
+        "valueSemantic": {
+          "kind": "file",
+          "unit": "file"
+        }
+      },
+      "initialValue": {
+        "value": "",
+        "semanticKind": "file",
+        "unit": "file",
+        "visible": "尚未选择照片"
+      },
+      "userAction": {
+        "event": "activate:upload-catalog-control",
+        "targetId": "upload-catalog-control",
+        "description": "上传照片"
+      },
+      "processingState": {
+        "required": true,
+        "stateId": "processing",
+        "duplicateActivation": "blocked",
+        "disabledControlIds": [
+          "upload-catalog-control"
+        ],
+        "visibleEvidence": "上传 Upload进入处理中，文件名和进度保持可见。"
+      },
+      "resultValue": {
+        "value": "sunset.jpg",
+        "semanticKind": "file",
+        "unit": "file",
+        "visible": "已上传 sunset.jpg"
+      },
+      "resultMode": "control-value",
+      "visibleResult": {
+        "summary": "已上传 sunset.jpg",
+        "value": "已上传 sunset.jpg",
+        "valueRef": "resultValue.visible",
+        "effectRefs": [
+          "upload-catalog-effect"
+        ]
+      },
+      "observableEffects": [
+        {
+          "id": "upload-catalog-effect",
+          "targetId": "upload-catalog-control",
+          "property": "file",
+          "from": "尚未选择照片",
+          "to": "已上传 sunset.jpg",
+          "visibleEvidence": "文件名、进度和附近结果同步更新。",
+          "persistence": "until-reset"
+        }
+      ],
+      "stateModel": {
+        "initial": "idle",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+        "transitions": [
+          {
+            "from": "idle",
+            "event": "activate:upload-catalog-control",
+            "to": "processing"
+          },
+          {
+            "from": "processing",
+            "event": "local result",
+            "to": "success"
+          }
+        ]
+      },
+      "failureBehavior": {
+        "trigger": null,
+        "retainedValueRef": "initialValue.value",
+        "visibleEvidence": "目录小案例不展开失败流程。",
+        "recoveryAction": "重新进入目录预览。"
+      },
+      "resetBehavior": {
+        "trigger": "重新进入目录预览",
+        "resultState": "idle",
+        "cleanup": [
+          "清除文件和结果反馈"
+        ]
+      },
+      "readOnly": false,
+      "notificationBehavior": null,
+      "accessibility": {
+        "name": "上传 Upload目录预览",
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space"
+        ]
+      }
+    }
+  },
+  "heroContract": {
+    "sourceScenarioId": "upload-hero",
+    "subject": "旅行照片上传",
+    "mainScene": "旅行照片提交",
+    "teachingPoint": "看懂上传控件如何接收文件、显示文件值和进度，并在失败时保留可重试入口。",
+    "recognitionProof": {
+      "wholeObjectForm": "文件上传卡中的文件入口、待上传列表和上传结果",
+      "structuralAnchors": [
+        "文件选择入口",
+        "文件状态列表"
+      ],
+      "partRelationships": [
+        "用户从入口加入文件，文件状态在卡片内部按行反馈"
+      ],
+      "plausibleAlternativeReading": "也可能被误认为是普通的附件下载链接"
+    },
+    "stateCount": 3,
+    "primaryChanges": [
+      "JPG/PNG · 最大 5MB",
+      "正在上传 sunset.jpg",
+      "sunset.jpg 已上传"
+    ],
+    "reentry": "共享图标按钮重新播放",
+    "reducedMotion": "直接停在最终结果。"
+  },
+  "sections": [
+    {
+      "id": "upload-hero",
+      "role": "hero",
+      "title": "选择文件后，页面需要记住哪些结果？",
+      "headingPlan": {
+        "outerTitle": "文件名从初始到最终结果",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "看懂上传控件如何接收文件、显示文件值和进度，并在失败时保留可重试入口。",
+      "body": [],
+      "callout": null,
+      "demoPurpose": "选择文件后，页面需要记住哪些结果？只展示旅行照片提交中的一个清楚例子。",
+      "demoKind": "narrative",
+      "visibleCopy": {
+        "labels": [
+          "上传 Upload",
+          "文件名"
+        ],
+        "states": [
+          "初始",
+          "处理中",
+          "完成"
+        ],
+        "feedback": [
+          "选择文件后再开始上传。",
+          "文件结果留在当前相册卡片。"
+        ]
+      },
+      "effectLogic": {
+        "playback": "hero-autoplay-on-visible",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+        "primaryChanges": [
+          "JPG/PNG · 最大 5MB",
+          "正在上传 sunset.jpg",
+          "sunset.jpg 已上传"
+        ],
+        "completion": "hold-final",
+        "reentry": "shared-icon-replay",
+        "reducedMotion": "直接保留最终可见结果，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "upload-confusion",
+      "role": "confusion",
+      "title": "上传 Upload和输入框 Input，什么时候不能互换？",
+      "headingPlan": {
+        "outerTitle": "上传 Upload与相邻控件的职责分界",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "上传 Upload的身份来自它接收的值、执行的动作和最终结果，不是来自颜色或圆角。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "先看用户是在旅行照片提交中填写、选择、移动还是执行动作：[[输入框 Input|input]] ≠ 按钮 Button，外观相似也不代表职责相同。"
+        },
+        {
+          "type": "bullet",
+          "text": "如果用户要完成开始上传，页面必须把触发方式和结果说清楚。"
+        },
+        {
+          "type": "bullet",
+          "text": "在旅行照片提交里，只在文件名附近保留当前任务的状态和反馈。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "上传 Upload和输入框 Input，什么时候不能互换？只展示旅行照片提交中的一个清楚例子。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "上传 Upload",
+          "输入框 Input",
+          "按钮 Button"
+        ],
+        "states": [],
+        "feedback": [
+          "先判断职责，再选择组件"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "upload-anatomy",
+      "role": "anatomy",
+      "title": "上传 Upload由哪些真实部分组成？",
+      "headingPlan": {
+        "outerTitle": "上传 Upload在真实 DOM 中的组成",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "上传 Upload的组成应该能在真实 DOM 中找到对应目标，说明、控件、值和反馈各自有清楚职责。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "看旅行照片提交里的真实界面：每个标注都对应一个页面部件，不用图片坐标猜位置。"
+        },
+        {
+          "type": "bullet",
+          "text": "结构预览保持只读；这里重点看Upload的字段标签和其他部件如何组成当前界面。"
+        },
+        {
+          "type": "bullet",
+          "text": "只有文件名的控制区域可以操作，编号和说明只负责定位。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "上传 Upload由哪些真实部分组成？只展示旅行照片提交中的一个清楚例子。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "字段标签",
+          "文件入口",
+          "文件值",
+          "上传动作",
+          "进度反馈"
+        ],
+        "states": [
+          "静态结构",
+          "定位部件"
+        ],
+        "feedback": [
+          "标注跟随真实 DOM"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      }
+    },
+    {
+      "id": "upload-variants",
+      "role": "variants",
+      "title": "上传 Upload有哪些组件级变体？",
+      "headingPlan": {
+        "outerTitle": "上传 Upload自身状态的最小对照",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Variants 只描述组件本身的视觉、语义和局部状态，不带入保存订单或网络结果。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "变体只比较待选择、上传中和失败等文件状态；重试反馈放到节点 5。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "上传 Upload有哪些组件级变体？只展示旅行照片提交中的一个清楚例子。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "Empty",
+          "Selected",
+          "Error"
+        ],
+        "states": [],
+        "feedback": [
+          "组件级展示，不混入业务结果"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "upload-behavior-scenarios",
+      "role": "behavior-scenarios",
+      "title": "上传 Upload放进真实场景后怎样回应？",
+      "headingPlan": {
+        "outerTitle": "上传 Upload动作后的局部反馈",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Behavior Scenario 只模拟一个真实业务外壳、一个主要动作和一个局部反馈，不做完整产品流程。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "选择照片后上传；文件名与进度留在上传控件内，成功、失败和重试统一用全局消息反馈。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "上传 Upload放进真实场景后怎样回应？只展示旅行照片提交中的一个清楚例子。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [],
+        "states": [
+          "可操作",
+          "处理中",
+          "完成或失败"
+        ],
+        "feedback": [
+          "主要动作有真实反馈",
+          "结果可重置"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "idle",
+          "processing",
+          "success-or-failure"
+        ],
+        "primaryChanges": [
+          "主要动作进入处理中",
+          "局部反馈和最终结果可见"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留反馈顺序，不播放装饰性位移。"
+      }
+    },
+    {
+      "id": "upload-usage-scenarios",
+      "role": "usage-scenarios",
+      "title": "上传 Upload什么时候用、什么时候不用？",
+      "headingPlan": {
+        "outerTitle": "上传 Upload使用判断的小案例",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Usage Scenario 只在存在真实使用判断时出现，用一张小案例说明何时使用、何时换成别的组件以及如何避免误用。",
+      "body": [],
+      "callout": null,
+      "demoPurpose": "上传 Upload什么时候用、什么时候不用？只展示旅行照片提交中的一个清楚例子。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [],
+        "states": [],
+        "feedback": [
+          "每个判断配一个小案例"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "upload-agent-brief",
+      "role": "agent-brief",
+      "title": "怎样把上传 Upload需求交给 Agent？",
+      "headingPlan": {
+        "outerTitle": "上传 Upload实现时必须说清的边界",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "给 Agent 说清楚组件职责、真实动作、状态变化和最终结果，就能生成可验证的实现。",
+      "body": [
+        {
+          "type": "quote",
+          "text": "请使用共享 Upload 组件实现旅行照片提交：Upload 不只提供一个选择按钮，还要让文件名、进度、成功和重试可见。；保留真实值、处理中反馈和最终结果，失败时保留可重试入口。不要用 iframe、手写控件外观或硬编码颜色。",
+          "attrs": {
+            "variant": "agent-prompt"
+          }
+        }
+      ],
+      "callout": null,
+      "demoPurpose": null,
+      "demoKind": "none",
+      "visibleCopy": null,
+      "effectLogic": null
+    }
+  ],
+  "agentRequest": "请使用共享 Upload 组件实现旅行照片提交：Upload 不只提供一个选择按钮，还要让文件名、进度、成功和重试可见。；保留真实值、处理中反馈和最终结果，失败时保留可重试入口。不要用 iframe、手写控件外观或硬编码颜色。",
+  "acceptance": [
+    "上传 Upload的基础节点和可选节点按真实能力生成。",
+    "Hero 使用共享 Vue 组件并保留最终结果。",
+    "Anatomy 的标注来自真实 DOM，扩展节点不混入无关业务流程。",
+    "响应式宽度下没有空白占位或横向裁切。"
+  ],
+  "questions": [
+    {
+      "question": "上传 Upload最主要解决什么问题？",
+      "options": [
+        "看懂上传控件如何接收文件、显示文件值和进度，并在失败时保留可重试入口。",
+        "只改变颜色，不保存任何事实",
+        "替代所有其他页面结构"
+      ],
+      "answer": "看懂上传控件如何接收文件、显示文件值和进度，并在失败时保留可重试入口。",
+      "explanation": "组件职责来自真实值、动作和结果。"
+    },
+    {
+      "question": "处理中时最合理的行为是什么？",
+      "options": [
+        "保留当前内容并暂时阻止重复操作",
+        "立即显示成功并清空字段",
+        "隐藏所有反馈"
+      ],
+      "answer": "保留当前内容并暂时阻止重复操作",
+      "explanation": "处理中表示动作已收到，结果还没有最终确定。"
+    },
+    {
+      "question": "给 Agent 的需求应该包含什么？",
+      "options": [
+        "组件职责、真实动作、状态变化和最终结果",
+        "只说优化一下",
+        "只给颜色和圆角"
+      ],
+      "answer": "组件职责、真实动作、状态变化和最终结果",
+      "explanation": "可执行需求必须能被实现和验收。"
+    }
+  ],
+  "takeaway": null,
+  "groupDecisions": {
+    "variants": {
+      "applicable": true,
+      "reason": "本词条有可从真实控件上识别的组件级呈现或状态差异，已配置静态变体组。"
+    },
+    "usageScenarios": {
+      "applicable": true,
+      "reason": "本词条存在明确的适用与不适用边界，已配置两个短案例和可见预览。"
+    }
+  }
+}

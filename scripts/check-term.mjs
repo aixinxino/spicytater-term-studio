@@ -31,7 +31,11 @@ for (const role of requiredRoles) {
   else {
     if (!String(section.title || '').trim()) failures.push(`${role} 缺少标题`)
     const text = (section.body || []).map(block => String(block?.text || '').trim()).filter(Boolean)
-    if (!text.length) failures.push(`${role} 缺少正文`)
+    const hasHeroNarrative = role === 'hero' && (
+      String(section.coreJudgment || '').trim() ||
+      String(section.demoPurpose || '').trim()
+    )
+    if (!text.length && !hasHeroNarrative) failures.push(`${role} 缺少正文`)
   }
 }
 const ids = sections.map(item => item?.id).filter(Boolean)
@@ -49,8 +53,8 @@ const forbidden = [
   [/password\s*[:=]\s*[^\s"']+/i, '疑似密码'],
   [/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/, '私钥'],
   [/\b1[3-9]\d{9}\b/, '疑似手机号'],
-  [/[\w.+-]+@[\w.-]+\.[a-z]{2,}/i, '疑似邮箱'],
-  [/https?:\/\/(?!127\.0\.0\.1|localhost)[^\s"')]+/i, '外部网址'],
+  [/[\w.+-]+@(?!example\.(?:com|org|net)\b)[\w.-]+\.[a-z]{2,}/i, '疑似邮箱'],
+  [/https?:\/\/(?!(?:127\.0\.0\.1|localhost|example\.(?:com|org|net))(?:[:/]|$))[^\s"')]+/i, '外部网址'],
 ]
 for (const [pattern, label] of forbidden) if (pattern.test(allText)) failures.push(`发现${label}，请删除或改成虚构数据`)
 

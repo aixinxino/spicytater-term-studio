@@ -328,37 +328,37 @@
         "outerTitle": "保存动作后的局部反馈",
         "avoidParaphrase": true
       },
-      "coreJudgment": "Behavior Scenario 只模拟一次昵称保存：输入留在页面里，请求处理中有明确状态，结果回到原来的资料卡。",
+      "coreJudgment": "Behavior Scenario 展示一次点餐操作：用户在左侧加入餐品，右侧订单摘要立即显示数量和金额。",
       "body": [
         {
           "type": "paragraph",
-          "text": "用户点击保存后，前端负责把输入、按钮状态和接口结果连成一条可读路径；后端只提供可信的保存结果。"
+          "text": "用户点击加入订单后，前端负责让按钮状态和右侧订单摘要同步变化。"
         },
         {
           "type": "bullet",
-          "text": "独立场景：修改昵称 → 保存中 → 昵称已保存。"
+          "text": "独立场景：选择餐品 → 正在加入 → 订单显示一份餐品和合计金额。"
         },
         {
           "type": "bullet",
-          "text": "本地模拟请求反馈，重新进入会清除结果并恢复可提交状态。"
+          "text": "重新演示会清空当前订单结果，恢复到尚未加入。"
         }
       ],
       "callout": null,
-      "demoPurpose": "前端 Frontend放进真实场景后怎样回应？只展示资料卡保存昵称这一条清楚路径。",
+      "demoPurpose": "用点餐页面展示一次操作如何立即改变同一页面里的订单结果。",
       "demoKind": "interaction",
       "visibleCopy": {
         "labels": [
-          "资料卡",
-          "保存昵称"
+          "餐品信息",
+          "加入订单"
         ],
         "states": [
-          "可提交",
-          "保存中",
-          "已保存"
+          "尚未加入",
+          "正在加入",
+          "已加入"
         ],
         "feedback": [
-          "按钮附近显示结果",
-          "结果可重置"
+          "右侧订单摘要显示结果",
+          "数量和金额可复查"
         ]
       },
       "effectLogic": {
@@ -370,7 +370,7 @@
         ],
         "primaryChanges": [
           "按钮进入处理中",
-          "资料卡显示保存结果"
+          "订单摘要显示餐品与金额"
         ],
         "completion": "hold-final",
         "reentry": "explicit-local-reset",

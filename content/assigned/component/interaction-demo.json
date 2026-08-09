@@ -1,0 +1,379 @@
+{
+  "schemaVersion": 3,
+  "slug": "component",
+  "subject": {
+    "title": "组件 Component",
+    "englishName": "Component",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "variants",
+    "behavior-scenarios",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "component-anatomy",
+    "component-variants",
+    "component-behavior-scenarios"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "component-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "profile-page",
+        "label": "资料卡",
+        "placeholder": "输入内容"
+      },
+      "parts": [
+        {
+          "key": "label",
+          "dataAnatomyPart": "label",
+          "number": 1,
+          "title": "对象与标签",
+          "english": "label",
+          "description": "资料卡标题说明这块组件负责展示什么对象。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"label\"]"
+        },
+        {
+          "key": "control",
+          "dataAnatomyPart": "control",
+          "number": 2,
+          "title": "真实输入",
+          "english": "input",
+          "description": "昵称输入接收用户值，值留在资料卡组件边界内。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"control\"]"
+        },
+        {
+          "key": "action",
+          "dataAnatomyPart": "action",
+          "number": 3,
+          "title": "提交动作",
+          "english": "button",
+          "description": "保存按钮触发组件自己的更新动作。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"action\"]"
+        },
+        {
+          "key": "feedback",
+          "dataAnatomyPart": "feedback",
+          "number": 4,
+          "title": "局部反馈",
+          "english": "feedback",
+          "description": "结果区域说明这次更新是否已经完成。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"feedback\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；组件展示本身不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "component-anatomy"
+    },
+    "variants": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "variants-grid",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "Component · ProfileCard 变体",
+      "title": "以 ProfileCard 为例，Component 有哪些组件级变体？",
+      "description": "用同一份 ProfileCard 看组件边界如何在不同信息密度和编辑能力下保持稳定。",
+      "effectLogic": null,
+      "variants": [
+        {
+          "id": "component-profile-card-compact",
+          "sourceScenarioId": "component-profile-card-variant-compact",
+          "eyebrow": "Compact",
+          "title": "紧凑资料卡",
+          "componentType": "ProfileCard",
+          "presentation": "component",
+          "visualStyle": "头像与姓名横向排列，隐藏次要资料",
+          "semanticPurpose": "在列表和评论区快速识别人物",
+          "componentStates": [
+            "同一组件边界",
+            "紧凑信息密度"
+          ],
+          "usageNote": "适合：重复出现、只需要快速识别人物的列表。",
+          "profileVariant": "compact",
+          "profileAvatar": "阿",
+          "profileName": "阿宁",
+          "profileDetail": "设计师",
+          "profileEmail": "",
+          "profileInputLabel": "昵称",
+          "profileInputValue": "阿宁",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "card",
+          "contentDensityProfile": "compact-single-control",
+          "siblingDifference": {
+            "groupId": "component-profile-card-variants",
+            "differsFromSiblingCardsBy": [
+              "头像与姓名在同一行",
+              "隐藏邮箱等次要资料"
+            ],
+            "behaviorFingerprint": "ProfileCard · compact · identity-only"
+          }
+        },
+        {
+          "id": "component-profile-card-detailed",
+          "sourceScenarioId": "component-profile-card-variant-detailed",
+          "eyebrow": "Detailed",
+          "title": "完整资料卡",
+          "componentType": "ProfileCard",
+          "presentation": "component",
+          "visualStyle": "头像、姓名、角色和邮箱分层呈现",
+          "semanticPurpose": "在个人中心读取更完整的资料",
+          "componentStates": [
+            "同一组件边界",
+            "完整信息密度"
+          ],
+          "usageNote": "适合：页面需要同时读取身份和联系信息。",
+          "profileVariant": "detailed",
+          "profileAvatar": "阿",
+          "profileName": "阿宁",
+          "profileDetail": "设计师",
+          "profileEmail": "aning@example.com",
+          "profileInputLabel": "昵称",
+          "profileInputValue": "阿宁",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "card",
+          "contentDensityProfile": "compact-single-control",
+          "siblingDifference": {
+            "groupId": "component-profile-card-variants",
+            "differsFromSiblingCardsBy": [
+              "身份区下方保留邮箱",
+              "信息从单行扩展为分层资料"
+            ],
+            "behaviorFingerprint": "ProfileCard · detailed · identity-and-email"
+          }
+        },
+        {
+          "id": "component-profile-card-editable",
+          "sourceScenarioId": "component-profile-card-variant-editable",
+          "eyebrow": "Editable",
+          "title": "可编辑资料卡",
+          "componentType": "ProfileCard",
+          "presentation": "component",
+          "visualStyle": "资料值进入输入控件，但组件边界保持不变",
+          "semanticPurpose": "在账号设置中允许修改昵称",
+          "componentStates": [
+            "同一组件边界",
+            "局部编辑能力"
+          ],
+          "usageNote": "适合：资料卡需要承载一个明确的局部编辑字段。",
+          "profileVariant": "editable",
+          "profileAvatar": "阿",
+          "profileName": "阿宁",
+          "profileDetail": "设计师",
+          "profileEmail": "",
+          "profileInputLabel": "昵称",
+          "profileInputValue": "阿宁",
+          "interactive": true,
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "card",
+          "contentDensityProfile": "compact-single-control",
+          "siblingDifference": {
+            "groupId": "component-profile-card-variants",
+            "differsFromSiblingCardsBy": [
+              "昵称位置使用真实输入控件",
+              "局部编辑能力留在 ProfileCard 边界内"
+            ],
+            "behaviorFingerprint": "ProfileCard · editable · nickname-input"
+          }
+        }
+      ],
+      "id": "component-variants",
+      "role": "variants"
+    },
+    "behavior-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "behavior-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "Component · ProfileCard 局部交互",
+      "title": "以 ProfileCard 为例，Component 如何只改变自己的局部状态？",
+      "description": "以 ProfileCard 为例，编辑资料卡内部昵称，保存后只更新这张卡的身份和状态。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留状态顺序和结果，不播放装饰性移动。"
+      },
+      "scenarios": [
+        {
+          "id": "component-profile-edit",
+          "sourceScenarioId": "component-behavior-component-profile-edit",
+          "eyebrow": "ProfileCard · 一次局部更新",
+          "title": "编辑昵称后，资料卡如何只更新自己？",
+          "shell": {
+            "mode": "profile",
+            "kind": "ProfileCard",
+            "title": "个人资料卡",
+            "detail": "昵称、身份信息和局部状态都留在同一张卡片内。"
+          },
+          "profileCard": {
+            "fieldId": "nickname",
+            "avatarFallback": "阿",
+            "avatarAlt": "阿宁的头像",
+            "name": "阿宁",
+            "detail": "设计师"
+          },
+          "fields": [
+            {
+              "id": "nickname",
+              "label": "昵称",
+              "value": "阿青",
+              "type": "text",
+              "required": true
+            }
+          ],
+          "action": {
+            "kind": "button",
+            "label": "保存昵称",
+            "processingLabel": "保存中…",
+            "successLabel": "已保存",
+            "retryLabel": "重试保存",
+            "icon": "check"
+          },
+          "notificationMode": "shared-message-host",
+          "outcome": "success",
+          "durationMs": 760,
+          "feedback": {
+            "idle": "先在资料卡内编辑昵称，再保存这一次局部更新。",
+            "processing": "资料卡正在保存，昵称和保存入口暂时锁定。",
+            "success": "昵称已更新，结果只留在这张 ProfileCard 内。",
+            "failure": "更新未完成，当前昵称保留，可以重试。"
+          },
+          "result": "结果：资料卡内昵称已更新为 {{value}}",
+          "resetLabel": "重新演示"
+        }
+      ],
+      "id": "component-behavior-scenarios",
+      "role": "behavior-scenarios"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "usage-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "usageLayout": "side-by-side",
+      "eyebrow": "Component · ProfileCard 使用边界",
+      "title": "以 ProfileCard 为例，什么时候值得抽成 Component？",
+      "description": "用 ProfileCard 这个具体案例，判断哪些结构和局部交互值得抽成 Component。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "component-usage-profile-card",
+          "sourceScenarioId": "component-usage-profile-card",
+          "judgment": "use",
+          "title": "两个页面共用一张 ProfileCard",
+          "summary": "个人中心和评论区保持同一套身份结构。",
+          "preview": {
+            "kind": "profile-card",
+            "eyebrow": "可复用单元",
+            "title": "ProfileCard",
+            "detail": "同一份结构和局部交互在两个页面保持一致。",
+            "profileStateLabel": "同一份定义",
+            "profileInstances": [
+              {
+                "id": "profile-home",
+                "context": "个人中心",
+                "name": "阿宁",
+                "detail": "设计师",
+                "avatarFallback": "阿",
+                "status": "可编辑"
+              },
+              {
+                "id": "profile-comments",
+                "context": "评论区",
+                "name": "阿宁",
+                "detail": "设计师",
+                "avatarFallback": "阿",
+                "status": "可编辑"
+              }
+            ]
+          }
+        },
+        {
+          "id": "component-usage-inline-content",
+          "sourceScenarioId": "component-usage-inline-content",
+          "judgment": "avoid",
+          "title": "只出现一次的页面说明",
+          "summary": "没有独立状态，就留在当前页面。",
+          "preview": {
+            "kind": "inline-content",
+            "eyebrow": "页面局部内容",
+            "title": "订单说明",
+            "detail": "只属于订单详情页的一段说明，不承担独立编辑或同步状态。",
+            "pageLabel": "订单详情页",
+            "inlineMeta": [
+              {
+                "label": "出现次数",
+                "value": "只出现 1 次"
+              },
+              {
+                "label": "独立状态",
+                "value": "没有"
+              }
+            ]
+          }
+        }
+      ],
+      "id": "component-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

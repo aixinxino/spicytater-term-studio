@@ -1,0 +1,508 @@
+{
+  "subject": {
+    "title": "列表",
+    "englishName": "List",
+    "slug": "list",
+    "audience": "普通人",
+    "category": "前端与交互",
+    "subcategory": "内容展示",
+    "subcategoryKey": "CONTENT_DISPLAY"
+  },
+  "pageGoal": "看懂列表如何把同类项目按稳定顺序逐项展示，能区分列表与表格、卡片网格的职责，并知道每个项目可以保留自己的动作入口。",
+  "catalogScene": "很多任务要一条一条排下来，用户看完就知道下一步做什么。",
+  "catalogPreview": {
+    "schemaVersion": 2,
+    "templateKey": "list",
+    "sourceScenarioId": "list-catalog-preview",
+    "visibleLabels": [
+      "List",
+      "本周任务",
+      "列表已整理"
+    ],
+    "caption": "任务按顺序列出，每行留一个处理入口。",
+    "behaviorContract": {
+      "schemaVersion": 2,
+      "sourceScenarioId": "list-catalog-preview",
+      "scene": "很多任务要一条一条排下来，用户看完就知道下一步做什么。",
+      "sceneCausality": {
+        "actor": "正在查看待办的用户",
+        "situation": "任务信息只是连续文本，阅读顺序和单项动作不清楚",
+        "naturalAction": "整理列表",
+        "subject": "同一清单中的任务项目",
+        "before": "任务挤在一段摘要里，没有稳定顺序",
+        "after": "任务按顺序逐项展示，每项都有自己的完成入口",
+        "usefulConsequence": "用户能从上到下阅读任务，并直接处理某一项"
+      },
+      "promise": "点击“整理列表”后，同一批任务会按顺序逐项出现，并保留每项的局部动作。",
+      "visibleSubject": {
+        "id": "list-catalog-subject",
+        "kind": "term-catalog-card",
+        "label": "本周任务列表"
+      },
+      "control": {
+        "id": "list-catalog-control",
+        "kind": "button",
+        "label": "整理列表",
+        "interactive": true,
+        "directTrigger": true,
+        "valueSemantic": {
+          "kind": "ordered-items",
+          "unit": "项目和顺序"
+        }
+      },
+      "initialValue": {
+        "value": "summary",
+        "semanticKind": "ordered-items",
+        "unit": "项目和顺序",
+        "visible": "连续摘要"
+      },
+      "userAction": {
+        "event": "activate:list-catalog-control",
+        "targetId": "list-catalog-control",
+        "description": "整理列表"
+      },
+      "processingState": {
+        "required": true,
+        "stateId": "processing",
+        "duplicateActivation": "blocked",
+        "disabledControlIds": [
+          "list-catalog-control"
+        ],
+        "visibleEvidence": "正在按顺序拆分任务，按钮暂时不能重复触发。"
+      },
+      "resultValue": {
+        "value": "list",
+        "semanticKind": "ordered-items",
+        "unit": "项目和顺序",
+        "visible": "列表已整理"
+      },
+      "resultMode": "subject-effect",
+      "visibleResult": {
+        "summary": "列表已整理",
+        "value": "列表已整理",
+        "valueRef": "resultValue.visible",
+        "effectRefs": [
+          "list-catalog-effect"
+        ]
+      },
+      "observableEffects": [
+        {
+          "id": "list-catalog-effect",
+          "targetId": "list-catalog-layout",
+          "property": "display",
+          "from": "block-summary",
+          "to": "ordered-list",
+          "visibleEvidence": "任务变成带顺序标记的项目，每项的动作仍然靠近该项目。",
+          "persistence": "until-reset"
+        }
+      ],
+      "stateModel": {
+        "initial": "summary",
+        "states": [
+          "summary",
+          "processing",
+          "list"
+        ],
+        "transitions": [
+          {
+            "from": "summary",
+            "event": "activate:list-catalog-control",
+            "to": "processing"
+          },
+          {
+            "from": "processing",
+            "event": "local result",
+            "to": "list"
+          }
+        ]
+      },
+      "failureBehavior": {
+        "trigger": null,
+        "retainedValueRef": "initialValue.value",
+        "visibleEvidence": "列表小案例不展开失败流程。",
+        "recoveryAction": "重新进入目录预览。"
+      },
+      "resetBehavior": {
+        "trigger": "重新进入目录预览",
+        "resultState": "summary",
+        "cleanup": [
+          "恢复任务连续摘要的初始布局",
+          "清除处理中和完成提示"
+        ]
+      },
+      "readOnly": false,
+      "notificationBehavior": null,
+      "accessibility": {
+        "name": "本周任务列表目录预览",
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space"
+        ]
+      },
+      "preview": {
+        "title": "本周任务",
+        "summary": "连续摘要",
+        "description": "列表让同类项目按一个可读顺序逐项出现，并把动作放在对应项目附近。",
+        "action": "整理列表",
+        "processingAction": "整理中…",
+        "successAction": "列表已整理",
+        "successSummary": "顺序已建立",
+        "items": [
+          {
+            "index": "01",
+            "title": "确认发布说明",
+            "detail": "今天 10:00 前",
+            "action": "查看"
+          },
+          {
+            "index": "02",
+            "title": "回复设计反馈",
+            "detail": "今天 15:00 前",
+            "action": "处理"
+          },
+          {
+            "index": "03",
+            "title": "准备周会材料",
+            "detail": "明天 09:00 前",
+            "action": "查看"
+          }
+        ]
+      }
+    }
+  },
+  "heroContract": {
+    "sourceScenarioId": "list-hero",
+    "subject": "本周任务列表",
+    "mainScene": "用户需要从上到下查看任务，还要能在某一项旁边直接处理它",
+    "teachingPoint": "List 是按顺序组织同类项目的内容结构；每个项目保持自己的内容和动作，不等于把字段排成表格，也不等于把对象拆成互相独立的卡片。",
+    "recognitionProof": {
+      "wholeObjectForm": "带有顺序标记、项目内容和局部动作入口的任务清单",
+      "structuralAnchors": [
+        "稳定的项目顺序",
+        "每项动作紧邻对应项目"
+      ],
+      "partRelationships": [
+        "列表容器定义阅读顺序，项目承载一条任务，项目动作只影响当前任务"
+      ],
+      "plausibleAlternativeReading": "也可能被误认为是几张彼此独立的内容卡片"
+    },
+    "stateCount": 3,
+    "primaryChanges": [
+      "连续摘要变成有序项目",
+      "每项拥有自己的局部动作",
+      "上下顺序保持可读"
+    ],
+    "reentry": "共享图标按钮重新播放",
+    "reducedMotion": "直接停在顺序项目已经建立的最终结果。"
+  },
+  "sections": [
+    {
+      "id": "list-hero",
+      "role": "hero",
+      "title": "为什么任务适合先做成列表？",
+      "headingPlan": {
+        "outerTitle": "列表让顺序和单项动作同时可见",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "列表把同类项目按顺序排开，每一项都保留自己的内容和动作入口，用户可以从上到下阅读并就地处理。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "任务通常有明确的阅读顺序，也需要在某一条旁边执行查看或处理。List 让每个项目独立占一行，顺序标记帮助用户知道先后，动作仍然靠近当前项目。"
+        },
+        {
+          "type": "bullet",
+          "text": "开始时：任务挤在连续摘要里，用户看不出先后，也不知道操作属于哪条任务。"
+        },
+        {
+          "type": "bullet",
+          "text": "完成后：每条任务有自己的顺序、内容和动作，用户可以沿列表逐项处理。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "为什么任务适合先做成列表？只展示同一批任务从连续摘要到有序项目的真实变化。",
+      "demoKind": "narrative",
+      "visibleCopy": {
+        "labels": [
+          "List · 顺序 → 项目",
+          "列表容器",
+          "列表项目",
+          "项目动作"
+        ],
+        "states": [
+          "连续摘要",
+          "正在整理顺序",
+          "列表已整理"
+        ],
+        "feedback": [
+          "顺序让阅读路径稳定",
+          "动作只作用于当前项目"
+        ]
+      },
+      "effectLogic": {
+        "playback": "hero-autoplay-on-visible",
+        "states": [
+          "summary",
+          "processing",
+          "list"
+        ],
+        "primaryChanges": [
+          "摘要变成有序项目",
+          "项目动作靠近当前项目",
+          "阅读顺序保持稳定"
+        ],
+        "completion": "hold-final",
+        "reentry": "shared-icon-replay",
+        "reducedMotion": "保留列表最终结果，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "list-confusion",
+      "role": "confusion",
+      "title": "列表和表格、卡片网格，什么时候不能互换？",
+      "headingPlan": {
+        "outerTitle": "顺序阅读和字段比较的职责分界",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "List 适合按顺序阅读项目，[[表格|table]] 适合比较固定字段，[[卡片网格|card-grid]] 适合浏览独立对象；列表不等于把所有内容竖着堆起来。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "当用户要从上到下处理任务，定义 List；[[表格|table]] 更强调同一字段沿列比较，[[卡片网格|card-grid]] 更强调每个对象的独立信息块。列表 ≠ 表格，也不只是去掉卡片边框后的排列。"
+        },
+        {
+          "type": "bullet",
+          "text": "想保留任务先后和每项动作，处理的是 List；想同时核对金额、状态等字段，处理的是表格。"
+        },
+        {
+          "type": "bullet",
+          "text": "手机空间不足时，列表可以压缩项目间距或把动作折叠，但不能让顺序标记和当前项目失去关系。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "列表和表格、卡片网格，什么时候不能互换？只保留本周任务这一组数据作为判断依据。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "顺序列表 List",
+          "表格 Table",
+          "卡片网格 Card Grid"
+        ],
+        "states": [],
+        "feedback": [
+          "先判断用户是在顺序阅读、比较字段还是浏览对象"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "list-anatomy",
+      "role": "anatomy",
+      "title": "列表由哪些真实部分组成？",
+      "headingPlan": {
+        "outerTitle": "List 在真实 DOM 中的组成",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "列表的关键不是竖直排列，而是列表容器、项目、顺序标记、项目内容和局部动作之间的关系。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "看本周任务的真实界面：标注会落在列表容器、项目、顺序标记、项目内容和项目动作上。"
+        },
+        {
+          "type": "bullet",
+          "text": "点击编号或说明行可以固定当前部件，悬停离开后恢复已固定的部件。"
+        },
+        {
+          "type": "bullet",
+          "text": "标注来自真实 DOM 的列表部件，不用图片坐标猜项目和动作的位置。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "列表由哪些真实部分组成？只展示任务顺序、项目内容和局部动作的可定位例子。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "列表容器",
+          "列表项目",
+          "顺序标记",
+          "项目内容",
+          "项目动作"
+        ],
+        "states": [
+          "静态结构",
+          "定位部件"
+        ],
+        "feedback": [
+          "标注跟随真实 DOM"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 List DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "list-variants",
+      "role": "variants",
+      "title": "列表的内容密度和动作差异",
+      "headingPlan": {
+        "outerTitle": "组件级呈现差异",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "List 可以只是按顺序阅读项目，也可以在每一行保留一个局部动作；两者的差异在行内结构，不在换一套标题。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "变体只比较组件本身的结构、呈现和语义，不把业务流程混进来。"
+        },
+        {
+          "type": "bullet",
+          "text": "每个例子都有一个能从控件本身看出的差异。"
+        },
+        {
+          "type": "bullet",
+          "text": "相同的组件约束不会因为换了外观就消失。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "列表的内容密度和动作差异只展示两个组件级差异。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [],
+        "states": [],
+        "feedback": [
+          "差异来自真实组件呈现"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "list-usage-scenarios",
+      "role": "usage-scenarios",
+      "title": "列表什么时候用、什么时候不用？",
+      "headingPlan": {
+        "outerTitle": "用两个小案例判断是否适合",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "同类项目需要按稳定顺序逐项阅读时用 List；需要逐列比较字段或展示单个对象详情时换成表格或卡片。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "列表什么时候用、什么时候不用？先看任务边界，再看组件外观。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候用：每一行是一个同类项目，用户按顺序阅读并在行内找到自己的入口。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候不用：当用户要比较价格、状态和更新时间时，列表不如列对齐的表格清楚。"
+        },
+        {
+          "type": "paragraph",
+          "text": "怎么判断：先看用户要完成的任务和内容关系，再选择职责准确的组件。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "列表什么时候用、什么时候不用？只展示两个短案例，每个判断都配一个可读的小预览。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [],
+        "states": [],
+        "feedback": [
+          "每个判断配一个小案例"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "list-agent-brief",
+      "role": "agent-brief",
+      "title": "怎样把列表需求交给 Agent？",
+      "headingPlan": {
+        "outerTitle": "List 实现时必须说清的边界",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "给 Agent 说清项目顺序、每项内容、局部动作、空状态和窄屏行为，就能生成可读的 List。",
+      "body": [
+        {
+          "type": "quote",
+          "text": "请用 List 实现本周任务页：按固定顺序显示三条任务，每个项目使用真实 li，顺序标记清楚，任务标题和截止时间放在项目内容区，查看或处理按钮只作用于当前项目；390px 与 320px 时保持顺序和动作关系，不要让整页横向滚动；列表为空时提供下一步说明，键盘和读屏能够理解每个项目的顺序与动作。",
+          "attrs": {
+            "variant": "agent-prompt"
+          }
+        }
+      ],
+      "callout": null,
+      "demoPurpose": null,
+      "demoKind": "none",
+      "visibleCopy": null,
+      "effectLogic": null
+    }
+  ],
+  "agentRequest": "请用 List 实现本周任务页：按固定顺序显示三条任务，每个项目使用真实 li，顺序标记清楚，任务标题和截止时间放在项目内容区，查看或处理按钮只作用于当前项目；390px 与 320px 时保持顺序和动作关系，不要让整页横向滚动；列表为空时提供下一步说明，键盘和读屏能够理解每个项目的顺序与动作。",
+  "acceptance": [
+    "Hero 使用任务顺序和单项动作这一概念特有的列表结构，自动播放一次并停在有序项目结果。",
+    "Anatomy 的五个标注均来自真实 DOM，悬停、点击固定和离开恢复行为可验证。",
+    "目录预览只有一个代表性任务清单，点击后真实形成有序项目并保留局部动作。",
+    "页面在 1440px、720px、390px 和 320px 宽度下无页面横向滚动，窄屏不破坏顺序和动作关系。"
+  ],
+  "questions": [
+    {
+      "question": "列表最主要解决什么问题？",
+      "options": [
+        "让同类项目按稳定顺序逐项阅读，并保留每项自己的内容和动作",
+        "把所有项目的字段压成一张可以比较金额的表格",
+        "把每个项目变成互不相关的装饰卡片"
+      ],
+      "answer": "让同类项目按稳定顺序逐项阅读，并保留每项自己的内容和动作",
+      "explanation": "List 的重点是项目顺序和逐项阅读，动作可以留在当前项目附近。"
+    },
+    {
+      "question": "列表项目的查看按钮应该影响什么？",
+      "options": [
+        "只影响当前项目，让用户知道动作属于哪一条",
+        "同时改写所有项目的状态和内容",
+        "隐藏顺序标记，让页面看起来更紧凑"
+      ],
+      "answer": "只影响当前项目，让用户知道动作属于哪一条",
+      "explanation": "局部动作和当前项目保持关系，用户才能安全地逐项处理。"
+    },
+    {
+      "question": "列表和表格的区别是什么？",
+      "options": [
+        "列表强调顺序阅读，表格强调固定字段沿列对齐比较",
+        "只要有三条内容就一定是表格",
+        "列表只是没有表头的表格，职责完全相同"
+      ],
+      "answer": "列表强调顺序阅读，表格强调固定字段沿列对齐比较",
+      "explanation": "两者都能展示重复内容，但用户核心任务分别是顺序阅读和字段比较。"
+    }
+  ],
+  "takeaway": null,
+  "groupDecisions": {
+    "variants": {
+      "applicable": true,
+      "reason": "本词条有可从真实控件上识别的组件级呈现或状态差异，已配置静态变体组。"
+    },
+    "usageScenarios": {
+      "applicable": true,
+      "reason": "本词条存在明确的适用与不适用边界，已配置两个短案例和可见预览。"
+    }
+  }
+}

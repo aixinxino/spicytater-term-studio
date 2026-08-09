@@ -1,0 +1,151 @@
+{
+  "status": "approved",
+  "version": "4.0.0",
+  "subject": {
+    "slug": "card",
+    "title": "卡片"
+  },
+  "contentAuthority": "content-spec.json",
+  "layoutPrinciple": "布局示例只保留周末轻量背包这一张代表性卡片，让对象、媒体、重点信息和详情入口成为可观察的边界关系。",
+  "sharedCanvas": {
+    "width": "full",
+    "maxWidth": "1200px",
+    "sidePadding": "clamp(16px, 4vw, 48px)",
+    "background": "surface"
+  },
+  "tokens": {
+    "radiusCard": 12,
+    "radiusControl": 9,
+    "gapSection": 40,
+    "gapCard": 16,
+    "actionColor": "var(--ui-action)",
+    "mutedSurface": "var(--ui-surface-muted)"
+  },
+  "typography": {
+    "titleWeight": 700,
+    "sectionWeight": 700,
+    "bodyWeight": 400,
+    "labelWeight": 600,
+    "allowedWeights": [
+      400,
+      500,
+      600,
+      700
+    ]
+  },
+  "responsive": {
+    "breakpoints": [
+      1440,
+      720,
+      390,
+      320
+    ],
+    "rule": "桌面保持媒体、信息和入口的独立对象边界；390px 与 320px 可改成紧凑媒体对象，但不能让整页横向滚动，也不能让入口脱离当前对象。"
+  },
+  "roleModel": {
+    "required": [
+      "hero",
+      "confusion",
+      "anatomy",
+      "agent-brief"
+    ],
+    "optional": [
+      "variants",
+      "behavior-scenarios",
+      "usage-scenarios"
+    ],
+    "agentLast": true
+  },
+  "changingTextContract": {
+    "rule": "媒体标签、标题、价格、对象信息、按钮文案和结果提示只在周末轻量背包这一局部序列内同步更新。"
+  },
+  "sectionMapping": [
+    {
+      "role": "hero",
+      "template": "hero-autoplay",
+      "title": "为什么商品适合做成卡片？"
+    },
+    {
+      "role": "confusion",
+      "template": "confusion",
+      "title": "卡片和列表、表格，什么时候不能互换？"
+    },
+    {
+      "role": "anatomy",
+      "template": "component-anatomy",
+      "title": "卡片由哪些真实部分组成？"
+    },
+    {
+      "role": "variants",
+      "template": "variants-grid",
+      "title": "卡片的对象边界和入口差异"
+    },
+    {
+      "role": "usage-scenarios",
+      "template": "usage-scenarios",
+      "title": "卡片什么时候用、什么时候不用？"
+    },
+    {
+      "role": "agent-brief",
+      "template": "agent-quote",
+      "title": "怎样把卡片需求交给 Agent？"
+    }
+  ],
+  "sections": [
+    {
+      "role": "hero",
+      "id": "card-hero",
+      "layout": "single-subject-card"
+    },
+    {
+      "role": "confusion",
+      "id": "card-confusion",
+      "layout": "content"
+    },
+    {
+      "role": "anatomy",
+      "id": "card-anatomy",
+      "layout": "centered-anatomy"
+    },
+    {
+      "role": "variants",
+      "id": "card-variants",
+      "layout": "comparison-grid-natural"
+    },
+    {
+      "role": "usage-scenarios",
+      "id": "card-usage-scenarios",
+      "layout": "comparison-grid-natural"
+    },
+    {
+      "role": "agent-brief",
+      "id": "card-agent-brief",
+      "layout": "quote-last"
+    }
+  ],
+  "catalogPreviewLayout": {
+    "template": "card",
+    "rows": 1,
+    "representativeOnly": true,
+    "centered": true,
+    "maxWidth": "348px",
+    "caption": "一个商品对象的媒体、信息和详情入口",
+    "comparisonZoneMatrix": {
+      "groupId": "card-catalog-single-subject",
+      "cardIds": [
+        "card-catalog-subject"
+      ],
+      "tracks": [
+        {
+          "id": "card-catalog-subject-track",
+          "semanticRole": "primary-subject",
+          "targets": {
+            "card-catalog-subject": "card-catalog-layout"
+          },
+          "alignment": "stretch-to-natural-row"
+        }
+      ],
+      "nonHomologousPolicy": "use-noncomparative-layout"
+    }
+  }
+}

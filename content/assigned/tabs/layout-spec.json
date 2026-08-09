@@ -1,0 +1,144 @@
+{
+  "status": "approved",
+  "version": "1.0.0",
+  "subject": {
+    "slug": "tabs",
+    "title": "标签页 Tabs"
+  },
+  "contentAuthority": "content-spec.json",
+  "layoutPrinciple": "标签栏与一个当前内容面板形成清楚的阅读单元，切换不制造第二张外层卡片，窄屏只让标签栏局部滚动。",
+  "sharedCanvas": {
+    "width": "full",
+    "maxWidth": "1200px",
+    "sidePadding": "clamp(16px, 4vw, 48px)",
+    "background": "surface"
+  },
+  "tokens": {
+    "radiusCard": 16,
+    "radiusControl": 10,
+    "gapSection": 40,
+    "gapCard": 16,
+    "actionColor": "var(--ui-action)",
+    "mutedSurface": "var(--ui-surface-muted)"
+  },
+  "typography": {
+    "titleWeight": 700,
+    "sectionWeight": 700,
+    "bodyWeight": 400,
+    "labelWeight": 600,
+    "allowedWeights": [
+      400,
+      500,
+      600,
+      700
+    ]
+  },
+  "responsive": {
+    "breakpoints": [
+      1440,
+      720,
+      390,
+      320
+    ],
+    "rule": "桌面让 tablist 与 panel 清楚分层；720px 以下标签栏可局部横向滚动；390px 和 320px 下页面本身不横向溢出，当前 panel 保持可读。"
+  },
+  "roleModel": {
+    "required": [
+      "hero",
+      "confusion",
+      "anatomy",
+      "agent-brief"
+    ],
+    "optional": [
+      "variants",
+      "behavior-scenarios",
+      "usage-scenarios"
+    ],
+    "agentLast": true
+  },
+  "changingTextContract": {
+    "rule": "切换只更新当前 tab、panel 内容和反馈文本，不重复生成提示，也不改变课程上下文。"
+  },
+  "sectionMapping": [
+    {
+      "role": "hero",
+      "template": "hero-autoplay",
+      "title": "Tabs 为什么要把标签和面板绑在一起？"
+    },
+    {
+      "role": "confusion",
+      "template": "confusion",
+      "title": "Tabs 和 Segmented、导航，什么时候不能互换？"
+    },
+    {
+      "role": "anatomy",
+      "template": "component-anatomy",
+      "title": "Tabs 由哪些真实部分组成？"
+    },
+    {
+      "role": "variants",
+      "template": "variants",
+      "title": "Tabs 有哪些组件级变体？"
+    },
+    {
+      "role": "behavior-scenarios",
+      "template": "behavior-scenarios",
+      "title": "Tabs 放进真实场景后怎样回应？"
+    },
+    {
+      "role": "usage-scenarios",
+      "template": "usage-scenarios",
+      "title": "标签页 Tabs什么时候用、什么时候不用？"
+    },
+    {
+      "role": "agent-brief",
+      "template": "agent-quote",
+      "title": "怎样把 Tabs 需求交给 Agent？"
+    }
+  ],
+  "sections": [
+    {
+      "role": "hero",
+      "id": "tabs-hero",
+      "layout": "single-subject-card"
+    },
+    {
+      "role": "confusion",
+      "id": "tabs-confusion",
+      "layout": "content"
+    },
+    {
+      "role": "anatomy",
+      "id": "tabs-anatomy",
+      "layout": "centered-anatomy"
+    },
+    {
+      "role": "variants",
+      "id": "tabs-variants",
+      "layout": "variants-grid"
+    },
+    {
+      "role": "behavior-scenarios",
+      "id": "tabs-behavior-scenarios",
+      "layout": "behavior-cards"
+    },
+    {
+      "role": "usage-scenarios",
+      "id": "tabs-usage-scenarios",
+      "layout": "comparison-grid-natural"
+    },
+    {
+      "role": "agent-brief",
+      "id": "tabs-agent-brief",
+      "layout": "quote-last"
+    }
+  ],
+  "catalogPreviewLayout": {
+    "template": "tabs",
+    "rows": 1,
+    "representativeOnly": true,
+    "centered": true,
+    "maxWidth": "348px",
+    "caption": "课程详情页的相关内容切换"
+  }
+}

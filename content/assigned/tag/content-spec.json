@@ -1,0 +1,503 @@
+{
+  "subject": {
+    "title": "标签",
+    "englishName": "Tag",
+    "slug": "tag",
+    "audience": "普通人",
+    "category": "前端与交互",
+    "subcategory": "内容展示",
+    "subcategoryKey": "CONTENT_DISPLAY"
+  },
+  "pageGoal": "看懂标签如何给同一内容补充分类线索，能区分标签与状态徽章、对象卡片的职责，并知道标签可以被筛选、移除或组合使用。",
+  "catalogScene": "文章很多时贴上主题标签，用户才能按兴趣快速筛选。",
+  "catalogPreview": {
+    "schemaVersion": 2,
+    "templateKey": "tag",
+    "sourceScenarioId": "tag-catalog-preview",
+    "visibleLabels": [
+      "Tag",
+      "文章筛选",
+      "标签已贴好"
+    ],
+    "caption": "文章旁贴三枚主题标签，筛选线索马上出现。",
+    "behaviorContract": {
+      "schemaVersion": 2,
+      "sourceScenarioId": "tag-catalog-preview",
+      "scene": "文章很多时贴上主题标签，用户才能按兴趣快速筛选。",
+      "sceneCausality": {
+        "actor": "正在整理知识库的用户",
+        "situation": "文章内容能读懂，但分类线索缺失，筛选入口无法工作",
+        "naturalAction": "贴上标签",
+        "subject": "同一篇文章的分类线索",
+        "before": "文章只有标题和摘要，没有可筛选的分类标签",
+        "after": "文章旁出现可读标签，用户能按主题筛选或移除标签",
+        "usefulConsequence": "用户能快速判断内容属于什么主题，并通过标签缩小内容范围"
+      },
+      "promise": "点击“贴上标签”后，同一篇文章会出现主题标签，标签只补充分类，不冒充阅读状态。",
+      "visibleSubject": {
+        "id": "tag-catalog-subject",
+        "kind": "term-catalog-card",
+        "label": "文章筛选标签"
+      },
+      "control": {
+        "id": "tag-catalog-control",
+        "kind": "button",
+        "label": "贴上标签",
+        "interactive": true,
+        "directTrigger": true,
+        "valueSemantic": {
+          "kind": "classification",
+          "unit": "主题标签"
+        }
+      },
+      "initialValue": {
+        "value": "untagged",
+        "semanticKind": "classification",
+        "unit": "主题标签",
+        "visible": "尚未分类"
+      },
+      "userAction": {
+        "event": "activate:tag-catalog-control",
+        "targetId": "tag-catalog-control",
+        "description": "贴上标签"
+      },
+      "processingState": {
+        "required": true,
+        "stateId": "processing",
+        "duplicateActivation": "blocked",
+        "disabledControlIds": [
+          "tag-catalog-control"
+        ],
+        "visibleEvidence": "正在根据文章主题生成标签，按钮暂时不能重复触发。"
+      },
+      "resultValue": {
+        "value": "tagged",
+        "semanticKind": "classification",
+        "unit": "主题标签",
+        "visible": "标签已贴好"
+      },
+      "resultMode": "subject-effect",
+      "visibleResult": {
+        "summary": "标签已贴好",
+        "value": "标签已贴好",
+        "valueRef": "resultValue.visible",
+        "effectRefs": [
+          "tag-catalog-effect"
+        ]
+      },
+      "observableEffects": [
+        {
+          "id": "tag-catalog-effect",
+          "targetId": "tag-catalog-layout",
+          "property": "display",
+          "from": "plain-label",
+          "to": "tagged-label",
+          "visibleEvidence": "文章标题旁出现多个主题标签，标签可以作为筛选线索。",
+          "persistence": "until-reset"
+        }
+      ],
+      "stateModel": {
+        "initial": "untagged",
+        "states": [
+          "untagged",
+          "processing",
+          "tagged"
+        ],
+        "transitions": [
+          {
+            "from": "untagged",
+            "event": "activate:tag-catalog-control",
+            "to": "processing"
+          },
+          {
+            "from": "processing",
+            "event": "local result",
+            "to": "tagged"
+          }
+        ]
+      },
+      "failureBehavior": {
+        "trigger": null,
+        "retainedValueRef": "initialValue.value",
+        "visibleEvidence": "标签小案例不展开失败流程。",
+        "recoveryAction": "重新进入目录预览。"
+      },
+      "resetBehavior": {
+        "trigger": "重新进入目录预览",
+        "resultState": "untagged",
+        "cleanup": [
+          "恢复没有分类标签的初始文章",
+          "清除处理中和完成提示"
+        ]
+      },
+      "readOnly": false,
+      "notificationBehavior": null,
+      "accessibility": {
+        "name": "文章筛选标签目录预览",
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space"
+        ]
+      },
+      "preview": {
+        "title": "响应式布局入门",
+        "summary": "尚未分类",
+        "description": "Tag 给同一内容补充可读分类线索，用户可以按主题筛选，而不是把它当成状态提示。",
+        "action": "贴上标签",
+        "processingAction": "贴标签中…",
+        "successAction": "标签已贴好",
+        "successSummary": "3 个主题标签",
+        "tags": [
+          {
+            "label": "网页基础",
+            "tone": "blue"
+          },
+          {
+            "label": "响应式",
+            "tone": "violet"
+          },
+          {
+            "label": "入门",
+            "tone": "green"
+          }
+        ]
+      }
+    }
+  },
+  "heroContract": {
+    "sourceScenarioId": "tag-hero",
+    "subject": "文章筛选标签",
+    "mainScene": "用户需要给一篇文章补上主题分类，之后才能按主题筛选内容",
+    "teachingPoint": "Tag 是附着在内容旁的分类线索；它帮助用户筛选和组合内容，不等于告诉用户当前内容是否成功，也不承载完整对象信息。",
+    "recognitionProof": {
+      "wholeObjectForm": "文章标题旁的一组可读分类标签",
+      "structuralAnchors": [
+        "标签紧邻当前内容",
+        "多个标签可以并列组合",
+        "标签可作为筛选线索"
+      ],
+      "partRelationships": [
+        "文章承载内容，标签补充分类，筛选入口使用标签而不改写文章正文"
+      ],
+      "plausibleAlternativeReading": "也可能被误认为是可直接执行动作的按钮"
+    },
+    "stateCount": 3,
+    "primaryChanges": [
+      "没有分类变成主题标签",
+      "标签从文章内容旁出现",
+      "筛选线索与正文保持分离"
+    ],
+    "reentry": "共享图标按钮重新播放",
+    "reducedMotion": "直接停在标签已经出现的最终结果。"
+  },
+  "sections": [
+    {
+      "id": "tag-hero",
+      "role": "hero",
+      "title": "为什么文章需要标签？",
+      "headingPlan": {
+        "outerTitle": "标签让内容拥有可筛选的分类线索",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "标签把主题、用途或范围贴在内容旁，用户可以快速识别和筛选，但文章正文和阅读状态仍由内容本身负责。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "知识库里的文章可能同时属于网页基础、响应式和入门内容。Tag 把这些分类线索贴在文章旁边，让用户可以按主题组合筛选，而不需要把分类文字混进标题或正文。"
+        },
+        {
+          "type": "bullet",
+          "text": "开始时：文章只有标题和摘要，用户看不出它属于哪些内容集合。"
+        },
+        {
+          "type": "bullet",
+          "text": "完成后：多个主题标签紧邻文章，用户能识别、组合和筛选分类。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "为什么文章需要标签？只展示同一篇文章从没有分类到出现主题标签的真实变化。",
+      "demoKind": "narrative",
+      "visibleCopy": {
+        "labels": [
+          "Tag · 内容 → 分类",
+          "文章内容",
+          "主题标签",
+          "筛选入口"
+        ],
+        "states": [
+          "尚未分类",
+          "正在贴标签",
+          "标签已贴好"
+        ],
+        "feedback": [
+          "标签补充分类线索",
+          "正文与状态保持独立"
+        ]
+      },
+      "effectLogic": {
+        "playback": "hero-autoplay-on-visible",
+        "states": [
+          "untagged",
+          "processing",
+          "tagged"
+        ],
+        "primaryChanges": [
+          "文章出现主题标签",
+          "标签可被组合筛选",
+          "正文内容不被标签改写"
+        ],
+        "completion": "hold-final",
+        "reentry": "shared-icon-replay",
+        "reducedMotion": "保留标签最终结果，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "tag-confusion",
+      "role": "confusion",
+      "title": "标签和徽章、卡片，什么时候不能互换？",
+      "headingPlan": {
+        "outerTitle": "分类线索和状态提示的职责分界",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "Tag 负责给内容分类，[[状态|state]] 负责提示当前事实，[[卡片|card]] 负责承载一个对象的完整信息；标签不等于成功提示，也不是缩小版卡片。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "当用户要按主题筛选，定义 Tag；[[状态|state]] 更强调当前事实或提醒，[[卡片|card]] 更强调一个对象的媒体、信息和动作。标签 ≠ 状态，标签也不承担对象详情入口。"
+        },
+        {
+          "type": "bullet",
+          "text": "想表达“网页基础、响应式、入门”这样的分类，处理的是 Tag；想表达“已发布、3 条提醒”，处理的是状态提示。"
+        },
+        {
+          "type": "bullet",
+          "text": "同一篇内容可以有多个标签，但标签组不应把标题、价格和详情动作重新包装成一张卡片。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "标签和徽章、卡片，什么时候不能互换？只保留响应式布局入门这一篇文章作为判断依据。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "分类 Tag",
+          "状态 Badge",
+          "对象 Card"
+        ],
+        "states": [],
+        "feedback": [
+          "先判断用户是在筛选内容、读取状态还是浏览完整对象"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "tag-anatomy",
+      "role": "anatomy",
+      "title": "标签由哪些真实部分组成？",
+      "headingPlan": {
+        "outerTitle": "Tag 在真实 DOM 中的组成",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "标签的关键不是一颗彩色胶囊，而是内容、标签组、单个标签、标签文字和局部移除动作之间的关系。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "看响应式布局入门的真实界面：标注会落在文章内容、标签组、单个标签、标签文字和移除动作上。"
+        },
+        {
+          "type": "bullet",
+          "text": "点击标签或说明行可以固定当前部件，悬停离开后恢复已固定的部件。"
+        },
+        {
+          "type": "bullet",
+          "text": "标注来自真实 DOM 的标签部件，不用图片坐标猜筛选线索和移除入口的位置。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "标签由哪些真实部分组成？只展示文章内容、标签组和局部动作的可定位例子。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "文章内容",
+          "标签组",
+          "单个标签",
+          "标签文字",
+          "移除动作"
+        ],
+        "states": [
+          "静态结构",
+          "定位部件"
+        ],
+        "feedback": [
+          "标注跟随真实 DOM"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 Tag DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "tag-variants",
+      "role": "variants",
+      "title": "标签的分类和可移除差异",
+      "headingPlan": {
+        "outerTitle": "组件级呈现差异",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Tag 可以只是给对象补充分类，也可以代表当前筛选条件并允许移除；筛选标签的关闭动作必须清楚可达。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "变体只比较组件本身的结构、呈现和语义，不把业务流程混进来。"
+        },
+        {
+          "type": "bullet",
+          "text": "每个例子都有一个能从控件本身看出的差异。"
+        },
+        {
+          "type": "bullet",
+          "text": "相同的组件约束不会因为换了外观就消失。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "标签的分类和可移除差异只展示两个组件级差异。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [],
+        "states": [],
+        "feedback": [
+          "差异来自真实组件呈现"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "tag-usage-scenarios",
+      "role": "usage-scenarios",
+      "title": "标签 Tag什么时候用、什么时候不用？",
+      "headingPlan": {
+        "outerTitle": "用两个小案例判断是否适合",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "需要给对象补充短分类线索或筛选条件时用 Tag；要表达明确结果、数量提醒或主要操作时换成 Badge、Button 等职责更准确的组件。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "标签 Tag什么时候用、什么时候不用？先看任务边界，再看组件外观。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候用：短标签帮助用户筛选或理解分类，不承担主要内容和复杂说明。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候不用：“已完成”这种结果事实应由状态徽章表达，不要让可筛选标签承担结果语义。"
+        },
+        {
+          "type": "paragraph",
+          "text": "怎么判断：先看用户要完成的任务和内容关系，再选择职责准确的组件。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "标签 Tag什么时候用、什么时候不用？只展示两个短案例，每个判断都配一个可读的小预览。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [],
+        "states": [],
+        "feedback": [
+          "每个判断配一个小案例"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "tag-agent-brief",
+      "role": "agent-brief",
+      "title": "怎样把标签需求交给 Agent？",
+      "headingPlan": {
+        "outerTitle": "Tag 实现时必须说清的边界",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "给 Agent 说清标签来源、筛选含义、可否移除、空状态和窄屏换行，就能生成可读的 Tag。",
+      "body": [
+        {
+          "type": "quote",
+          "text": "请用 Tag 实现文章筛选标签：把“响应式布局入门”归入网页基础、响应式、入门三个主题，标签只表达分类线索，不冒充成功状态或对象卡片；每个标签可被键盘聚焦并支持移除，390px 与 320px 时允许自然换行但不能横向滚动；没有标签时给出下一步说明，并让筛选结果能被读屏理解。",
+          "attrs": {
+            "variant": "agent-prompt"
+          }
+        }
+      ],
+      "callout": null,
+      "demoPurpose": null,
+      "demoKind": "none",
+      "visibleCopy": null,
+      "effectLogic": null
+    }
+  ],
+  "agentRequest": "请用 Tag 实现文章筛选标签：把“响应式布局入门”归入网页基础、响应式、入门三个主题，标签只表达分类线索，不冒充成功状态或对象卡片；每个标签可被键盘聚焦并支持移除，390px 与 320px 时允许自然换行但不能横向滚动；没有标签时给出下一步说明，并让筛选结果能被读屏理解。",
+  "acceptance": [
+    "Hero 使用标签独有的分类线索和组合筛选概念，自动播放一次并停在主题标签结果。",
+    "Anatomy 的五个标注均来自真实 DOM，悬停、点击固定和离开恢复行为可验证。",
+    "目录预览只有一篇代表性文章，点击后真实出现多个主题标签，并保持正文与标签职责分离。",
+    "页面在 1440px、720px、390px 和 320px 宽度下无页面横向滚动，标签在窄屏自然换行。"
+  ],
+  "questions": [
+    {
+      "question": "标签最主要解决什么问题？",
+      "options": [
+        "给内容补充可组合、可筛选的分类线索",
+        "提示当前内容是否提交成功",
+        "承载一个对象的全部媒体和详情动作"
+      ],
+      "answer": "给内容补充可组合、可筛选的分类线索",
+      "explanation": "Tag 让用户知道内容属于哪些主题，并可据此筛选，不负责替代状态或对象容器。"
+    },
+    {
+      "question": "一篇文章为什么可以同时拥有多个标签？",
+      "options": [
+        "它可以同时属于多个主题或筛选集合",
+        "因为标签必须把文章正文复制多遍",
+        "因为多个标签会自动变成一张卡片"
+      ],
+      "answer": "它可以同时属于多个主题或筛选集合",
+      "explanation": "标签是分类维度，一篇内容可以同时落在网页基础、响应式和入门等集合里。"
+    },
+    {
+      "question": "标签和状态提示的区别是什么？",
+      "options": [
+        "标签强调分类筛选，状态提示强调当前事实、数量或提醒",
+        "只要使用圆角胶囊就完全相同",
+        "标签必须承载对象详情，状态提示必须承载正文"
+      ],
+      "answer": "标签强调分类筛选，状态提示强调当前事实、数量或提醒",
+      "explanation": "外形可以相似，但用户任务不同：Tag 帮助归类筛选，状态提示帮助读取当前事实或提醒。"
+    }
+  ],
+  "takeaway": null,
+  "groupDecisions": {
+    "variants": {
+      "applicable": true,
+      "reason": "本词条有可从真实控件上识别的组件级呈现或状态差异，已配置静态变体组。"
+    },
+    "usageScenarios": {
+      "applicable": true,
+      "reason": "本词条存在明确的适用与不适用边界，已配置两个短案例和可见预览。"
+    }
+  }
+}

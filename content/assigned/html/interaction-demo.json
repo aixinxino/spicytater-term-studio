@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 3,
+  "slug": "html",
+  "subject": {
+    "title": "HTML",
+    "englishName": "HTML",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "html-anatomy",
+    "html-usage-scenarios"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "html-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "html-card",
+        "label": "页面结构",
+        "placeholder": "旅行主页"
+      },
+      "parts": [
+        {
+          "key": "header",
+          "dataAnatomyPart": "header",
+          "number": 1,
+          "title": "页面头部",
+          "english": "header",
+          "description": "包住页面顶部信息和次级入口，让浏览器知道它属于页头区域。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"header\"]"
+        },
+        {
+          "key": "main",
+          "dataAnatomyPart": "main",
+          "number": 2,
+          "title": "主要内容",
+          "english": "main",
+          "description": "包住当前页面最主要的内容，避免正文和页头混在一起。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"main\"]"
+        },
+        {
+          "key": "title",
+          "dataAnatomyPart": "title",
+          "number": 3,
+          "title": "语义标题",
+          "english": "title",
+          "description": "用标题说明当前页面或区域主题，形成可理解的层级。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"title\"]"
+        },
+        {
+          "key": "description",
+          "dataAnatomyPart": "description",
+          "number": 4,
+          "title": "说明段落",
+          "english": "description",
+          "description": "用段落承载说明文字，内容本身不承担跳转或提交动作。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"description\"]"
+        },
+        {
+          "key": "action",
+          "dataAnatomyPart": "action",
+          "number": 5,
+          "title": "页面入口",
+          "english": "action",
+          "description": "用链接提供到另一个位置或页面的入口，不把跳转写成普通文本。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"action\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；组件展示本身不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "html-anatomy"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "usage-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "hideArticleBody": false,
+      "usageLayout": "side-by-side",
+      "showUsageSummaries": false,
+      "flattenUsagePreviews": true,
+      "eyebrow": "HTML · 使用判断",
+      "title": "HTML什么时候用、什么时候不用？",
+      "description": "页面语义和样式、交互分开判断，每个结论配一个小案例。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "html-usage-1",
+          "sourceScenarioId": "html-usage-1",
+          "judgment": "use",
+          "title": "表达页面的语义结构",
+          "summary": "用标题、主内容、列表和链接让浏览器与用户读懂内容关系。",
+          "preview": {
+            "kind": "html-semantic-page",
+            "title": "表达页面的语义结构",
+            "detail": "用标题、主内容、列表和链接让浏览器与用户读懂内容关系。",
+            "items": [
+              { "label": "header", "detail": "旅行主页" },
+              { "label": "main", "detail": "路线与景点" },
+              { "label": "a", "detail": "查看行程" }
+            ]
+          }
+        },
+        {
+          "id": "html-usage-2",
+          "sourceScenarioId": "html-usage-2",
+          "judgment": "avoid",
+          "title": "颜色和交互不要塞进 HTML",
+          "summary": "颜色、间距交给 CSS，提交和校验交给交互逻辑，不用标签名假装完成。",
+          "preview": {
+            "kind": "responsibility-split",
+            "title": "颜色和交互不要塞进 HTML",
+            "detail": "颜色、间距交给 CSS，提交和校验交给交互逻辑，不用标签名假装完成。",
+            "items": [
+              { "label": "颜色 / 间距", "detail": "CSS" },
+              { "label": "提交 / 校验", "detail": "交互逻辑" },
+              { "label": "HTML 负责", "detail": "结构与语义" }
+            ]
+          }
+        }
+      ],
+      "id": "html-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

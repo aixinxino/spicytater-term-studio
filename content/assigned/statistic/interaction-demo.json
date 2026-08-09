@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 3,
+  "slug": "statistic",
+  "subject": {
+    "title": "统计数据 Statistic",
+    "englishName": "Statistic",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "variants",
+    "behavior-scenarios",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "statistic-anatomy",
+    "statistic-variants",
+    "statistic-behavior-scenarios"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "statistic-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "statistic-metric",
+        "label": "今日完成",
+        "placeholder": "点击说明查看真实部件"
+      },
+      "parts": [
+        {
+          "key": "container",
+          "dataAnatomyPart": "container",
+          "number": 1,
+          "title": "指标容器",
+          "english": "container",
+          "description": "容器把一个指标的标签、数值和辅助信息保持在同一个阅读单元里。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"container\"]"
+        },
+        {
+          "key": "label",
+          "dataAnatomyPart": "label",
+          "number": 2,
+          "title": "指标标签",
+          "english": "label",
+          "description": "标签说明主数值正在统计什么，不让数字脱离语境。",
+          "placement": "left",
+          "targetSelector": "[data-anatomy-part=\"label\"]"
+        },
+        {
+          "key": "value",
+          "dataAnatomyPart": "value",
+          "number": 3,
+          "title": "主数值",
+          "english": "value",
+          "description": "主数值是用户第一眼需要读到的当前指标结果。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"value\"]"
+        },
+        {
+          "key": "unit",
+          "dataAnatomyPart": "unit",
+          "number": 4,
+          "title": "单位",
+          "english": "unit",
+          "description": "单位告诉用户主数值的计量方式，例如项、%、人或元。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"unit\"]"
+        },
+        {
+          "key": "trend",
+          "dataAnatomyPart": "trend",
+          "number": 5,
+          "title": "趋势",
+          "english": "trend",
+          "description": "趋势补充主数值相对参照值的变化方向和幅度。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"trend\"]"
+        },
+        {
+          "key": "helper",
+          "dataAnatomyPart": "helper",
+          "number": 6,
+          "title": "辅助说明",
+          "english": "helper",
+          "description": "辅助说明给出计算口径或下一步提示，但不抢走主数值的优先级。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"helper\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；结构展示本身不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 Statistic DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "statistic-anatomy"
+    },
+    "variants": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "variants-grid",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "Statistic · 组件级变体",
+      "title": "关键指标怎样保持快速可读？",
+      "description": "只看主数值、单位和趋势的排列方式，不带入明细查询或编辑流程。",
+      "effectLogic": null,
+      "variants": [
+        {
+          "id": "statistic-variant-1",
+          "sourceScenarioId": "statistic-variant-1",
+          "eyebrow": "单值阅读",
+          "title": "单值",
+          "componentType": "Statistic",
+          "presentation": "single-value",
+          "visualStyle": "突出主数值",
+          "semanticPurpose": "首页快速读取一个结论",
+          "componentStates": [
+            "主数值优先"
+          ],
+          "usageNote": "适合：只需要先读一个总数。",
+          "label": "今日完成",
+          "metricValue": "146",
+          "metricUnit": "项",
+          "helper": "先读今天完成的总数。",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "statistic"
+        },
+        {
+          "id": "statistic-variant-2",
+          "sourceScenarioId": "statistic-variant-2",
+          "eyebrow": "趋势阅读",
+          "title": "趋势",
+          "componentType": "Statistic",
+          "presentation": "with-trend",
+          "visualStyle": "主数值旁补充方向",
+          "semanticPurpose": "快速判断相对参照值的变化",
+          "componentStates": [
+            "上升趋势"
+          ],
+          "usageNote": "适合：指标需要和昨日或上周比较。",
+          "label": "今日完成",
+          "metricValue": "146",
+          "metricUnit": "项",
+          "trend": "+12.8%",
+          "trendLabel": "较昨日",
+          "helper": "趋势始终和同一个主数值对应。",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "statistic"
+        },
+        {
+          "id": "statistic-variant-3",
+          "sourceScenarioId": "statistic-variant-3",
+          "eyebrow": "紧凑摘要",
+          "title": "紧凑",
+          "componentType": "Statistic",
+          "presentation": "compact",
+          "visualStyle": "减少外围留白",
+          "semanticPurpose": "侧栏或卡片中保留核心指标",
+          "componentStates": [
+            "密度收紧"
+          ],
+          "usageNote": "适合：空间有限但仍需保留单位。",
+          "label": "进度",
+          "metricValue": "68",
+          "metricUnit": "%",
+          "helper": "侧栏只保留核心进度。",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "statistic"
+        }
+      ],
+      "id": "statistic-variants",
+      "role": "variants"
+    },
+    "behavior-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "behavior-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "Statistic · 真实场景",
+      "title": "刷新指标后怎样给出局部反馈？",
+      "description": "只模拟学习概览中一个指标的刷新，不替换页面其他内容。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+        "primaryChanges": [
+          "刷新动作进入同步中",
+          "主数值和趋势更新"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留反馈顺序，不播放装饰性位移。"
+      },
+      "scenarios": [
+        {
+          "id": "statistic-behavior-refresh",
+          "sourceScenarioId": "statistic-behavior-refresh",
+          "eyebrow": "学习概览",
+          "title": "刷新今日完成指标",
+          "shell": {
+            "mode": "surface",
+            "kind": "statistic",
+            "title": "今日完成",
+            "detail": "学习概览 · 最近同步：刚刚",
+            "value": "128 项",
+            "badge": "待刷新"
+          },
+          "action": {
+            "kind": "button",
+            "label": "刷新指标",
+            "processingLabel": "同步中…",
+            "successLabel": "指标已更新",
+            "icon": "refresh-cw",
+            "tone": "primary"
+          },
+          "notificationMode": "shared-message-host",
+          "outcome": "success",
+          "durationMs": 680,
+          "feedback": {
+            "idle": "指标仍显示上一轮完成数。",
+            "processing": "正在同步今日完成数，旧值暂时保留。",
+            "success": "146 项和较昨日 +12.8% 已回到同一个指标。",
+            "failure": "同步失败，当前指标仍可继续读取。"
+          },
+          "result": "今日完成：146 项 · 较昨日 +12.8%",
+          "resetLabel": "重新进入概览",
+          "retryToSuccess": false
+        }
+      ],
+      "id": "statistic-behavior-scenarios",
+      "role": "behavior-scenarios"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "usage-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "统计数据 Statistic · 使用判断",
+      "title": "统计数据 Statistic什么时候用、什么时候不用？",
+      "description": "每个判断配一张小案例，不堆叠重复说明。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "statistic-usage-1",
+          "sourceScenarioId": "statistic-usage-1",
+          "judgment": "use",
+          "title": "展示本月成交额",
+          "summary": "把标签、数值、单位和趋势放在一起，用户先得到一个快速判断。",
+          "preview": {
+            "kind": "visual",
+            "visualGrammar": "metric",
+            "metricLabel": "本月成交额",
+            "metricValue": "¥864,000",
+            "metricTrend": "↑ 12.5%",
+            "metricTrendLabel": "环比",
+            "title": "展示本月成交额",
+            "detail": "把标签、数值、单位和趋势放在一起，用户先得到一个快速判断。"
+          }
+        },
+        {
+          "id": "statistic-usage-2",
+          "sourceScenarioId": "statistic-usage-2",
+          "judgment": "avoid",
+          "title": "明细比较改用表格",
+          "summary": "统计卡不适合承载几十条订单的逐行比较和编辑入口。",
+          "preview": {
+            "kind": "visual",
+            "visualGrammar": "table",
+            "visualColumns": [
+              "任务",
+              "更合适"
+            ],
+            "title": "明细比较改用表格",
+            "detail": "统计卡不适合承载几十条订单的逐行比较和编辑入口。",
+            "items": [
+              {
+                "label": "数据量",
+                "detail": "几十条订单"
+              },
+              {
+                "label": "主要任务",
+                "detail": "逐行比较"
+              },
+              {
+                "label": "更合适",
+                "detail": "Table / List"
+              }
+            ]
+          }
+        }
+      ],
+      "id": "statistic-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

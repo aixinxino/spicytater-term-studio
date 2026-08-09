@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 3,
+  "slug": "select",
+  "subject": {
+    "title": "选择器 Select",
+    "englishName": "Select",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "variants",
+    "behavior-scenarios",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "select-anatomy",
+    "select-variants",
+    "select-behavior-scenarios",
+    "select-usage-scenarios"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "select-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "select",
+        "label": "配送时段",
+        "placeholder": "选择时段"
+      },
+      "parts": [
+        {
+          "key": "label",
+          "dataAnatomyPart": "label",
+          "number": 1,
+          "title": "字段标签",
+          "english": "label",
+          "description": "字段标签在选择器 Select中承担清楚、可验证的职责。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"label\"]"
+        },
+        {
+          "key": "trigger",
+          "dataAnatomyPart": "trigger",
+          "number": 2,
+          "title": "打开入口",
+          "english": "trigger",
+          "description": "打开入口在选择器 Select中承担清楚、可验证的职责。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"trigger\"]"
+        },
+        {
+          "key": "value",
+          "dataAnatomyPart": "value",
+          "number": 3,
+          "title": "当前值",
+          "english": "value",
+          "description": "当前值在选择器 Select中承担清楚、可验证的职责。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"value\"]"
+        },
+        {
+          "key": "options",
+          "dataAnatomyPart": "options",
+          "number": 4,
+          "title": "候选列表",
+          "english": "options",
+          "description": "候选列表在选择器 Select中承担清楚、可验证的职责。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"options\"]"
+        },
+        {
+          "key": "feedback",
+          "dataAnatomyPart": "feedback",
+          "number": 5,
+          "title": "选择结果",
+          "english": "feedback",
+          "description": "选择结果在选择器 Select中承担清楚、可验证的职责。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"feedback\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；组件展示本身不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "select-anatomy"
+    },
+    "variants": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "variants-grid",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "选择器 Select · 组件级变体",
+      "title": "选择器 Select的组件状态",
+      "description": "只看组件本身，不带入业务流程。",
+      "effectLogic": null,
+      "variants": [
+        {
+          "id": "select-variant-1",
+          "sourceScenarioId": "select-variant-1",
+          "eyebrow": "未选择",
+      "title": "选择时段",
+          "componentType": "Select",
+          "presentation": "control",
+          "visualStyle": "显示提示文字",
+          "semanticPurpose": "用户还没有作出选择",
+          "componentStates": [
+            "未选择"
+          ],
+          "usageNote": "适合：用户还没有作出选择。",
+          "label": "选择时段",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "select",
+          "options": [
+            {
+              "id": "evening",
+              "label": "明天 18:00–20:00"
+            },
+            {
+              "id": "night",
+              "label": "明天 20:00–22:00"
+            }
+          ]
+        },
+        {
+          "id": "select-variant-2",
+          "sourceScenarioId": "select-variant-2",
+          "eyebrow": "已选择",
+      "title": "明天配送",
+          "componentType": "Select",
+          "presentation": "control",
+          "visualStyle": "显示当前候选值",
+          "semanticPurpose": "让结果能被复查",
+          "componentStates": [
+            "已选择"
+          ],
+          "usageNote": "适合：让结果能被复查。",
+          "label": "明天 18:00–20:00",
+          "selected": true,
+          "disabled": false,
+          "loading": false,
+          "kind": "select",
+          "options": [
+            {
+              "id": "evening",
+              "label": "明天 18:00–20:00"
+            },
+            {
+              "id": "night",
+              "label": "明天 20:00–22:00"
+            }
+          ]
+        },
+        {
+          "id": "select-variant-3",
+          "sourceScenarioId": "select-variant-3",
+          "eyebrow": "不可用",
+      "title": "条件未满足",
+          "componentType": "Select",
+          "presentation": "control",
+          "visualStyle": "降低对比度且不能打开",
+          "semanticPurpose": "说明当前条件下暂不可选",
+          "componentStates": [
+            "不可用"
+          ],
+          "usageNote": "适合：说明当前条件下暂不可选。",
+          "label": "暂不可用",
+          "selected": false,
+          "disabled": true,
+          "loading": false,
+          "kind": "select",
+          "options": [
+            {
+              "id": "evening",
+              "label": "明天 18:00–20:00"
+            },
+            {
+              "id": "night",
+              "label": "明天 20:00–22:00"
+            }
+          ]
+        }
+      ],
+      "id": "select-variants",
+      "role": "variants"
+    },
+    "behavior-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "behavior-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "选择器 Select · 短交互",
+      "title": "选择器 Select在真实场景中的局部反馈",
+      "description": "每个场景只有一个主要动作，结果可以重新进入。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留状态顺序和结果，不播放装饰性移动。"
+      },
+      "scenarios": [
+        {
+          "id": "select-choice",
+          "sourceScenarioId": "select-behavior-select-choice",
+          "eyebrow": "场景 1",
+          "title": "确认配送时段",
+          "showShellHeader": false,
+          "showFieldLabels": false,
+          "shell": {
+            "mode": "surface",
+            "kind": "结算选择",
+            "title": "配送时段",
+            "detail": "选择后只更新结算摘要。"
+          },
+          "fields": [
+            {
+              "id": "delivery-window",
+              "label": "配送时段",
+              "type": "select",
+              "placeholder": "选择时段",
+              "options": [
+                {
+                  "value": "evening",
+                  "label": "明天 18:00–20:00"
+                },
+                {
+                  "value": "night",
+                  "label": "明天 20:00–22:00"
+                }
+              ]
+            }
+          ],
+          "action": {
+            "kind": "button",
+            "label": "确认配送时段",
+            "processingLabel": "保存中…",
+            "successLabel": "已确认",
+            "retryLabel": "重新确认",
+            "icon": "check"
+          },
+          "notificationMode": "shared-message-host",
+          "outcome": "success",
+          "durationMs": 760,
+          "feedback": {
+            "idle": "选择一个配送时段。",
+            "processing": "确认中，当前选择保留。",
+            "success": "配送时段已确认。",
+            "failure": "确认失败，当前选择保留。"
+          },
+          "result": "结果：已选择明天 18:00–20:00",
+          "resetLabel": "重新演示",
+          "showSurfaceReset": false,
+          "surfaceActionLayout": "inline-end"
+        }
+      ],
+      "id": "select-behavior-scenarios",
+      "role": "behavior-scenarios"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "usage-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "usageLayout": "side-by-side",
+      "showUsageSummaries": false,
+      "flattenUsagePreviews": true,
+      "eyebrow": "选择器 Select · 使用判断",
+      "title": "选择器 Select什么时候用？",
+      "description": "每个判断配一张小案例，不堆叠重复说明。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "select-usage-1",
+          "sourceScenarioId": "select-usage-1",
+          "judgment": "use",
+          "title": "选择配送时段",
+          "summary": "配送时段只有几项固定答案，用户可以打开列表并选中一个值。",
+          "preview": {
+            "kind": "select",
+            "eyebrow": "结算页",
+            "title": "配送时段",
+            "detail": "固定的几个时段收在列表里。",
+            "options": [
+              {
+                "id": "evening",
+                "label": "明天 18:00–20:00"
+              },
+              {
+                "id": "night",
+                "label": "明天 20:00–22:00"
+              }
+            ],
+            "initialValue": "",
+            "selectResult": "选中的配送时段回到当前字段。"
+          }
+        },
+        {
+          "id": "select-usage-2",
+          "sourceScenarioId": "select-usage-2",
+          "judgment": "avoid",
+          "title": "填写订单备注时用 Input",
+          "summary": "如果答案数量不固定或需要用户输入新值，应换成 Input。",
+          "preview": {
+            "kind": "input",
+            "eyebrow": "结算页",
+            "title": "订单备注",
+            "detail": "需要输入新内容时，不要伪装成固定候选。",
+            "inputType": "text",
+            "inputValue": "放门口",
+            "inputPlaceholder": "输入备注"
+          }
+        }
+      ],
+      "id": "select-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

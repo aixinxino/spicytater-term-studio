@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 3,
+  "slug": "input",
+  "subject": {
+    "title": "输入框 Input",
+    "englishName": "Input",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "variants",
+    "behavior-scenarios",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "input-anatomy",
+    "input-variants",
+    "input-behavior-scenarios",
+    "input-usage-scenarios"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "input-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "parcel-locker",
+        "label": "取件码",
+        "placeholder": "例如 A12B34"
+      },
+      "parts": [
+        {
+          "key": "page-title",
+          "dataAnatomyPart": "page-title",
+          "number": 1,
+          "title": "页面标题",
+          "english": "page title",
+          "description": "告诉用户这一格要填写什么，让输入内容和当前任务对应起来。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"page-title\"]"
+        },
+        {
+          "key": "pickup-code",
+          "dataAnatomyPart": "pickup-code",
+          "number": 2,
+          "title": "输入字段",
+          "english": "input",
+          "description": "接收用户输入的取件码，并保留它供校验和查询使用。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"pickup-code\"]"
+        },
+        {
+          "key": "query-button",
+          "dataAnatomyPart": "query-button",
+          "number": 3,
+          "title": "查询动作",
+          "english": "button",
+          "description": "在内容满足要求后发起查询，不代替输入字段本身。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"query-button\"]"
+        },
+        {
+          "key": "package-result",
+          "dataAnatomyPart": "package-result",
+          "number": 4,
+          "title": "结果区域",
+          "english": "result",
+          "description": "显示查询是否找到包裹，让用户知道下一步该怎么做。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"package-result\"]"
+        },
+        {
+          "key": "pickup-help",
+          "dataAnatomyPart": "pickup-help",
+          "number": 5,
+          "title": "帮助说明",
+          "english": "help",
+          "description": "补充取件码来源和修正方法，减少用户反复猜测。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"pickup-help\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；组件展示本身不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "input-anatomy"
+    },
+    "variants": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "variants-grid",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": null,
+      "title": null,
+      "description": null,
+      "effectLogic": null,
+      "variants": [
+        {
+          "id": "input-variant-1",
+          "sourceScenarioId": "input-variant-1",
+          "eyebrow": "空值",
+          "title": "尚未输入",
+          "componentType": "Input",
+          "presentation": "control",
+          "visualStyle": "边框保持安静",
+          "semanticPurpose": "告诉用户要填写什么",
+          "componentStates": [
+            "空值"
+          ],
+          "usageNote": "适合：告诉用户要填写什么。",
+          "inputValue": "",
+          "placeholder": "输入取件码",
+          "interactive": true,
+          "required": true,
+          "emptyMessage": "请输入内容",
+          "invalid": true,
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "input"
+        },
+        {
+          "id": "input-variant-2",
+          "sourceScenarioId": "input-variant-2",
+          "eyebrow": "已填写",
+          "title": "已填写内容",
+          "componentType": "Input",
+          "presentation": "control",
+          "visualStyle": "值清晰可读",
+          "semanticPurpose": "保留用户当前输入",
+          "componentStates": [
+            "已填写"
+          ],
+          "usageNote": "适合：保留用户当前输入。",
+          "inputValue": "",
+          "placeholder": "点击填入 A12B34",
+          "interactive": true,
+          "autoFillOnFocus": true,
+          "autoFillValue": "A12B34",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "input"
+        },
+        {
+          "id": "input-variant-3",
+          "sourceScenarioId": "input-variant-3",
+          "eyebrow": "错误",
+          "title": "需要修正",
+          "componentType": "Input",
+          "presentation": "control",
+          "visualStyle": "危险反馈靠近字段",
+          "semanticPurpose": "说明如何修正而不是清空内容",
+          "componentStates": [
+            "错误"
+          ],
+          "usageNote": "适合：说明如何修正而不是清空内容。",
+          "inputValue": "A12B",
+          "placeholder": "输入 6 位取件码",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "tone": "danger",
+          "invalid": true,
+          "invalidMessage": "请输入 6 位取件码",
+          "interactive": true,
+          "validLength": 6,
+          "kind": "input"
+        }
+      ],
+      "id": "input-variants",
+      "role": "variants"
+    },
+    "behavior-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "behavior-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": null,
+      "title": null,
+      "description": null,
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留状态顺序和结果，不播放装饰性移动。"
+      },
+      "scenarios": [
+        {
+          "id": "input-action",
+          "sourceScenarioId": "input-behavior-input-action",
+          "eyebrow": null,
+          "title": "查询一件包裹",
+          "surfaceActionLayout": "inline-end",
+          "shell": {
+            "mode": "surface",
+            "kind": "取件页面",
+            "title": "快递柜输入",
+            "detail": "填写六位编码后查询，结果回到当前字段附近。"
+          },
+          "fields": [
+            {
+              "id": "pickup-code",
+              "label": "取件码",
+              "value": "A12B34",
+              "type": "text",
+              "placeholder": "输入 6 位编码",
+              "required": true
+            }
+          ],
+          "showFieldLabels": false,
+          "action": {
+            "kind": "button",
+            "label": "查询包裹",
+            "icon": "check"
+          },
+          "notificationMode": "shared-message-host",
+          "outcome": "success",
+          "durationMs": 680,
+          "feedback": {
+            "idle": "可以查询包裹。",
+            "processing": "正在处理输入，当前控件暂时锁定。",
+            "success": "输入框 Input的局部结果已经更新。",
+            "failure": "输入框 Input没有完成，当前内容保留，可以重试。"
+          },
+          "result": "结果：已找到 1 个包裹",
+          "resetLabel": "重新查询",
+          "showSurfaceReset": false
+        }
+      ],
+      "id": "input-behavior-scenarios",
+      "role": "behavior-scenarios"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "usage-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "usageLayout": "side-by-side",
+      "showUsageSummaries": false,
+      "flattenUsagePreviews": true,
+      "eyebrow": null,
+      "title": null,
+      "description": null,
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "input-usage-1",
+          "sourceScenarioId": "input-usage-1",
+          "judgment": "use",
+          "title": "用户需要输入取件码",
+          "summary": "取件码不是固定候选，用户需要把看到的内容填入当前字段。",
+          "preview": {
+            "kind": "input",
+            "title": "取件码",
+            "inputType": "text",
+            "inputValue": "A12B34",
+            "inputPlaceholder": "输入 6 位取件码"
+          }
+        },
+        {
+          "id": "input-usage-2",
+          "sourceScenarioId": "input-usage-2",
+          "judgment": "avoid",
+          "title": "固定候选不要让用户自由输入",
+          "summary": "如果答案只能从有限选项中选择，应使用 Select，而不是让用户自己拼写。",
+          "preview": {
+            "kind": "select",
+            "title": "取件方式",
+            "options": [
+              {
+                "id": "pickup",
+                "label": "到店取件"
+              },
+              {
+                "id": "delivery",
+                "label": "配送到家"
+              }
+            ],
+            "selectResult": "固定候选用 Select，用户只需选择，不必自由填写。"
+          }
+        }
+      ],
+      "id": "input-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

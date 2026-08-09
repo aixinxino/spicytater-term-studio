@@ -1,0 +1,450 @@
+{
+  "subject": {
+    "title": "HTML",
+    "englishName": "HTML",
+    "slug": "html",
+    "audience": "普通人"
+  },
+  "pageGoal": "看懂 HTML 如何用语义标签组织页面的标题、内容、链接和操作，让浏览器知道每块内容是什么。",
+  "catalogScene": "先把标题、导航、正文和按钮放进页面骨架，浏览器才知道怎么读。",
+  "catalogPreview": {
+    "schemaVersion": 2,
+    "templateKey": "html",
+    "sourceScenarioId": "html-catalog-preview",
+    "visibleLabels": [
+      "HTML",
+      "页面结构",
+      "页面结构已展开"
+    ],
+    "caption": "页面骨架用 header、main 和 button 分出层次。",
+    "behaviorContract": {
+      "schemaVersion": 2,
+      "sourceScenarioId": "html-catalog-preview",
+      "scene": "先把标题、导航、正文和按钮放进页面骨架，浏览器才知道怎么读。",
+      "promise": "点击“查看页面结构”后，旅行主页的 HTML 结构展开，能看到 header、main、h1 和 a 的层级。",
+      "visibleSubject": {
+        "id": "html-catalog-subject",
+        "kind": "term-catalog-card",
+        "label": "HTML"
+      },
+      "control": {
+        "id": "html-catalog-control",
+        "kind": "button",
+        "label": "查看页面结构",
+        "interactive": true,
+        "directTrigger": true,
+        "valueSemantic": {
+          "kind": "state",
+          "unit": ""
+        }
+      },
+      "initialValue": {
+        "value": "idle",
+        "semanticKind": "state",
+        "unit": "",
+        "visible": "结构待查看"
+      },
+      "userAction": {
+        "event": "activate:html-catalog-control",
+        "targetId": "html-catalog-control",
+        "description": "查看页面结构"
+      },
+      "processingState": {
+        "required": true,
+        "stateId": "processing",
+        "duplicateActivation": "blocked",
+        "disabledControlIds": [
+          "html-catalog-control"
+        ],
+        "visibleEvidence": "正在展开结构，页面内容和标签层级保持可见。"
+      },
+      "resultValue": {
+        "value": "success",
+        "semanticKind": "state",
+        "unit": "",
+        "visible": "页面结构已展开"
+      },
+      "resultMode": "subject-effect",
+      "visibleResult": {
+        "summary": "页面结构已展开",
+        "value": "页面结构已展开",
+        "valueRef": "resultValue.visible",
+        "effectRefs": [
+          "html-catalog-effect"
+        ]
+      },
+      "observableEffects": [
+        {
+          "id": "html-catalog-effect",
+          "targetId": "html-catalog-subject",
+          "property": "structure",
+          "from": "结构待查看",
+          "to": "页面结构已展开",
+          "visibleEvidence": "标签层级和附近说明同步展开。",
+          "persistence": "until-reset"
+        }
+      ],
+      "stateModel": {
+        "initial": "idle",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+        "transitions": [
+          {
+            "from": "idle",
+            "event": "activate:html-catalog-control",
+            "to": "processing"
+          },
+          {
+            "from": "processing",
+            "event": "local result",
+            "to": "success"
+          }
+        ]
+      },
+      "failureBehavior": {
+        "trigger": null,
+        "retainedValueRef": "initialValue.value",
+        "visibleEvidence": "目录小案例不展开失败流程。",
+        "recoveryAction": "重新进入目录预览。"
+      },
+      "resetBehavior": {
+        "trigger": "重新进入目录预览",
+        "resultState": "idle",
+        "cleanup": [
+          "清除当前值和结果反馈"
+        ]
+      },
+      "readOnly": false,
+      "notificationBehavior": null,
+      "accessibility": {
+        "name": "HTML目录预览",
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space"
+        ]
+      },
+      "preview": {
+        "title": "旅行主页",
+        "summary": "页面结构",
+        "description": "header 包住页头，main 承载内容，h1 说明主题，a 提供页面入口。",
+        "action": "查看页面结构",
+        "successAction": "收起页面结构",
+        "structure": [
+          {
+            "tag": "<header>",
+            "description": "页面头部"
+          },
+          {
+            "tag": "<h1>",
+            "description": "页面主题"
+          },
+          {
+            "tag": "<main>",
+            "description": "主要内容"
+          },
+          {
+            "tag": "<a>",
+            "description": "页面入口"
+          }
+        ]
+      }
+    }
+  },
+  "heroContract": {
+    "sourceScenarioId": "html-hero",
+    "subject": "旅行主页结构",
+    "mainScene": "旅行主页的页面结构",
+    "teachingPoint": "看懂 HTML 如何用语义标签组织页面的标题、内容、链接和操作，让浏览器知道每块内容是什么。",
+    "recognitionProof": {
+      "wholeObjectForm": "一个由页面区域、标题、正文和链接组成的网页骨架",
+      "structuralAnchors": [
+        "页面区域",
+        "语义内容节点"
+      ],
+      "partRelationships": [
+        "页面区域包住标题和正文，链接作为内容中的独立入口"
+      ],
+      "plausibleAlternativeReading": "也可能被误认为是只负责颜色和间距的 CSS"
+    },
+    "stateCount": 3,
+    "primaryChanges": [
+      "标题、段落和链接各有职责",
+      "正在读取页面结构",
+      "页面结构已经建立"
+    ],
+    "reentry": "共享图标按钮重新播放",
+    "reducedMotion": "直接停在最终结果。"
+  },
+  "sections": [
+    {
+      "id": "html-hero",
+      "role": "hero",
+      "title": "浏览器为什么知道这是一张页面？",
+      "headingPlan": {
+        "outerTitle": "页面结构从初始到最终结果",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "看懂 HTML 如何用语义标签组织页面的标题、内容、链接和操作，让浏览器知道每块内容是什么。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "旅行主页的页面结构里，HTML 提供页面的语义骨架，浏览器和辅助技术据此理解内容关系。"
+        },
+        {
+          "type": "bullet",
+          "text": "开始时：标题、段落和链接各有职责。"
+        },
+        {
+          "type": "bullet",
+          "text": "完成后：页面结构已经建立，结果留在当前场景。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "浏览器为什么知道这是一张页面？只展示旅行主页的页面结构中的一个清楚例子。",
+      "demoKind": "narrative",
+      "visibleCopy": {
+        "labels": [
+          "HTML",
+          "页面结构"
+        ],
+        "states": [
+          "初始",
+          "处理中",
+          "完成"
+        ],
+        "feedback": [
+          "先看页面由哪些语义区域组成。",
+          "浏览器可以按语义读取页面。"
+        ]
+      },
+      "effectLogic": {
+        "playback": "hero-autoplay-on-visible",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+        "primaryChanges": [
+          "标题、段落和链接各有职责",
+          "正在读取页面结构",
+          "页面结构已经建立"
+        ],
+        "completion": "hold-final",
+        "reentry": "shared-icon-replay",
+        "reducedMotion": "直接保留最终可见结果，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "html-confusion",
+      "role": "confusion",
+      "title": "HTML和样式 CSS，什么时候不能互换？",
+      "headingPlan": {
+        "outerTitle": "HTML与相邻控件的职责分界",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "HTML负责表达页面结构和内容语义；CSS负责外观，Markdown负责文档源文本，三者的职责不能因为结果相似而互换。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "[[网页结构 HTML|html]] ≠ [[样式 CSS|css]]：页面标题、内容区域、链接入口或结构关系先用 HTML 表达；CSS负责外观，Markdown更适合文档源文本。"
+        },
+        {
+          "type": "bullet",
+          "text": "如果只是调整颜色、间距或排版，不要把 CSS 问题写成 HTML 结构改动。"
+        },
+        {
+          "type": "bullet",
+          "text": "如果需要文档标题层级和可读源文本，可用 Markdown，再由渲染器生成页面内容。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "HTML和样式 CSS，什么时候不能互换？只展示旅行主页的页面结构中的一个清楚例子。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "HTML",
+          "样式 CSS",
+          "Markdown Markdown"
+        ],
+        "states": [],
+        "feedback": [
+          "先判断职责，再选择组件"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "html-anatomy",
+      "role": "anatomy",
+      "title": "HTML由哪些真实部分组成？",
+      "headingPlan": {
+        "outerTitle": "HTML在真实 DOM 中的组成",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "HTML的组成应该能在真实 DOM 中找到对应目标，说明、控件、值和反馈各自有清楚职责。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "看旅行主页的页面结构里的真实界面：每个标注都对应一个页面部件，不用图片坐标猜位置。"
+        },
+        {
+          "type": "bullet",
+          "text": "结构预览保持只读；这里重点看HTML的页面头部和其他部件如何组成当前界面。"
+        },
+        {
+          "type": "bullet",
+          "text": "点击编号或说明行可以定位对应部件；结构预览本身保持静态。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "HTML由哪些真实部分组成？只展示旅行主页的页面结构中的一个清楚例子。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "页面头部",
+          "主要内容",
+          "语义标题",
+          "说明段落",
+          "页面入口"
+        ],
+        "states": [
+          "静态结构",
+          "定位部件"
+        ],
+        "feedback": [
+          "标注跟随真实 DOM"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      }
+    },
+    {
+      "id": "html-usage-scenarios",
+      "role": "usage-scenarios",
+      "title": "HTML什么时候用、什么时候不用？",
+      "headingPlan": {
+        "outerTitle": "用两个小案例判断是否适合",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "需要表达页面的语义结构和内容层级时用 HTML；不要用 HTML 标签名代替样式规则或业务逻辑。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "HTML什么时候用、什么时候不用？先看任务边界，再看组件外观。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候用：用标题、主内容、列表和链接让浏览器、读屏器和用户都知道内容关系。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候不用：颜色、间距和响应式布局应交给 CSS，提交或校验逻辑应交给交互代码。"
+        },
+        {
+          "type": "paragraph",
+          "text": "怎么判断：先看用户要完成的任务和内容关系，再选择职责准确的组件。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "HTML什么时候用、什么时候不用？只展示两个短案例，每个判断都配一个可读的小预览。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [],
+        "states": [],
+        "feedback": [
+          "每个判断配一个小案例"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "html-agent-brief",
+      "role": "agent-brief",
+      "title": "怎样把HTML需求交给 Agent？",
+      "headingPlan": {
+        "outerTitle": "HTML实现时必须说清的边界",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "给 Agent 说清楚语义结构、真实 DOM 目标和页面入口，就能生成可验证的 HTML。",
+      "body": [
+        {
+          "type": "quote",
+          "text": "请使用语义 HTML 元素实现旅行主页的页面结构：用 header 表示页头，用 main 表示主要内容，用标题和段落表达层级，用 a 提供页面入口。保留真实 DOM 结构和可访问名称；不要用 div 堆出没有语义的页面，也不要用 iframe、手写颜色或 CSS 去替代结构。",
+          "attrs": {
+            "variant": "agent-prompt"
+          }
+        }
+      ],
+      "callout": null,
+      "demoPurpose": null,
+      "demoKind": "none",
+      "visibleCopy": null,
+      "effectLogic": null
+    }
+  ],
+  "agentRequest": "请使用语义 HTML 元素实现旅行主页的页面结构：用 header 表示页头，用 main 表示主要内容，用标题和段落表达层级，用 a 提供页面入口。保留真实 DOM 结构和可访问名称；不要用 div 堆出没有语义的页面，也不要用 iframe、手写颜色或 CSS 去替代结构。",
+  "acceptance": [
+    "HTML的基础节点和可选节点按真实能力生成。",
+    "Hero 使用共享 Vue 组件并保留最终结果。",
+    "Anatomy 的标注来自真实 DOM，扩展节点不混入无关业务流程。",
+    "响应式宽度下没有空白占位或横向裁切。"
+  ],
+  "questions": [
+    {
+      "question": "HTML最主要解决什么问题？",
+      "options": [
+        "看懂 HTML 如何用语义标签组织页面的标题、内容、链接和操作，让浏览器知道每块内容是什么。",
+        "只改变颜色，不保存任何事实",
+        "替代所有其他页面结构"
+      ],
+      "answer": "看懂 HTML 如何用语义标签组织页面的标题、内容、链接和操作，让浏览器知道每块内容是什么。",
+      "explanation": "HTML 用语义标签表达页面的结构和内容关系。"
+    },
+    {
+      "question": "哪个做法更符合 HTML 的职责？",
+      "options": [
+        "用 header、main、h1、p、a 表达页面结构和内容关系",
+        "用 CSS 改变颜色和间距",
+        "把整张页面塞进 iframe"
+      ],
+      "answer": "用 header、main、h1、p、a 表达页面结构和内容关系",
+      "explanation": "HTML 的核心是语义结构，不是外观或外部页面容器。"
+    },
+    {
+      "question": "页面入口应该怎样表达？",
+      "options": [
+        "用 a 提供可识别的链接入口",
+        "把整段文字都写成可点击",
+        "只用颜色暗示它可以点击"
+      ],
+      "answer": "用 a 提供可识别的链接入口",
+      "explanation": "链接需要明确的目标和语义，不能只依赖颜色或整段文字的点击范围。"
+    }
+  ],
+  "takeaway": null,
+  "groupDecisions": {
+    "variants": {
+      "applicable": false,
+      "reason": "HTML 是页面语义结构语言，不存在本词条要比较的组件级呈现变体。"
+    },
+    "usageScenarios": {
+      "applicable": true,
+      "reason": "本词条存在明确的适用与不适用边界，已配置两个短案例和可见预览。"
+    }
+  }
+}

@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 3,
+  "slug": "descriptions",
+  "subject": {
+    "title": "描述列表 Descriptions",
+    "englishName": "Descriptions",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "variants",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "descriptions-anatomy",
+    "descriptions-variants"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "descriptions-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "descriptions-layout",
+        "label": "配送单详情",
+        "placeholder": "点击说明查看真实部件"
+      },
+      "parts": [
+        {
+          "key": "context",
+          "dataAnatomyPart": "context",
+          "number": 1,
+          "title": "对象上下文",
+          "english": "context",
+          "description": "上下文告诉用户这组字段共同描述哪一个配送单。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"context\"]"
+        },
+        {
+          "key": "group",
+          "dataAnatomyPart": "group",
+          "number": 2,
+          "title": "字段组",
+          "english": "group",
+          "description": "字段组把标签和值放在同一个可读关系里。",
+          "placement": "left",
+          "targetSelector": "[data-anatomy-part=\"group\"]"
+        },
+        {
+          "key": "label",
+          "dataAnatomyPart": "label",
+          "number": 3,
+          "title": "字段标签",
+          "english": "label",
+          "description": "标签说明右侧或下方的值属于什么字段。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"label\"]"
+        },
+        {
+          "key": "value",
+          "dataAnatomyPart": "value",
+          "number": 4,
+          "title": "字段值",
+          "english": "value",
+          "description": "值提供当前配送单的具体信息，不能脱离标签单独猜测。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"value\"]"
+        },
+        {
+          "key": "divider",
+          "dataAnatomyPart": "divider",
+          "number": 5,
+          "title": "分隔关系",
+          "english": "divider",
+          "description": "分隔线帮助用户区分相邻字段，但不替代标签语义。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"divider\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；结构展示本身不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "descriptions-anatomy"
+    },
+    "variants": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "variants-grid",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "Descriptions · 组件级变体",
+      "title": "描述列表的字段关系怎样排列？",
+      "description": "只看标签和值的排列方式，不带入编辑或提交流程。",
+      "effectLogic": null,
+      "variants": [
+        {
+          "id": "descriptions-variant-1",
+          "sourceScenarioId": "descriptions-variant-1",
+          "eyebrow": "横向阅读",
+          "title": "横向",
+          "componentType": "Descriptions",
+          "presentation": "horizontal",
+          "visualStyle": "标签和值并排",
+          "semanticPurpose": "桌面宽度快速扫读字段",
+          "componentStates": [
+            "字段并排"
+          ],
+          "usageNote": "适合：字段短、容器宽度充足。",
+          "items": [
+            {
+              "label": "收件人",
+              "value": "阿宁"
+            },
+            {
+              "label": "配送方式",
+              "value": "顺丰 · 标准件"
+            }
+          ],
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "descriptions"
+        },
+        {
+          "id": "descriptions-variant-2",
+          "sourceScenarioId": "descriptions-variant-2",
+          "eyebrow": "纵向阅读",
+          "title": "纵向",
+          "componentType": "Descriptions",
+          "presentation": "vertical",
+          "visualStyle": "标签和值上下排列",
+          "semanticPurpose": "窄屏保持字段对应",
+          "componentStates": [
+            "字段堆叠"
+          ],
+          "usageNote": "适合：屏幕窄或字段值较长。",
+          "items": [
+            {
+              "label": "配送方式",
+              "value": "顺丰 · 标准件"
+            },
+            {
+              "label": "送达时间",
+              "value": "今天 18:30 前"
+            }
+          ],
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "descriptions"
+        },
+        {
+          "id": "descriptions-variant-3",
+          "sourceScenarioId": "descriptions-variant-3",
+          "eyebrow": "紧凑密度",
+          "title": "紧凑",
+          "componentType": "Descriptions",
+          "presentation": "compact",
+          "visualStyle": "更少留白",
+          "semanticPurpose": "侧栏或摘要区域节省空间",
+          "componentStates": [
+            "密度收紧"
+          ],
+          "usageNote": "适合：信息密度高但仍需可读。",
+          "items": [
+            {
+              "label": "当前状态",
+              "value": "待收货"
+            },
+            {
+              "label": "件数",
+              "value": "1 件"
+            }
+          ],
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "descriptions"
+        }
+      ],
+      "id": "descriptions-variants",
+      "role": "variants"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "usage-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "描述列表 Descriptions · 使用判断",
+      "title": "描述列表 Descriptions什么时候用、什么时候不用？",
+      "description": "每个判断配一张小案例，不堆叠重复说明。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "descriptions-usage-1",
+          "sourceScenarioId": "descriptions-usage-1",
+          "judgment": "use",
+          "title": "展示个人资料摘要",
+          "summary": "标签和值成组排列，用户能快速读完一个对象的关键信息。",
+          "preview": {
+            "kind": "list",
+            "title": "展示个人资料摘要",
+            "detail": "标签和值成组排列，用户能快速读完一个对象的关键信息。",
+            "rows": [
+              [
+                "对象",
+                "个人资料"
+              ],
+              [
+                "阅读方式",
+                "标签 → 值"
+              ]
+            ],
+            "items": [
+              {
+                "label": "创建人",
+                "detail": "oil-oil"
+              },
+              {
+                "label": "状态",
+                "detail": "进行中"
+              },
+              {
+                "label": "更新时间",
+                "detail": "今天 14:32"
+              }
+            ]
+          }
+        },
+        {
+          "id": "descriptions-usage-2",
+          "sourceScenarioId": "descriptions-usage-2",
+          "judgment": "avoid",
+          "title": "多条记录改用表格",
+          "summary": "当每一行代表一个对象并且需要比较字段时，不要把所有记录塞进一张描述列表。",
+          "preview": {
+            "kind": "list",
+            "title": "多条记录改用表格",
+            "detail": "当每一行代表一个对象并且需要比较字段时，不要把所有记录塞进一张描述列表。",
+            "rows": [
+              [
+                "记录数",
+                "多条"
+              ],
+              [
+                "更合适",
+                "Table"
+              ]
+            ],
+            "items": [
+              {
+                "label": "记录数量",
+                "detail": "多条订单"
+              },
+              {
+                "label": "主要任务",
+                "detail": "字段比较"
+              },
+              {
+                "label": "更合适",
+                "detail": "Table"
+              }
+            ]
+          }
+        }
+      ],
+      "id": "descriptions-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

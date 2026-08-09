@@ -1,0 +1,149 @@
+{
+  "status": "approved",
+  "version": "4.0.0",
+  "subject": {
+    "slug": "statistic",
+    "title": "统计数据 Statistic"
+  },
+  "contentAuthority": "content-spec.json",
+  "layoutPrinciple": "布局示例只保留一个代表性学习指标，让标签、主数值、单位、趋势和辅助说明成为可观察的阅读关系。",
+  "sharedCanvas": {
+    "width": "full",
+    "maxWidth": "1200px",
+    "sidePadding": "clamp(16px, 4vw, 48px)",
+    "background": "surface"
+  },
+  "tokens": {
+    "radiusCard": 16,
+    "radiusControl": 10,
+    "gapSection": 40,
+    "gapCard": 16,
+    "actionColor": "var(--ui-action)",
+    "mutedSurface": "var(--ui-surface-muted)"
+  },
+  "typography": {
+    "titleWeight": 700,
+    "sectionWeight": 700,
+    "bodyWeight": 400,
+    "labelWeight": 600,
+    "allowedWeights": [
+      400,
+      500,
+      600,
+      700
+    ]
+  },
+  "responsive": {
+    "breakpoints": [
+      1440,
+      720,
+      390,
+      320
+    ],
+    "rule": "桌面让标签、主数值、单位和趋势形成清楚层级；720px 以下逐步堆叠；390px 和 320px 下主数值自然缩放、趋势换行但不产生整页横向滚动。"
+  },
+  "roleModel": {
+    "required": [
+      "hero",
+      "confusion",
+      "anatomy",
+      "agent-brief"
+    ],
+    "optional": [
+      "variants",
+      "behavior-scenarios",
+      "usage-scenarios"
+    ],
+    "agentLast": true
+  },
+  "changingTextContract": {
+    "rule": "同步反馈只在当前指标区域更新，不重复生成空提示，也不改变主数值的单位和趋势语义。"
+  },
+  "sectionMapping": [
+    {
+      "role": "hero",
+      "template": "hero-autoplay",
+      "title": "Statistic 为什么要突出一个主数值？"
+    },
+    {
+      "role": "confusion",
+      "template": "confusion",
+      "title": "Statistic 和描述列表、表格，什么时候不能互换？"
+    },
+    {
+      "role": "anatomy",
+      "template": "component-anatomy",
+      "title": "Statistic 由哪些真实部分组成？"
+    },
+    {
+      "role": "variants",
+      "template": "variants",
+      "title": "Statistic 有哪些组件级变体？"
+    },
+    {
+      "role": "behavior-scenarios",
+      "template": "behavior-scenarios",
+      "title": "Statistic 放进真实场景后怎样回应？"
+    },
+    {
+      "role": "usage-scenarios",
+      "template": "usage-scenarios",
+      "title": "统计数据 Statistic什么时候用、什么时候不用？"
+    },
+    {
+      "role": "agent-brief",
+      "template": "agent-quote",
+      "title": "怎样把 Statistic 需求交给 Agent？"
+    }
+  ],
+  "sections": [
+    {
+      "role": "hero",
+      "id": "statistic-hero",
+      "layout": "single-subject-card"
+    },
+    {
+      "role": "confusion",
+      "id": "statistic-confusion",
+      "layout": "content"
+    },
+    {
+      "role": "anatomy",
+      "id": "statistic-anatomy",
+      "layout": "centered-anatomy"
+    },
+    {
+      "role": "variants",
+      "id": "statistic-variants",
+      "layout": "variants-grid"
+    },
+    {
+      "role": "behavior-scenarios",
+      "id": "statistic-behavior-scenarios",
+      "layout": "behavior-cards"
+    },
+    {
+      "role": "usage-scenarios",
+      "id": "statistic-usage-scenarios",
+      "layout": "comparison-grid-natural"
+    },
+    {
+      "role": "agent-brief",
+      "id": "statistic-agent-brief",
+      "layout": "quote-last"
+    }
+  ],
+  "catalogPreviewLayout": {
+    "template": "statistic",
+    "rows": 1,
+    "representativeOnly": true,
+    "centered": true,
+    "maxWidth": "348px",
+    "visualGrammar": {
+      "kind": "metric",
+      "model": "single-metric",
+      "visibleItems": 1
+    },
+    "caption": "学习概览的关键指标"
+  }
+}

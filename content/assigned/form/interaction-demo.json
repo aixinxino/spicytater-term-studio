@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 3,
+  "slug": "form",
+  "subject": {
+    "title": "表单 Form",
+    "englishName": "Form",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "behavior-scenarios",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "form-anatomy",
+    "form-behavior-scenarios",
+    "form-usage-scenarios"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "form-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "form-control",
+        "variant": "form",
+        "label": "预订信息",
+        "placeholder": "输入内容"
+      },
+      "parts": [
+        {
+          "key": "label",
+          "dataAnatomyPart": "label",
+          "number": 1,
+          "title": "字段标签",
+          "english": "label",
+          "description": "说明用户需要填写的内容，让每个输入项在表单里有明确语义。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"label\"]"
+        },
+        {
+          "key": "control",
+          "dataAnatomyPart": "control",
+          "number": 2,
+          "title": "真实控件",
+          "english": "control",
+          "description": "承接输入、选择等真实操作，并把用户填写的值交给表单校验。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"control\"]"
+        },
+        {
+          "key": "value",
+          "dataAnatomyPart": "value",
+          "number": 3,
+          "title": "当前值",
+          "english": "value",
+          "description": "保留用户已经填写或选择的内容，提交前仍能复查和修改。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"value\"]"
+        },
+        {
+          "key": "action",
+          "dataAnatomyPart": "action",
+          "number": 4,
+          "title": "局部动作",
+          "english": "action",
+          "description": "在必填内容通过校验后提交这一组字段，不替代字段本身的输入。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"action\"]"
+        },
+        {
+          "key": "feedback",
+          "dataAnatomyPart": "feedback",
+          "number": 5,
+          "title": "反馈结果",
+          "english": "feedback",
+          "description": "告诉用户提交是否完成，并在失败时保留内容和重试入口。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"feedback\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；组件展示本身不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "form-anatomy"
+    },
+    "behavior-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "behavior-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "表单 Form · 短交互",
+      "title": "表单 Form在真实场景中的局部反馈",
+    "description": "姓名和口味共同完成一次预订，提交时统一处理字段与结果。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留状态顺序和结果，不播放装饰性移动。"
+      },
+      "scenarios": [
+        {
+          "id": "form-action",
+          "sourceScenarioId": "form-behavior-form-action",
+          "eyebrow": "场景 1",
+          "title": "生日蛋糕预订表单完成后，局部结果怎样更新？",
+          "shell": {
+            "mode": "surface",
+            "kind": "表单 Form场景",
+            "title": "生日蛋糕预订表单",
+            "detail": "Form 负责把字段之间的验证关系、提交动作和结果放在一条任务轨道上。"
+          },
+          "fields": [
+            {
+              "id": "name",
+              "label": "取货人姓名",
+              "value": "",
+              "type": "text",
+              "placeholder": "例如：小林",
+              "required": true
+            },
+            {
+              "id": "flavor",
+              "label": "蛋糕口味",
+              "value": "",
+              "type": "select",
+              "placeholder": "选择口味",
+              "options": [
+                {
+                  "value": "strawberry",
+                  "label": "草莓奶油"
+                },
+                {
+                  "value": "chocolate",
+                  "label": "巧克力"
+                }
+              ],
+              "required": true
+            }
+          ],
+          "action": {
+            "kind": "button",
+            "label": "提交预订",
+            "icon": "check"
+          },
+        "notificationMode": "shared-message-host",
+        "surfaceActionLayout": "inline-end",
+        "showSurfaceReset": false,
+          "outcome": "success",
+          "durationMs": 680,
+          "feedback": {
+            "idle": "可以提交预订。",
+            "processing": "正在生日蛋糕预订表单，当前控件暂时锁定。",
+            "success": "表单 Form的局部结果已经更新。",
+            "failure": "表单 Form没有完成，当前内容保留，可以重试。"
+          },
+          "result": "结果：预订成功 · 周六 16:00 取蛋糕",
+          "resetLabel": "重新演示"
+        }
+      ],
+      "id": "form-behavior-scenarios",
+      "role": "behavior-scenarios"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+    "templateKey": "usage-scenarios",
+    "usageLayout": "side-by-side",
+    "showUsageSummaries": false,
+    "flattenUsagePreviews": true,
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "表单 Form · 使用判断",
+      "title": "表单 Form什么时候用？",
+  "description": "当多个字段需要一起校验和提交时使用，单个动作不额外引入表单。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "form-usage-1",
+          "sourceScenarioId": "form-usage-1",
+          "judgment": "use",
+          "title": "生日蛋糕预订",
+          "summary": "姓名和口味需要一起填写，再一次提交。",
+          "preview": {
+            "kind": "form",
+            "eyebrow": "预订表单",
+            "title": "取货信息",
+            "detail": "姓名和口味一起提交。",
+            "formFields": [
+              {
+                "id": "name",
+                "label": "取货人姓名",
+                "type": "text",
+                "placeholder": "例如：小林"
+              },
+              {
+                "id": "flavor",
+                "label": "蛋糕口味",
+                "type": "select",
+                "placeholder": "选择口味",
+                "options": [
+                  {
+                    "id": "strawberry",
+                    "label": "草莓奶油"
+                  },
+                  {
+                    "id": "chocolate",
+                    "label": "巧克力"
+                  }
+                ]
+              }
+            ],
+            "formSubmitLabel": "提交预订",
+            "formSubmittedLabel": "预订已提交",
+            "formResult": "姓名和口味已一起提交。"
+          }
+        },
+        {
+          "id": "form-usage-2",
+          "sourceScenarioId": "form-usage-2",
+          "judgment": "avoid",
+          "title": "只有一个动作时直接用 Button",
+          "summary": "如果页面只需要触发一个动作，不要为了一个按钮再包一层表单。",
+          "preview": {
+            "kind": "button",
+            "eyebrow": "单一动作",
+            "title": "直接触发一个动作",
+            "detail": "没有字段需要一起收集时，使用一个明确的 Button 就够了。",
+            "buttonLabel": "加入候选",
+            "buttonVariant": "primary",
+            "buttonResult": "动作已触发，不需要表单容器。"
+          }
+        }
+      ],
+      "id": "form-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

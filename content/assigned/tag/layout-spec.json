@@ -1,0 +1,151 @@
+{
+  "status": "approved",
+  "version": "4.0.0",
+  "subject": {
+    "slug": "tag",
+    "title": "标签"
+  },
+  "contentAuthority": "content-spec.json",
+  "layoutPrinciple": "布局示例只保留响应式布局入门这一篇代表性文章，让正文、标签组、单个标签和移除动作成为可观察的关系。",
+  "sharedCanvas": {
+    "width": "full",
+    "maxWidth": "1200px",
+    "sidePadding": "clamp(16px, 4vw, 48px)",
+    "background": "surface"
+  },
+  "tokens": {
+    "radiusCard": 12,
+    "radiusControl": 9,
+    "gapSection": 40,
+    "gapCard": 16,
+    "actionColor": "var(--ui-action)",
+    "mutedSurface": "var(--ui-surface-muted)"
+  },
+  "typography": {
+    "titleWeight": 700,
+    "sectionWeight": 700,
+    "bodyWeight": 400,
+    "labelWeight": 600,
+    "allowedWeights": [
+      400,
+      500,
+      600,
+      700
+    ]
+  },
+  "responsive": {
+    "breakpoints": [
+      1440,
+      720,
+      390,
+      320
+    ],
+    "rule": "桌面保持文章内容、标签组和筛选语义的紧邻关系；390px 与 320px 允许标签换行，但不能让整页横向滚动，也不能把标签挤成难以阅读的缩写。"
+  },
+  "roleModel": {
+    "required": [
+      "hero",
+      "confusion",
+      "anatomy",
+      "agent-brief"
+    ],
+    "optional": [
+      "variants",
+      "behavior-scenarios",
+      "usage-scenarios"
+    ],
+    "agentLast": true
+  },
+  "changingTextContract": {
+    "rule": "文章标题、标签文字、按钮文案和结果提示只在文章筛选这一局部场景内同步更新。"
+  },
+  "sectionMapping": [
+    {
+      "role": "hero",
+      "template": "hero-autoplay",
+      "title": "为什么文章需要标签？"
+    },
+    {
+      "role": "confusion",
+      "template": "confusion",
+      "title": "标签和徽章、卡片，什么时候不能互换？"
+    },
+    {
+      "role": "anatomy",
+      "template": "component-anatomy",
+      "title": "标签由哪些真实部分组成？"
+    },
+    {
+      "role": "variants",
+      "template": "variants-grid",
+      "title": "标签的分类和可移除差异"
+    },
+    {
+      "role": "usage-scenarios",
+      "template": "usage-scenarios",
+      "title": "标签 Tag什么时候用、什么时候不用？"
+    },
+    {
+      "role": "agent-brief",
+      "template": "agent-quote",
+      "title": "怎样把标签需求交给 Agent？"
+    }
+  ],
+  "sections": [
+    {
+      "role": "hero",
+      "id": "tag-hero",
+      "layout": "single-subject-card"
+    },
+    {
+      "role": "confusion",
+      "id": "tag-confusion",
+      "layout": "content"
+    },
+    {
+      "role": "anatomy",
+      "id": "tag-anatomy",
+      "layout": "centered-anatomy"
+    },
+    {
+      "role": "variants",
+      "id": "tag-variants",
+      "layout": "comparison-grid-natural"
+    },
+    {
+      "role": "usage-scenarios",
+      "id": "tag-usage-scenarios",
+      "layout": "comparison-grid-natural"
+    },
+    {
+      "role": "agent-brief",
+      "id": "tag-agent-brief",
+      "layout": "quote-last"
+    }
+  ],
+  "catalogPreviewLayout": {
+    "template": "tag",
+    "rows": 1,
+    "representativeOnly": true,
+    "centered": true,
+    "maxWidth": "348px",
+    "caption": "文章内容旁的分类标签和筛选线索",
+    "comparisonZoneMatrix": {
+      "groupId": "tag-catalog-single-subject",
+      "cardIds": [
+        "tag-catalog-subject"
+      ],
+      "tracks": [
+        {
+          "id": "tag-catalog-subject-track",
+          "semanticRole": "primary-subject",
+          "targets": {
+            "tag-catalog-subject": "tag-catalog-layout"
+          },
+          "alignment": "stretch-to-natural-row"
+        }
+      ],
+      "nonHomologousPolicy": "use-noncomparative-layout"
+    }
+  }
+}

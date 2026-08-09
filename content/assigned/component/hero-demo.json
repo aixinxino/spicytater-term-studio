@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 2,
+  "nodeId": "component-hero-demo",
+  "renderMode": "configured-demo",
+  "engineKey": "configured-demo",
+  "templateKey": "concept-hero",
+  "playbackMode": "hero-autoplay",
+  "hideArticleBody": true,
+  "canvasLayout": "subject-fill",
+  "eyebrow": "Component · 以 ProfileCard 为例",
+  "title": "为什么一块界面可以反复使用？",
+  "heroStoryboard": "进入同一组件在两个页面的复用场景后，先显示个人中心和评论区都使用 ProfileCard，再进入组件同步资料，最后让两个实例同时显示新昵称。",
+  "conceptHero": {
+    "kind": "status",
+    "subjectLabel": "Component：两个页面中的 ProfileCard",
+    "sceneLabel": "Component · ProfileCard 贯穿案例",
+    "title": "为什么一块界面可以反复使用？",
+    "description": "这里用 ProfileCard 作为具体案例，Component 把结构、外观和交互封装成可复用单元。",
+    "controlLabel": "共享资料",
+    "idleValue": "个人中心和评论区共用同一组件",
+    "processingValue": "组件正在同步两个实例",
+    "successValue": "两个实例已同步",
+    "resultIdle": "两个页面共享同一份 ProfileCard 定义。",
+    "resultProcessing": "一次更新只经过组件自己的边界。",
+    "resultSuccess": "两个实例一起更新，页面其他内容保持不变。",
+    "action": "更新资料",
+    "processingAction": "同步中…",
+    "successAction": "已同步",
+    "sceneType": "component-card",
+    "sourceScenarioId": "component-hero",
+    "autoplay": true
+  }
+}

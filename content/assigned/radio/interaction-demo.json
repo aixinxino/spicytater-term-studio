@@ -1,0 +1,410 @@
+{
+  "schemaVersion": 3,
+  "slug": "radio",
+  "subject": {
+    "title": "单选框 Radio",
+    "englishName": "Radio",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "variants",
+    "behavior-scenarios",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "radio-anatomy",
+    "radio-variants",
+    "radio-behavior-scenarios",
+    "radio-usage-scenarios"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "radio-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "radio",
+        "label": "配送方式",
+        "placeholder": "选择配送方式"
+      },
+      "parts": [
+        {
+          "key": "group",
+          "dataAnatomyPart": "group",
+          "number": 1,
+          "title": "Radio 组",
+          "english": "fieldset",
+          "description": "标题把多个答案归到同一个问题下。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=group]"
+        },
+        {
+          "key": "control",
+          "dataAnatomyPart": "control",
+          "number": 2,
+          "title": "真实控件",
+          "english": "input[type=radio]",
+          "description": "同一 name 下的真实 input 维护互斥关系。",
+          "placement": "left",
+          "targetSelector": "[data-anatomy-part=control]"
+        },
+        {
+          "key": "label",
+          "dataAnatomyPart": "label",
+          "number": 3,
+          "title": "选项文字",
+          "english": "label",
+          "description": "选项文字和控件属于同一个选择路径，标签关系保持清楚。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=label]"
+        },
+        {
+          "key": "indicator",
+          "dataAnatomyPart": "indicator",
+          "number": 4,
+          "title": "唯一 checked",
+          "english": "checked indicator",
+          "description": "圆点和 checked 一起表达当前唯一答案。",
+          "placement": "left",
+          "targetSelector": "[data-anatomy-part=indicator]"
+        },
+        {
+          "key": "feedback",
+          "dataAnatomyPart": "feedback",
+          "number": 5,
+          "title": "组级结果",
+          "english": "group feedback",
+          "description": "当前选择在组附近统一说明。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=feedback]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "mode": "static-read-only",
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和右侧结构说明可以点击；Radio 选项本身不改变 checked。",
+        "keyboardPin": [
+          "编号和右侧结构说明"
+        ],
+        "hoverExitRestore": "标注悬停退出后恢复当前 pinned 部位。",
+        "reducedMotion": "保持静态布局。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "编号与真实 DOM 部位对应",
+          "右侧说明定位当前结构"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "radio-anatomy"
+    },
+    "behavior-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "behavior-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "单选 Radio · 改选并确认",
+      "title": "用户改选配送方式后，局部结果怎样跟着变？",
+      "description": "只演示结算页改选配送方式后的局部确认，不展开完整订单流程。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留当前选择，不播放装饰性移动。"
+      },
+      "scenarios": [
+        {
+          "id": "radio-delivery-choice",
+          "sourceScenarioId": "radio-behavior-delivery-choice",
+          "eyebrow": "结算页局部操作",
+          "title": "确认配送方式",
+          "helper": "选择一种方式并确认。",
+          "showShellHeader": false,
+          "shell": {
+            "mode": "surface",
+            "kind": "结算选择",
+            "title": "配送方式",
+            "detail": "改选后只更新当前选择。"
+          },
+          "choiceControl": {
+            "type": "radio",
+            "name": "radio-delivery-choice",
+            "legend": "配送方式",
+            "initialChecked": "delivery",
+            "localResult": "已选：{selectedLabel}",
+            "keyboard": "Tab 进入组后，用方向键移动答案。",
+            "options": [
+              {
+                "id": "store",
+                "label": "到店取餐",
+                "detail": "准备好后到门店领取"
+              },
+              {
+                "id": "delivery",
+                "label": "配送到家",
+                "detail": "预计明天送达"
+              },
+              {
+                "id": "scheduled",
+                "label": "预约配送",
+                "detail": "选择指定日期和时段"
+              }
+            ]
+          },
+          "value": {
+            "title": "当前选择会留在组旁边",
+            "detail": "改选时旧答案取消 checked，新答案成为唯一 checked。"
+          },
+          "action": {
+            "kind": "button",
+            "label": "确认配送方式",
+            "processingLabel": "确认中",
+            "successLabel": "配送方式已确认",
+            "durationMs": 700,
+            "requiredPattern": "choice"
+          },
+          "feedback": {
+            "idle": "改选后确认当前配送方式。",
+            "processing": "正在确认当前配送方式。",
+            "success": "配送方式已确认，结果保留在当前组旁边。",
+            "failure": "确认未完成，请重新尝试。"
+          },
+          "resetLabel": "重新演示",
+          "showSurfaceReset": false,
+          "surfaceActionLayout": "inline-end",
+          "states": {
+            "idle": {
+              "badge": "待确认",
+              "tone": "info"
+            },
+            "processing": {
+              "badge": "确认中",
+              "tone": "info"
+            },
+            "success": {
+              "badge": "已确认",
+              "tone": "success"
+            }
+          },
+          "notificationMode": "shared-message-host"
+        }
+      ],
+      "id": "radio-behavior-scenarios",
+      "role": "behavior-scenarios"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "usage-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "usageLayout": "side-by-side",
+      "showUsageSummaries": false,
+      "flattenUsagePreviews": true,
+      "eyebrow": "单选 Radio · 使用判断",
+      "title": "什么时候用 Radio，什么时候换成别的控件？",
+      "description": "每个判断配一个小案例，不重复堆叠说明列表。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留案例内容。"
+      },
+      "usageItems": [
+        {
+          "id": "radio-use-mutually-exclusive",
+          "sourceScenarioId": "radio-use-mutually-exclusive",
+          "judgment": "use",
+          "title": "配送方式只有 3 项，适合用 Radio",
+          "summary": "选项少且只能选一项时，Radio 可以让用户直接比较。",
+          "preview": {
+            "kind": "radio",
+            "eyebrow": "结算页",
+            "title": "选择配送方式",
+            "detail": "3 种方式只能选 1 项。",
+            "radioName": "radio-usage-delivery",
+            "initialValue": "delivery",
+            "options": [
+              {
+                "id": "store",
+                "label": "到店取餐",
+                "detail": "门店领取"
+              },
+              {
+                "id": "delivery",
+                "label": "配送到家",
+                "detail": "明天送达"
+              },
+              {
+                "id": "scheduled",
+                "label": "预约配送",
+                "detail": "指定时段"
+              }
+            ]
+          }
+        },
+        {
+          "id": "radio-avoid-many-options",
+          "sourceScenarioId": "radio-avoid-many-options",
+          "judgment": "avoid",
+          "title": "城市超过 10 项，改用 Select",
+          "summary": "候选较多时收起列表并滚动选择，不要把 Radio 逐项平铺。",
+          "preview": {
+            "kind": "select",
+            "eyebrow": "购票页",
+            "title": "选择出发城市",
+            "detail": "候选多时收起列表，在列表内滚动选择。",
+            "initialValue": "",
+            "options": [
+              {
+                "id": "shanghai",
+                "label": "上海"
+              },
+              {
+                "id": "beijing",
+                "label": "北京"
+              },
+              {
+                "id": "guangzhou",
+                "label": "广州"
+              },
+              {
+                "id": "shenzhen",
+                "label": "深圳"
+              },
+              {
+                "id": "hangzhou",
+                "label": "杭州"
+              },
+              {
+                "id": "chengdu",
+                "label": "成都"
+              },
+              {
+                "id": "wuhan",
+                "label": "武汉"
+              },
+              {
+                "id": "xian",
+                "label": "西安"
+              },
+              {
+                "id": "nanjing",
+                "label": "南京"
+              },
+              {
+                "id": "chongqing",
+                "label": "重庆"
+              },
+              {
+                "id": "xiamen",
+                "label": "厦门"
+              },
+              {
+                "id": "qingdao",
+                "label": "青岛"
+              }
+            ],
+            "selectResult": "候选较多，改用 Select 收起并滚动选择。"
+          }
+        }
+      ],
+      "id": "radio-usage-scenarios",
+      "role": "usage-scenarios"
+    },
+    "variants": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "variants-grid",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "variantsLayout": "two-column",
+      "eyebrow": "单选 Radio · 组件级变体",
+      "title": "Radio 的直接选择和卡片选择差异",
+      "description": "只看组件本身的呈现和语义差异，不带入业务流程。",
+      "effectLogic": null,
+      "variants": [
+        {
+          "id": "radio-variant-1",
+          "title": "紧凑单选",
+          "componentType": "Radio",
+          "kind": "radio",
+          "presentation": "compact",
+          "visualStyle": "选项紧凑排列",
+          "semanticPurpose": "少量互斥答案快速选择",
+          "usageNote": "适合：选项短且差异简单。",
+          "options": [
+            {
+              "id": "list",
+              "label": "列表"
+            },
+            {
+              "id": "board",
+              "label": "看板"
+            }
+          ],
+          "selected": true,
+          "siblingDifference": {
+            "differsFromSiblingCardsBy": [
+              "选项是否需要展示额外说明"
+            ]
+          }
+        },
+        {
+          "id": "radio-variant-2",
+          "title": "选择卡",
+          "componentType": "Radio",
+          "kind": "radio",
+          "presentation": "card",
+          "visualStyle": "选项带说明和独立边界",
+          "semanticPurpose": "让互斥方案的差异更容易比较",
+          "usageNote": "适合：每个选项需要解释或预览。",
+          "options": [
+            {
+              "id": "list",
+              "label": "列表",
+              "detail": "按顺序阅读"
+            },
+            {
+              "id": "board",
+              "label": "看板",
+              "detail": "按列查看进度"
+            }
+          ],
+          "selected": true,
+          "siblingDifference": {
+            "differsFromSiblingCardsBy": [
+              "选项提供额外说明和预览"
+            ]
+          }
+        }
+      ],
+      "id": "radio-variants",
+      "role": "variants"
+    }
+  }
+}

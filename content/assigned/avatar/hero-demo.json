@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "nodeId": "avatar-hero-demo",
+  "renderMode": "configured-demo",
+  "engineKey": "configured-demo",
+  "templateKey": "concept-hero",
+  "playbackMode": "hero-autoplay",
+  "canvasLayout": "subject-fill",
+  "eyebrow": "团队评论者头像",
+  "title": "Avatar 为什么要和姓名一起出现？",
+  "heroStoryboard": "进入团队评论后，先展示占位头像，再进入正在识别，最后停在林墨的首字母头像和在线状态。",
+  "conceptHero": {
+    "kind": "avatar",
+    "subjectLabel": "团队评论者",
+    "sceneLabel": "评论区 · 未识别",
+    "title": "Avatar 为什么要和姓名一起出现？",
+    "description": "Avatar 用图像、首字母或占位状态识别是谁，并把身份线索放回评论上下文。",
+    "controlLabel": "评论者身份",
+    "idleValue": "未识别",
+    "processingValue": "正在识别",
+    "successValue": "林墨",
+    "resultIdle": "头像还没有加载，评论正文和上下文继续可读。",
+    "resultProcessing": "正在读取评论者身份，暂时保留占位头像。",
+    "resultSuccess": "林墨、产品设计和在线状态已经与头像放在一起。",
+    "action": "显示头像",
+    "processingAction": "识别中…",
+    "successAction": "身份已显示",
+    "sceneType": "avatar-identity",
+    "sourceScenarioId": "avatar-hero",
+    "autoplay": true
+  }
+}

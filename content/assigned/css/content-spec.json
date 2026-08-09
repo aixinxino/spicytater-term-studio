@@ -1,0 +1,423 @@
+{
+  "subject": {
+    "title": "CSS",
+    "englishName": "CSS",
+    "slug": "css",
+    "audience": "普通人",
+    "category": "前端与交互",
+    "subcategory": "页面布局",
+    "subcategoryKey": "PAGE_LAYOUT"
+  },
+  "pageGoal": "看懂 CSS 如何选择 HTML 元素并声明外观规则，让同一结构在不同状态下呈现合适样式。",
+  "catalogScene": "页面结构已经有了，现在只想把间距、颜色和按钮样式调顺眼。",
+  "catalogPreview": {
+    "schemaVersion": 2,
+    "templateKey": "css",
+    "sourceScenarioId": "css-catalog-preview",
+    "visibleLabels": [
+      "CSS",
+      "样式规则",
+      "按钮样式已经应用"
+    ],
+    "caption": "一张注册卡片只演示按钮的颜色、间距和圆角。",
+    "behaviorContract": {
+      "schemaVersion": 2,
+      "sourceScenarioId": "css-catalog-preview",
+      "scene": "页面结构已经有了，现在只想把间距、颜色和按钮样式调顺眼。",
+      "promise": "点击“查看样式结果”后，注册卡片按钮显示已应用的样式规则。",
+      "preview": {
+        "title": "注册卡片",
+        "summary": "按钮样式",
+        "description": "选择器命中按钮，声明决定它的颜色、间距和边框。",
+        "action": "查看样式规则",
+        "successAction": "收起样式规则",
+        "rules": [
+          {
+            "selector": ".signup-button",
+            "description": "选择器命中按钮"
+          },
+          {
+            "selector": "padding",
+            "description": "控制内部间距"
+          },
+          {
+            "selector": "color",
+            "description": "控制文字颜色"
+          },
+          {
+            "selector": "@media",
+            "description": "处理小屏排列"
+          }
+        ]
+      },
+      "visibleSubject": {
+        "id": "css-catalog-subject",
+        "kind": "term-catalog-card",
+        "label": "CSS"
+      },
+      "control": {
+        "id": "css-catalog-control",
+        "kind": "button",
+        "label": "查看样式结果",
+        "interactive": true,
+        "directTrigger": true,
+        "valueSemantic": {
+          "kind": "state",
+          "unit": ""
+        }
+      },
+      "initialValue": {
+        "value": "idle",
+        "semanticKind": "state",
+        "unit": "",
+        "visible": "样式待查看"
+      },
+      "userAction": {
+        "event": "activate:css-catalog-control",
+        "targetId": "css-catalog-control",
+        "description": "查看样式结果"
+      },
+      "processingState": {
+        "required": true,
+        "stateId": "processing",
+        "duplicateActivation": "blocked",
+        "disabledControlIds": [
+          "css-catalog-control"
+        ],
+        "visibleEvidence": "正在匹配选择器，按钮结构保持不变。"
+      },
+      "resultValue": {
+        "value": "success",
+        "semanticKind": "state",
+        "unit": "",
+        "visible": "按钮样式已应用"
+      },
+      "resultMode": "control-value",
+      "visibleResult": {
+        "summary": "按钮样式已应用",
+        "value": "按钮样式已应用",
+        "valueRef": "resultValue.visible",
+        "effectRefs": [
+          "css-catalog-effect"
+        ]
+      },
+      "observableEffects": [
+        {
+          "id": "css-catalog-effect",
+          "targetId": "css-catalog-control",
+          "property": "appearance",
+          "from": "默认按钮外观",
+          "to": "注册卡片按钮样式",
+          "visibleEvidence": "按钮外观和附近规则说明同步更新。",
+          "persistence": "until-reset"
+        }
+      ],
+      "stateModel": {
+        "initial": "idle",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+        "transitions": [
+          {
+            "from": "idle",
+            "event": "activate:css-catalog-control",
+            "to": "processing"
+          },
+          {
+            "from": "processing",
+            "event": "local result",
+            "to": "success"
+          }
+        ]
+      },
+      "failureBehavior": {
+        "trigger": null,
+        "retainedValueRef": "initialValue.value",
+        "visibleEvidence": "目录小案例不展开失败流程。",
+        "recoveryAction": "重新进入目录预览。"
+      },
+      "resetBehavior": {
+        "trigger": "重新进入目录预览",
+        "resultState": "idle",
+        "cleanup": [
+          "清除当前值和结果反馈"
+        ]
+      },
+      "readOnly": false,
+      "notificationBehavior": null,
+      "accessibility": {
+        "name": "CSS目录预览",
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space"
+        ]
+      }
+    }
+  },
+  "heroContract": {
+    "sourceScenarioId": "css-hero",
+    "subject": "注册卡片样式",
+    "mainScene": "注册卡片的按钮样式",
+    "teachingPoint": "看懂 CSS 如何选择 HTML 元素并声明外观规则，让同一结构在不同状态下呈现合适样式。",
+    "recognitionProof": {
+      "wholeObjectForm": "一个有结构内容、样式规则和最终视觉结果的页面局部",
+      "structuralAnchors": [
+        "样式规则",
+        "被影响的元素"
+      ],
+      "partRelationships": [
+        "规则指向具体元素，元素的尺寸、颜色或间距在结果区体现"
+      ],
+      "plausibleAlternativeReading": "也可能被误认为是负责页面语义结构的 HTML"
+    },
+    "stateCount": 3,
+    "primaryChanges": [
+      ".signup-button → padding / color",
+      "正在匹配选择器",
+      "按钮样式已经应用"
+    ],
+    "reentry": "共享图标按钮重新播放",
+    "reducedMotion": "直接停在最终结果。"
+  },
+  "sections": [
+    {
+      "id": "css-hero",
+      "role": "hero",
+      "title": "同一个 HTML 元素为什么会长成这样？",
+      "headingPlan": {
+        "outerTitle": "样式规则从初始到最终结果",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "看懂 CSS 如何选择 HTML 元素并声明外观规则，让同一结构在不同状态下呈现合适样式。",
+      "body": [],
+      "callout": null,
+      "demoPurpose": "同一个 HTML 元素为什么会长成这样？只展示注册卡片的按钮样式中的一个清楚例子。",
+      "demoKind": "narrative",
+      "visibleCopy": {
+        "labels": [
+          "CSS",
+          "样式规则"
+        ],
+        "states": [
+          "初始",
+          "处理中",
+          "完成"
+        ],
+        "feedback": [
+          "先看选择器命中了哪个元素。",
+          "最终外观来自声明与层叠结果。"
+        ]
+      },
+      "effectLogic": {
+        "playback": "hero-autoplay-on-visible",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+        "primaryChanges": [
+          ".signup-button → padding / color",
+          "正在匹配选择器",
+          "按钮样式已经应用"
+        ],
+        "completion": "hold-final",
+        "reentry": "shared-icon-replay",
+        "reducedMotion": "直接保留最终可见结果，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "css-confusion",
+      "role": "confusion",
+      "title": "CSS和网页结构 HTML，什么时候不能互换？",
+      "headingPlan": {
+        "outerTitle": "CSS与相邻控件的职责分界",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "CSS负责选择已有的 HTML 元素并声明视觉规则；它不负责定义页面结构，也不替代组件交互。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "先看用户是在注册卡片的按钮样式中填写、选择、移动还是执行动作：[[网页结构 HTML|html]] ≠ [[组件 Component|component]]，外观相似也不代表职责相同。"
+        },
+        {
+          "type": "bullet",
+          "text": "如果用户要查看样式结果，页面应该把命中的元素和最终外观说清楚。"
+        },
+        {
+          "type": "bullet",
+          "text": "在注册卡片的按钮样式里，只在样式规则附近保留当前任务的状态和反馈。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "CSS和网页结构 HTML，什么时候不能互换？只展示注册卡片的按钮样式中的一个清楚例子。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "CSS",
+          "网页结构 HTML",
+          "组件 Component"
+        ],
+        "states": [],
+        "feedback": [
+          "先判断职责，再选择组件"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "css-anatomy",
+      "role": "anatomy",
+      "title": "CSS由哪些真实部分组成？",
+      "headingPlan": {
+        "outerTitle": "CSS在真实 DOM 中的组成",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "CSS的组成应该能在真实 DOM 中找到对应目标，说明、控件、值和反馈各自有清楚职责。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "看注册卡片的按钮样式里的真实界面：每个标注都对应一个页面部件，不用图片坐标猜位置。"
+        },
+        {
+          "type": "bullet",
+          "text": "结构预览保持只读；这里重点看CSS的样式来源和其他部件如何组成当前界面。"
+        },
+        {
+          "type": "bullet",
+          "text": "点击编号或说明行可以定位对应部件；预览本身保持静态。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "CSS由哪些真实部分组成？只展示注册卡片的按钮样式中的一个清楚例子。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "样式来源",
+          "选择器",
+          "声明",
+          "命中的元素",
+          "应用结果"
+        ],
+        "states": [
+          "静态结构",
+          "定位部件"
+        ],
+        "feedback": [
+          "标注跟随真实 DOM"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      }
+    },
+    {
+      "id": "css-usage-scenarios",
+      "role": "usage-scenarios",
+      "title": "CSS什么时候用、什么时候不用？",
+      "headingPlan": {
+        "outerTitle": "用两个小案例判断是否适合",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "需要表达外观、布局和响应式规则时用 CSS；不要把数据请求、业务判断或持久化逻辑塞进样式规则。",
+      "body": [],
+      "callout": null,
+      "demoPurpose": "CSS什么时候用、什么时候不用？只展示两个短案例，每个判断都配一个可读的小预览。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [],
+        "states": [],
+        "feedback": [
+          "每个判断配一个小案例"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "css-agent-brief",
+      "role": "agent-brief",
+      "title": "怎样把CSS需求交给 Agent？",
+      "headingPlan": {
+        "outerTitle": "CSS实现时必须说清的边界",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "给 Agent 说清楚组件职责、真实动作、状态变化和最终结果，就能生成可验证的实现。",
+      "body": [
+        {
+          "type": "quote",
+          "text": "请使用共享样式令牌和 CSS 规则实现注册卡片的按钮样式：用选择器找到目标元素，再用声明决定颜色、间距、边框和状态外观。保留命中的元素、处理中反馈和最终样式结果；不要用 iframe、手写控件外观或硬编码颜色。",
+          "attrs": {
+            "variant": "agent-prompt"
+          }
+        }
+      ],
+      "callout": null,
+      "demoPurpose": null,
+      "demoKind": "none",
+      "visibleCopy": null,
+      "effectLogic": null
+    }
+  ],
+  "agentRequest": "请使用共享样式令牌和 CSS 规则实现注册卡片的按钮样式：用选择器找到目标元素，再用声明决定颜色、间距、边框和状态外观。保留命中的元素、处理中反馈和最终样式结果；不要用 iframe、手写控件外观或硬编码颜色。",
+  "acceptance": [
+    "CSS的基础节点和可选节点按真实能力生成。",
+    "Hero 使用共享 Vue 组件并保留最终结果。",
+    "Anatomy 的标注来自真实 DOM，扩展节点不混入无关业务流程。",
+    "响应式宽度下没有空白占位或横向裁切。"
+  ],
+  "questions": [
+    {
+      "question": "CSS最主要解决什么问题？",
+      "options": [
+        "看懂 CSS 如何选择 HTML 元素并声明外观规则，让同一结构在不同状态下呈现合适样式。",
+        "只改变颜色，不保存任何事实",
+        "替代所有其他页面结构"
+      ],
+      "answer": "看懂 CSS 如何选择 HTML 元素并声明外观规则，让同一结构在不同状态下呈现合适样式。",
+      "explanation": "组件职责来自真实值、动作和结果。"
+    },
+    {
+      "question": "处理中时最合理的行为是什么？",
+      "options": [
+        "保留当前内容并暂时阻止重复操作",
+        "立即显示成功并清空字段",
+        "隐藏所有反馈"
+      ],
+      "answer": "保留当前内容并暂时阻止重复操作",
+      "explanation": "处理中表示动作已收到，结果还没有最终确定。"
+    },
+    {
+      "question": "给 Agent 的需求应该包含什么？",
+      "options": [
+        "组件职责、真实动作、状态变化和最终结果",
+        "只说优化一下",
+        "只给颜色和圆角"
+      ],
+      "answer": "组件职责、真实动作、状态变化和最终结果",
+      "explanation": "可执行需求必须能被实现和验收。"
+    }
+  ],
+  "takeaway": null,
+  "groupDecisions": {
+    "variants": {
+      "applicable": false,
+      "reason": "CSS 是样式规则语言，不存在本词条要比较的组件级呈现变体。"
+    },
+    "usageScenarios": {
+      "applicable": true,
+      "reason": "本词条存在明确的适用与不适用边界，已配置两个短案例和可见预览。"
+    }
+  }
+}

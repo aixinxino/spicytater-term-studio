@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "nodeId": "flex-hero-demo",
+  "renderMode": "configured-demo",
+  "engineKey": "configured-demo",
+  "templateKey": "concept-hero",
+  "playbackMode": "hero-autoplay",
+  "canvasLayout": "subject-fill",
+  "eyebrow": "外卖订单摘要的卡片排列",
+  "title": "三张卡片怎样自动排成一行？",
+  "heroStoryboard": "进入订单摘要后，先看到菜品、配送和金额三张卡片上下堆叠，再进入正在分配空间，最后停在卡片沿一行排好并保持统一间距。",
+  "conceptHero": {
+    "kind": "flex",
+    "subjectLabel": "外卖订单摘要",
+    "sceneLabel": "Flex · 容器 → 同级项目",
+    "title": "三张卡片怎样自动排成一行？",
+    "description": "Flex 让一个容器统一安排同级卡片的方向、间距和对齐。",
+    "controlLabel": "排列规则",
+    "idleValue": "三张卡片上下堆叠",
+    "processingValue": "正在分配空间",
+    "successValue": "卡片沿一行排好",
+    "resultIdle": "先看同一组订单信息还没有共享排列规则。",
+    "resultProcessing": "容器正在给同级卡片分配方向和间距。",
+    "resultSuccess": "同级卡片可以一起比较，空间关系由容器保持。",
+    "action": "排列卡片",
+    "processingAction": "分配空间中…",
+    "successAction": "卡片已排好",
+    "sceneType": "flex-layout",
+    "sourceScenarioId": "flex-hero",
+    "autoplay": true
+  }
+}

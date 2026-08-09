@@ -1,0 +1,492 @@
+{
+  "subject": {
+    "title": "卡片",
+    "englishName": "Card",
+    "slug": "card",
+    "audience": "普通人",
+    "category": "前端与交互",
+    "subcategory": "内容展示",
+    "subcategoryKey": "CONTENT_DISPLAY"
+  },
+  "pageGoal": "看懂卡片如何把一个对象的重点信息、媒体和动作包在独立边界里，能区分卡片与列表、表格，并知道卡片可以成为可点击的对象入口。",
+  "catalogScene": "商品信息分成一张小卡片，图、名字、价格和入口都挨在一起。",
+  "catalogPreview": {
+    "schemaVersion": 2,
+    "templateKey": "card",
+    "sourceScenarioId": "card-catalog-preview",
+    "visibleLabels": [
+      "Card",
+      "商品卡片",
+      "卡片已展开"
+    ],
+    "caption": "图片、商品名和价格收进一个对象卡片。",
+    "behaviorContract": {
+      "schemaVersion": 2,
+      "sourceScenarioId": "card-catalog-preview",
+      "scene": "商品信息分成一张小卡片，图、名字、价格和入口都挨在一起。",
+      "sceneCausality": {
+        "actor": "正在浏览商品的用户",
+        "situation": "商品信息只是连续文本，重点和入口不在同一边界内",
+        "naturalAction": "展开卡片",
+        "subject": "一个商品对象的媒体、信息和入口",
+        "before": "商品信息挤在连续摘要中，用户不知道哪里可以进入详情",
+        "after": "一个商品成为独立卡片，重点信息和详情入口靠近",
+        "usefulConsequence": "用户能快速识别一个对象并进入它的详情"
+      },
+      "promise": "点击“展开卡片”后，一个商品会形成包含媒体、信息和入口的独立卡片。",
+      "visibleSubject": {
+        "id": "card-catalog-subject",
+        "kind": "term-catalog-card",
+        "label": "商品信息卡片"
+      },
+      "control": {
+        "id": "card-catalog-control",
+        "kind": "button",
+        "label": "展开卡片",
+        "interactive": true,
+        "directTrigger": true,
+        "valueSemantic": {
+          "kind": "object-entry",
+          "unit": "对象和入口"
+        }
+      },
+      "initialValue": {
+        "value": "summary",
+        "semanticKind": "object-entry",
+        "unit": "对象和入口",
+        "visible": "连续摘要"
+      },
+      "userAction": {
+        "event": "activate:card-catalog-control",
+        "targetId": "card-catalog-control",
+        "description": "展开卡片"
+      },
+      "processingState": {
+        "required": true,
+        "stateId": "processing",
+        "duplicateActivation": "blocked",
+        "disabledControlIds": [
+          "card-catalog-control"
+        ],
+        "visibleEvidence": "正在把商品重点信息收进独立卡片，按钮暂时不能重复触发。"
+      },
+      "resultValue": {
+        "value": "card",
+        "semanticKind": "object-entry",
+        "unit": "对象和入口",
+        "visible": "卡片已展开"
+      },
+      "resultMode": "subject-effect",
+      "visibleResult": {
+        "summary": "卡片已展开",
+        "value": "卡片已展开",
+        "valueRef": "resultValue.visible",
+        "effectRefs": [
+          "card-catalog-effect"
+        ]
+      },
+      "observableEffects": [
+        {
+          "id": "card-catalog-effect",
+          "targetId": "card-catalog-layout",
+          "property": "grid-template-rows",
+          "from": "summary",
+          "to": "media-info-action",
+          "visibleEvidence": "商品媒体、标题、价格和详情入口被收在同一张独立卡片中。",
+          "persistence": "until-reset"
+        }
+      ],
+      "stateModel": {
+        "initial": "summary",
+        "states": [
+          "summary",
+          "processing",
+          "card"
+        ],
+        "transitions": [
+          {
+            "from": "summary",
+            "event": "activate:card-catalog-control",
+            "to": "processing"
+          },
+          {
+            "from": "processing",
+            "event": "local result",
+            "to": "card"
+          }
+        ]
+      },
+      "failureBehavior": {
+        "trigger": null,
+        "retainedValueRef": "initialValue.value",
+        "visibleEvidence": "卡片小案例不展开失败流程。",
+        "recoveryAction": "重新进入目录预览。"
+      },
+      "resetBehavior": {
+        "trigger": "重新进入目录预览",
+        "resultState": "summary",
+        "cleanup": [
+          "恢复商品连续摘要的初始布局",
+          "清除处理中和完成提示"
+        ]
+      },
+      "readOnly": false,
+      "notificationBehavior": null,
+      "accessibility": {
+        "name": "商品信息卡片目录预览",
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space"
+        ]
+      },
+      "preview": {
+        "title": "周末轻量背包",
+        "summary": "连续摘要",
+        "description": "Card 把一个商品对象的重点信息和详情入口收在独立边界里。",
+        "action": "展开卡片",
+        "processingAction": "整理卡片中…",
+        "successAction": "卡片已展开",
+        "successSummary": "独立信息块",
+        "media": "轻量防水面料",
+        "price": "¥269",
+        "meta": "18L · 城市通勤",
+        "entry": "查看详情"
+      }
+    }
+  },
+  "heroContract": {
+    "sourceScenarioId": "card-hero",
+    "subject": "商品信息卡片",
+    "mainScene": "用户需要快速认识一个商品对象，并从它自己的信息块进入详情",
+    "teachingPoint": "Card 是把一个对象的媒体、重点信息和动作包在独立边界里的内容结构；它不等于列表的一行，也不等于表格的一条记录。",
+    "recognitionProof": {
+      "wholeObjectForm": "顶部有媒体、下面有标题和价格、底部有详情入口的独立商品卡片",
+      "structuralAnchors": [
+        "对象自己的媒体和信息边界",
+        "入口只属于当前对象"
+      ],
+      "partRelationships": [
+        "卡片容器包住一个对象，媒体帮助识别对象，标题和价格说明对象，动作进入对象详情"
+      ],
+      "plausibleAlternativeReading": "也可能被误认为是把多个商品字段直接堆在一起的列表"
+    },
+    "stateCount": 3,
+    "primaryChanges": [
+      "连续摘要变成独立对象卡片",
+      "媒体和重点信息形成同一边界",
+      "详情入口绑定当前对象"
+    ],
+    "reentry": "共享图标按钮重新播放",
+    "reducedMotion": "直接停在媒体、信息和入口已经成卡的最终结果。"
+  },
+  "sections": [
+    {
+      "id": "card-hero",
+      "role": "hero",
+      "title": "为什么商品适合做成卡片？",
+      "headingPlan": {
+        "outerTitle": "卡片让一个对象拥有自己的信息边界",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "卡片把一个商品的媒体、标题、价格和详情入口放在同一独立边界内，让用户先识别对象，再进入对象详情。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "商品需要被快速识别，也需要一个清楚的详情入口。Card 把媒体、标题、价格和动作收进同一张卡片，用户可以先看懂这个对象，再决定是否进入。"
+        },
+        {
+          "type": "bullet",
+          "text": "开始时：商品信息挤在连续摘要里，媒体、价格和入口没有共同边界。"
+        },
+        {
+          "type": "bullet",
+          "text": "完成后：一个商品成为一张独立卡片，入口只作用于这个商品对象。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "为什么商品适合做成卡片？只展示一个商品从连续摘要到独立信息块的真实变化。",
+      "demoKind": "narrative",
+      "visibleCopy": {
+        "labels": [
+          "Card · 对象 → 信息块",
+          "媒体",
+          "对象信息",
+          "详情入口"
+        ],
+        "states": [
+          "连续摘要",
+          "正在整理卡片",
+          "卡片已展开"
+        ],
+        "feedback": [
+          "一个对象拥有一张卡片",
+          "入口绑定当前对象"
+        ]
+      },
+      "effectLogic": {
+        "playback": "hero-autoplay-on-visible",
+        "states": [
+          "summary",
+          "processing",
+          "card"
+        ],
+        "primaryChanges": [
+          "摘要变成独立对象卡片",
+          "媒体和重点信息形成边界",
+          "详情入口绑定对象"
+        ],
+        "completion": "hold-final",
+        "reentry": "shared-icon-replay",
+        "reducedMotion": "保留卡片最终结果，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "card-confusion",
+      "role": "confusion",
+      "title": "卡片和列表、表格，什么时候不能互换？",
+      "headingPlan": {
+        "outerTitle": "独立对象和重复记录的职责分界",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "Card 适合让一个对象独立呈现，[[列表|list]] 适合按顺序阅读项目，[[表格|table]] 适合比较固定字段；卡片不等于任何带边框的内容。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "当用户要浏览商品并进入某个对象详情，定义 Card；[[列表|list]] 更强调同类项目的顺序，[[表格|table]] 更强调字段沿列比较。卡片 ≠ 列表，也不是把一行内容加上阴影就完成了对象建模。"
+        },
+        {
+          "type": "bullet",
+          "text": "想从上到下处理任务，处理的是列表；想横向比较编号、状态和金额，处理的是表格；想先识别一个商品再进入详情，处理的是卡片。"
+        },
+        {
+          "type": "bullet",
+          "text": "手机空间不足时，卡片可以改成紧凑的媒体对象，但不能让标题、价格和当前对象的入口失去关系。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "卡片和列表、表格，什么时候不能互换？只保留周末轻量背包这一对象作为判断依据。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "商品卡片 Card",
+          "顺序列表 List",
+          "比较表格 Table"
+        ],
+        "states": [],
+        "feedback": [
+          "先判断用户是在识别对象、顺序阅读还是比较字段"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "card-anatomy",
+      "role": "anatomy",
+      "title": "卡片由哪些真实部分组成？",
+      "headingPlan": {
+        "outerTitle": "Card 在真实 DOM 中的组成",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "卡片的关键不是圆角，而是卡片容器、媒体、标题、对象信息和详情动作之间的关系。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "看商品卡片的真实界面：标注会落在卡片容器、媒体、标题、对象信息和详情动作上。"
+        },
+        {
+          "type": "bullet",
+          "text": "点击编号或说明行可以固定当前部件，悬停离开后恢复已固定的部件。"
+        },
+        {
+          "type": "bullet",
+          "text": "标注来自真实 DOM 的卡片部件，不用图片坐标猜媒体、文字和入口的位置。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "卡片由哪些真实部分组成？只展示商品对象的媒体、重点信息和详情入口。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "卡片容器",
+          "媒体",
+          "标题",
+          "对象信息",
+          "详情动作"
+        ],
+        "states": [
+          "静态结构",
+          "定位部件"
+        ],
+        "feedback": [
+          "标注跟随真实 DOM"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 Card DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "card-variants",
+      "role": "variants",
+      "title": "卡片的对象边界和入口差异",
+      "headingPlan": {
+        "outerTitle": "组件级呈现差异",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Card 的核心差异在于它是否只是承载对象信息，还是把整个对象作为可进入的入口。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "变体只比较组件本身的结构、呈现和语义，不把业务流程混进来。"
+        },
+        {
+          "type": "bullet",
+          "text": "每个例子都有一个能从控件本身看出的差异。"
+        },
+        {
+          "type": "bullet",
+          "text": "相同的组件约束不会因为换了外观就消失。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "卡片的对象边界和入口差异只展示两个组件级差异。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [],
+        "states": [],
+        "feedback": [
+          "差异来自真实组件呈现"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "card-usage-scenarios",
+      "role": "usage-scenarios",
+      "title": "卡片什么时候用、什么时候不用？",
+      "headingPlan": {
+        "outerTitle": "用两个小案例判断是否适合",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "一个对象需要独立边界、重点信息和入口时用 Card；需要比较很多条记录时不要把每一行都做成大卡片。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "卡片什么时候用、什么时候不用？先看任务边界，再看组件外观。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候用：把图片、名称、价格和一个主要入口放在同一对象边界里。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候不用：当用户需要逐行比较字段时，表格或列表比一排大卡片更清楚。"
+        },
+        {
+          "type": "paragraph",
+          "text": "怎么判断：先看用户要完成的任务和内容关系，再选择职责准确的组件。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "卡片什么时候用、什么时候不用？只展示两个短案例，每个判断都配一个可读的小预览。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [],
+        "states": [],
+        "feedback": [
+          "每个判断配一个小案例"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "card-agent-brief",
+      "role": "agent-brief",
+      "title": "怎样把卡片需求交给 Agent？",
+      "headingPlan": {
+        "outerTitle": "Card 实现时必须说清的边界",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "给 Agent 说清对象边界、媒体比例、信息层级、点击范围、键盘入口和窄屏策略，就能生成可识别的 Card。",
+      "body": [
+        {
+          "type": "quote",
+          "text": "请用 Card 实现商品浏览页：每张卡片只代表一个商品，媒体使用固定比例且不变形，标题、价格、18L 容量和防水说明保持在对象边界内，详情入口只进入当前商品；卡片可以整体点击但要有清晰的键盘焦点和可读名称，390px 与 320px 时改成紧凑媒体对象但不要让整页横向滚动。",
+          "attrs": {
+            "variant": "agent-prompt"
+          }
+        }
+      ],
+      "callout": null,
+      "demoPurpose": null,
+      "demoKind": "none",
+      "visibleCopy": null,
+      "effectLogic": null
+    }
+  ],
+  "agentRequest": "请用 Card 实现商品浏览页：每张卡片只代表一个商品，媒体使用固定比例且不变形，标题、价格、18L 容量和防水说明保持在对象边界内，详情入口只进入当前商品；卡片可以整体点击但要有清晰的键盘焦点和可读名称，390px 与 320px 时改成紧凑媒体对象但不要让整页横向滚动。",
+  "acceptance": [
+    "Hero 使用一个对象的信息边界和详情入口这一概念特有的卡片结构，自动播放一次并停在独立卡片结果。",
+    "Anatomy 的五个标注均来自真实 DOM，悬停、点击固定和离开恢复行为可验证。",
+    "目录预览只有一个代表性商品对象，点击后真实形成媒体、信息和入口的独立卡片。",
+    "页面在 1440px、720px、390px 和 320px 宽度下无页面横向滚动，窄屏不破坏对象与入口关系。"
+  ],
+  "questions": [
+    {
+      "question": "卡片最主要解决什么问题？",
+      "options": [
+        "把一个对象的媒体、重点信息和动作包在独立边界里",
+        "让多条记录沿固定字段列比较",
+        "把任务按先后顺序逐项阅读"
+      ],
+      "answer": "把一个对象的媒体、重点信息和动作包在独立边界里",
+      "explanation": "Card 的重点是一个对象的独立呈现和进入对象详情的入口。"
+    },
+    {
+      "question": "卡片的详情入口应该属于谁？",
+      "options": [
+        "当前这张卡片代表的对象",
+        "页面中所有商品的总和",
+        "与对象无关的全局装饰区域"
+      ],
+      "answer": "当前这张卡片代表的对象",
+      "explanation": "入口和当前对象保持关系，用户才知道点击后会进入哪一件商品。"
+    },
+    {
+      "question": "卡片和表格的区别是什么？",
+      "options": [
+        "卡片强调独立对象的信息边界，表格强调固定字段沿列比较",
+        "只要有圆角就一定是卡片",
+        "卡片只是没有表头的表格，职责完全相同"
+      ],
+      "answer": "卡片强调独立对象的信息边界，表格强调固定字段沿列比较",
+      "explanation": "两者都能展示对象信息，但用户核心任务分别是识别对象和比较字段。"
+    }
+  ],
+  "takeaway": null,
+  "groupDecisions": {
+    "variants": {
+      "applicable": true,
+      "reason": "本词条有可从真实控件上识别的组件级呈现或状态差异，已配置静态变体组。"
+    },
+    "usageScenarios": {
+      "applicable": true,
+      "reason": "本词条存在明确的适用与不适用边界，已配置两个短案例和可见预览。"
+    }
+  }
+}

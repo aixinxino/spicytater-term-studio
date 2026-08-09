@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 3,
+  "slug": "card",
+  "subject": {
+    "title": "卡片",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "variants",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "card-anatomy"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "card-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "card-layout",
+        "label": "商品信息卡片",
+        "placeholder": "点击编号查看真实部件"
+      },
+      "parts": [
+        {
+          "key": "card",
+          "dataAnatomyPart": "card",
+          "number": 1,
+          "title": "卡片容器",
+          "english": "article",
+          "description": "包住一个商品对象的媒体、信息和入口。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"card\"]"
+        },
+        {
+          "key": "media",
+          "dataAnatomyPart": "media",
+          "number": 2,
+          "title": "媒体",
+          "english": "media",
+          "description": "帮助用户先识别当前商品对象。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"media\"]"
+        },
+        {
+          "key": "title",
+          "dataAnatomyPart": "title",
+          "number": 3,
+          "title": "标题",
+          "english": "title",
+          "description": "说明这张卡片代表的对象是谁。",
+          "placement": "left",
+          "targetSelector": "[data-anatomy-part=\"title\"]"
+        },
+        {
+          "key": "meta",
+          "dataAnatomyPart": "meta",
+          "number": 4,
+          "title": "对象信息",
+          "english": "meta",
+          "description": "承载价格、容量和对象特征等重点信息。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"meta\"]"
+        },
+        {
+          "key": "action",
+          "dataAnatomyPart": "action",
+          "number": 5,
+          "title": "详情动作",
+          "english": "action",
+          "description": "只进入当前商品对象的详情。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"action\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；卡片内容不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 Card DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "card-anatomy"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "usage-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "卡片 · 使用判断",
+      "title": "卡片什么时候用、什么时候不用？",
+      "description": "每个判断配一张小案例，不堆叠重复说明。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "card-usage-1",
+          "sourceScenarioId": "card-usage-1",
+          "judgment": "use",
+          "title": "展示一个订单摘要",
+          "summary": "把图片、名称、价格和一个主要入口放在同一对象边界里。",
+          "preview": {
+            "kind": "list",
+            "title": "展示一个订单摘要",
+            "detail": "把图片、名称、价格和一个主要入口放在同一对象边界里。",
+            "rows": [
+              [
+                "对象",
+                "周末轻量背包"
+              ],
+              [
+                "主要入口",
+                "查看卡片"
+              ]
+            ],
+            "items": [
+              {
+                "label": "媒体",
+                "detail": "周末轻量背包"
+              },
+              {
+                "label": "信息",
+                "detail": "18L · ¥269"
+              },
+              {
+                "label": "入口",
+                "detail": "查看详情"
+              }
+            ]
+          }
+        },
+        {
+          "id": "card-usage-2",
+          "sourceScenarioId": "card-usage-2",
+          "judgment": "avoid",
+          "title": "大量记录改用列表或表格",
+          "summary": "当用户需要逐行比较字段时，表格或列表比一排大卡片更清楚。",
+          "preview": {
+            "kind": "list",
+            "title": "大量记录改用列表或表格",
+            "detail": "当用户需要逐行比较字段时，表格或列表比一排大卡片更清楚。",
+            "rows": [
+              [
+                "任务",
+                "比较 20 条记录"
+              ],
+              [
+                "更合适",
+                "表格 / 列表"
+              ]
+            ],
+            "items": [
+              {
+                "label": "记录数量",
+                "detail": "20 条"
+              },
+              {
+                "label": "主要任务",
+                "detail": "逐行比较"
+              },
+              {
+                "label": "更合适",
+                "detail": "Table / List"
+              }
+            ]
+          }
+        }
+      ],
+      "id": "card-usage-scenarios",
+      "role": "usage-scenarios"
+    },
+    "variants": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "variants-grid",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "卡片 · 组件级变体",
+      "title": "卡片的对象边界和入口差异",
+      "description": "只看组件本身的呈现和语义差异，不带入业务流程。",
+      "effectLogic": null,
+      "variants": [
+        {
+          "id": "card-variant-1",
+          "title": "信息卡片",
+          "componentType": "Card",
+          "kind": "card",
+          "presentation": "summary",
+          "visualStyle": "对象边界 + 重点信息",
+          "semanticPurpose": "快速读取一个对象",
+          "usageNote": "适合：只需要扫读对象摘要。",
+          "label": "周末轻量背包",
+          "items": [
+            {
+              "label": "价格",
+              "value": "¥269"
+            }
+          ],
+          "siblingDifference": {
+            "differsFromSiblingCardsBy": [
+              "对象是否提供主要进入入口"
+            ]
+          }
+        },
+        {
+          "id": "card-variant-2",
+          "title": "可点击卡片",
+          "componentType": "Card",
+          "kind": "card",
+          "presentation": "actionable",
+          "visualStyle": "对象边界 + 详情入口",
+          "semanticPurpose": "进入对象详情",
+          "usageNote": "适合：对象本身就是主要入口。",
+          "label": "周末轻量背包 →",
+          "items": [
+            {
+              "label": "入口",
+              "value": "查看详情"
+            }
+          ],
+          "siblingDifference": {
+            "differsFromSiblingCardsBy": [
+              "卡片承担对象详情入口"
+            ]
+          }
+        }
+      ],
+      "id": "card-variants",
+      "role": "variants"
+    }
+  }
+}

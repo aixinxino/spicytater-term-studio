@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 3,
+  "slug": "switch",
+  "subject": {
+    "title": "开关 Switch",
+    "englishName": "Switch",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "variants",
+    "behavior-scenarios",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "switch-anatomy",
+    "switch-variants",
+    "switch-behavior-scenarios",
+    "switch-usage-scenarios"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "switch-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "form-control",
+        "variant": "switch",
+        "label": "接收订单提醒",
+        "placeholder": "输入内容"
+      },
+      "parts": [
+        {
+          "key": "label",
+          "dataAnatomyPart": "label",
+          "number": 1,
+          "title": "字段标签",
+          "english": "label",
+          "description": "字段标签在开关 Switch中承担清楚、可验证的职责。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"label\"]"
+        },
+        {
+          "key": "control",
+          "dataAnatomyPart": "control",
+          "number": 2,
+          "title": "真实控件",
+          "english": "control",
+          "description": "真实控件在开关 Switch中承担清楚、可验证的职责。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"control\"]"
+        },
+        {
+          "key": "value",
+          "dataAnatomyPart": "value",
+          "number": 3,
+          "title": "当前值",
+          "english": "value",
+          "description": "当前值在开关 Switch中承担清楚、可验证的职责。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"value\"]"
+        },
+        {
+          "key": "action",
+          "dataAnatomyPart": "action",
+          "number": 4,
+          "title": "局部动作",
+          "english": "action",
+          "description": "局部动作在开关 Switch中承担清楚、可验证的职责。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"action\"]"
+        },
+        {
+          "key": "feedback",
+          "dataAnatomyPart": "feedback",
+          "number": 5,
+          "title": "反馈结果",
+          "english": "feedback",
+          "description": "反馈结果在开关 Switch中承担清楚、可验证的职责。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"feedback\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；组件展示本身不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "switch-anatomy"
+    },
+    "variants": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+    "templateKey": "variants-grid",
+    "variantsLayout": "three-column",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "开关 Switch · 组件级变体",
+      "title": "开关 Switch的组件状态",
+    "description": "关闭、开启和不可用都表达同一个二元设置，不承载多选关系。",
+      "effectLogic": null,
+      "variants": [
+        {
+          "id": "switch-variant-1",
+          "sourceScenarioId": "switch-variant-1",
+          "eyebrow": "关闭",
+          "title": "Off",
+          "componentType": "Switch",
+          "presentation": "control",
+          "visualStyle": "滑块停在左侧",
+          "semanticPurpose": "表示功能当前不生效",
+          "componentStates": [
+            "关闭"
+          ],
+          "usageNote": "适合：表示功能当前不生效。",
+          "label": "关闭",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "switch"
+        },
+        {
+          "id": "switch-variant-2",
+          "sourceScenarioId": "switch-variant-2",
+          "eyebrow": "开启",
+          "title": "On",
+          "componentType": "Switch",
+          "presentation": "control",
+          "visualStyle": "强调当前开启",
+          "semanticPurpose": "表示功能立即生效",
+          "componentStates": [
+            "开启"
+          ],
+          "usageNote": "适合：表示功能立即生效。",
+          "label": "开启",
+          "selected": true,
+          "disabled": false,
+          "loading": false,
+          "kind": "switch"
+        },
+        {
+          "id": "switch-variant-3",
+          "sourceScenarioId": "switch-variant-3",
+          "eyebrow": "禁用",
+          "title": "Disabled",
+          "componentType": "Switch",
+          "presentation": "control",
+          "visualStyle": "降低对比度且不能切换",
+          "semanticPurpose": "说明当前条件暂不允许修改",
+          "componentStates": [
+            "禁用"
+          ],
+          "usageNote": "适合：说明当前条件暂不允许修改。",
+          "label": "不可用",
+          "selected": false,
+          "disabled": true,
+          "loading": false,
+          "kind": "switch"
+        }
+      ],
+      "id": "switch-variants",
+      "role": "variants"
+    },
+    "behavior-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "behavior-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "开关 Switch · 短交互",
+      "title": "开关 Switch在真实场景中的局部反馈",
+    "description": "切换订单通知设置后保存一次，并以全局消息告知设置已生效。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留状态顺序和结果，不播放装饰性移动。"
+      },
+      "scenarios": [
+        {
+          "id": "switch-action",
+          "sourceScenarioId": "switch-behavior-switch-action",
+          "eyebrow": "场景 1",
+          "title": "通知设置打开与关闭完成后，局部结果怎样更新？",
+          "shell": {
+            "mode": "surface",
+            "kind": "开关 Switch场景",
+            "title": "通知设置打开与关闭",
+            "detail": "Switch 表达的是一个立即生效的开与关，而不是多个答案里的选择。"
+          },
+          "switchControl": {
+            "kind": "switch",
+            "label": "接收活动提醒",
+            "initialValue": false,
+            "required": false
+          },
+          "action": {
+            "kind": "button",
+            "label": "保存设置",
+            "icon": "check"
+          },
+        "notificationMode": "shared-message-host",
+        "surfaceActionLayout": "inline-end",
+        "showSurfaceReset": false,
+          "outcome": "success",
+          "durationMs": 680,
+          "feedback": {
+            "idle": "可以保存设置。",
+            "processing": "正在通知设置打开与关闭，当前控件暂时锁定。",
+            "success": "开关 Switch的局部结果已经更新。",
+            "failure": "开关 Switch没有完成，当前内容保留，可以重试。"
+          },
+          "result": "结果：已开启",
+          "resetLabel": "重新演示"
+        }
+      ],
+      "id": "switch-behavior-scenarios",
+      "role": "behavior-scenarios"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+    "templateKey": "usage-scenarios",
+    "usageLayout": "side-by-side",
+    "showUsageSummaries": false,
+    "flattenUsagePreviews": true,
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "开关 Switch · 使用判断",
+      "title": "开关 Switch什么时候用？",
+  "description": "一个设置需要立即打开或关闭时使用；互斥选项改用 Radio。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "switch-usage-1",
+          "sourceScenarioId": "switch-usage-1",
+          "judgment": "use",
+      "title": "开启订单通知",
+      "summary": "一个设置可以立即打开或关闭时，用 Switch 让当前状态贴着控件显示。",
+          "preview": {
+            "kind": "switch",
+            "eyebrow": "开关 Switch小案例",
+        "title": "订单通知",
+        "detail": "开启后立即接收配送更新。",
+            "current": true,
+            "switchValue": true
+          }
+        },
+        {
+          "id": "switch-usage-2",
+          "sourceScenarioId": "switch-usage-2",
+          "judgment": "avoid",
+      "title": "多个互斥选项改用 Radio",
+      "summary": "多个通知方式只能选一个时，应使用 Radio，而不是堆多个开关。",
+          "preview": {
+            "kind": "radio",
+            "eyebrow": "单选 Radio小案例",
+            "title": "通知方式",
+            "detail": "只能保留一个通知方式。",
+            "initialValue": "email",
+            "options": [
+              {
+                "id": "email",
+                "label": "仅邮件",
+                "detail": "只接收邮件提醒"
+              },
+              {
+                "id": "email-sms",
+                "label": "邮件和短信",
+                "detail": "同时接收两种提醒"
+              }
+            ]
+          }
+        }
+      ],
+      "id": "switch-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

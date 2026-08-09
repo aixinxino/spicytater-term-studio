@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 3,
+  "slug": "box-model",
+  "subject": {
+    "title": "盒模型",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "box-model-anatomy"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "box-model-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "box-model-layout",
+        "label": "快递标签的四层空间",
+        "placeholder": "点击编号查看真实部件"
+      },
+      "parts": [
+        {
+          "key": "content",
+          "dataAnatomyPart": "content",
+          "number": 1,
+          "title": "内容区",
+          "english": "content",
+          "description": "收件人文字真正占据的内部区域。",
+          "placement": "center",
+          "targetSelector": "[data-anatomy-part=\"content\"]"
+        },
+        {
+          "key": "padding",
+          "dataAnatomyPart": "padding",
+          "number": 2,
+          "title": "内边距",
+          "english": "padding",
+          "description": "把内容和边框推开，避免文字贴边。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"padding\"]"
+        },
+        {
+          "key": "border",
+          "dataAnatomyPart": "border",
+          "number": 3,
+          "title": "边框",
+          "english": "border",
+          "description": "显示元素的可见边界，也参与盒子的尺寸。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"border\"]"
+        },
+        {
+          "key": "margin",
+          "dataAnatomyPart": "margin",
+          "number": 4,
+          "title": "外边距",
+          "english": "margin",
+          "description": "把整张标签卡片与外部邻居分开。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"margin\"]"
+        },
+        {
+          "key": "sizing",
+          "dataAnatomyPart": "sizing",
+          "number": 5,
+          "title": "尺寸计算",
+          "english": "box-sizing",
+          "description": "决定声明的宽高是否把 padding 和 border 算进盒子。",
+          "placement": "left",
+          "targetSelector": "[data-anatomy-part=\"sizing\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；快递标签本身不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实盒模型 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "box-model-anatomy"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "usage-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "盒模型 · 使用判断",
+      "title": "盒模型什么时候用、什么时候不用？",
+      "description": "每个判断配一张小案例，不堆叠重复说明。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "box-model-usage-1",
+          "sourceScenarioId": "box-model-usage-1",
+          "judgment": "use",
+          "title": "排查卡片为什么变宽",
+          "summary": "先分别检查内容区、padding、border 和 margin，才能找到空间来源。",
+          "preview": {
+            "kind": "list",
+            "title": "排查卡片为什么变宽",
+            "detail": "先分别检查内容区、padding、border 和 margin，才能找到空间来源。",
+            "rows": [
+              [
+                "问题",
+                "卡片比预期宽"
+              ],
+              [
+                "先看",
+                "padding / border"
+              ]
+            ],
+            "items": [
+              {
+                "label": "内容区",
+                "detail": "订单摘要"
+              },
+              {
+                "label": "内边距",
+                "detail": "16px"
+              },
+              {
+                "label": "边框",
+                "detail": "1px"
+              }
+            ]
+          }
+        },
+        {
+          "id": "box-model-usage-2",
+          "sourceScenarioId": "box-model-usage-2",
+          "judgment": "avoid",
+          "title": "不要用外边距做内容布局",
+          "summary": "同级内容的方向和间距应交给 Flex 或 Grid，不能只堆叠 margin。",
+          "preview": {
+            "kind": "list",
+            "title": "不要用外边距做内容布局",
+            "detail": "同级内容的方向和间距应交给 Flex 或 Grid，不能只堆叠 margin。",
+            "rows": [
+              [
+                "问题",
+                "三列如何对齐"
+              ],
+              [
+                "更合适",
+                "Flex / Grid"
+              ]
+            ],
+            "items": [
+              {
+                "label": "问题",
+                "detail": "三列如何对齐"
+              },
+              {
+                "label": "空间来源",
+                "detail": "同级布局"
+              },
+              {
+                "label": "更合适",
+                "detail": "Flex / Grid"
+              }
+            ]
+          }
+        }
+      ],
+      "id": "box-model-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

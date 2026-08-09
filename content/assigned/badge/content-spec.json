@@ -1,0 +1,537 @@
+{
+  "subject": {
+    "title": "徽章 Badge",
+    "englishName": "Badge",
+    "slug": "badge",
+    "audience": "普通人"
+  },
+  "pageGoal": "看懂 Badge 用短文本提示当前事实、数量或提醒，不负责承载操作、对象详情或主题筛选。",
+  "catalogScene": "消息旁边要露出一个小数字，用户一眼知道还有几项没看。",
+  "catalogPreview": {
+    "schemaVersion": 2,
+    "templateKey": "badge",
+    "sourceScenarioId": "badge-catalog-preview",
+    "visibleLabels": [
+      "徽章 Badge",
+      "消息通知",
+      "2 条未读"
+    ],
+    "caption": "消息入口旁的数字徽章提示未读数量，读完后可以归零。",
+    "behaviorContract": {
+      "schemaVersion": 2,
+      "sourceScenarioId": "badge-catalog-preview",
+      "scene": "消息旁边要露出一个小数字，用户一眼知道还有几项没看。",
+      "promise": "Badge 在消息入口旁提示未读数量，操作后数字归零，并始终贴近它说明的对象。",
+      "preview": {
+        "title": "消息通知",
+        "idleStatus": "2 条未读",
+        "processingStatus": "同步中",
+        "successStatus": "已读",
+        "idleValue": "有 2 条消息等待查看",
+        "processingValue": "正在同步消息数量",
+        "successValue": "未读提醒已清零",
+        "action": "标记已读",
+        "processingAction": "更新中…",
+        "successAction": "已读",
+        "tone": "danger",
+        "visualGrammar": {
+          "kind": "status",
+          "model": "inline-badge",
+          "visibleItems": 1
+        }
+      },
+      "visibleSubject": {
+        "id": "badge-catalog-subject",
+        "kind": "term-catalog-card",
+        "label": "徽章 Badge"
+      },
+      "control": {
+        "id": "badge-catalog-control",
+        "kind": "button",
+        "label": "标记已读",
+        "interactive": true,
+        "directTrigger": true,
+        "valueSemantic": {
+          "kind": "count",
+          "unit": "未读条数"
+        }
+      },
+      "initialValue": {
+        "value": 2,
+        "semanticKind": "count",
+        "unit": "未读条数",
+        "visible": "未读：2"
+      },
+      "userAction": {
+        "event": "activate:badge-catalog-control",
+        "targetId": "badge-catalog-control",
+        "description": "标记已读"
+      },
+      "processingState": {
+        "required": true,
+        "stateId": "processing",
+        "duplicateActivation": "blocked",
+        "disabledControlIds": [
+          "badge-catalog-control"
+        ],
+        "visibleEvidence": "Badge 进入同步中，消息入口和当前数量上下文仍然可见。"
+      },
+      "resultValue": {
+        "value": 0,
+        "semanticKind": "count",
+        "unit": "未读条数",
+        "visible": "未读：0"
+      },
+      "resultMode": "subject-effect",
+      "visibleResult": {
+        "summary": "未读：0",
+        "value": "未读：0",
+        "valueRef": "resultValue.visible",
+        "effectRefs": [
+          "badge-catalog-effect"
+        ]
+      },
+      "observableEffects": [
+        {
+          "id": "badge-catalog-effect",
+          "targetId": "badge-catalog-layout",
+          "property": "text",
+          "from": "2",
+          "to": "0",
+          "visibleEvidence": "消息入口旁的数字徽章归零，消息入口本身仍然可见。",
+          "persistence": "until-reset"
+        }
+      ],
+      "stateModel": {
+        "initial": "unread",
+        "states": [
+          "unread",
+          "processing",
+          "cleared"
+        ],
+        "transitions": [
+          {
+            "from": "unread",
+            "event": "activate:badge-catalog-control",
+            "to": "processing"
+          },
+          {
+            "from": "processing",
+            "event": "local result",
+            "to": "cleared"
+          }
+        ]
+      },
+      "failureBehavior": {
+        "trigger": null,
+        "retainedValueRef": "initialValue.value",
+        "visibleEvidence": "目录小案例不展开失败流程。",
+        "recoveryAction": "重新进入目录预览。"
+      },
+      "resetBehavior": {
+        "trigger": "重新进入目录预览",
+        "resultState": "unread",
+        "cleanup": [
+          "清除处理中和完成提示",
+          "恢复 2 条未读徽章"
+        ]
+      },
+      "readOnly": false,
+      "notificationBehavior": null,
+      "accessibility": {
+        "name": "徽章 Badge目录预览",
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space"
+        ]
+      }
+    }
+  },
+  "heroContract": {
+    "sourceScenarioId": "badge-hero",
+    "subject": "订单处理状态",
+    "mainScene": "订单处理状态",
+    "teachingPoint": "Badge 用短文本把当前事实贴在对象旁边，用户能快速读到提示，但提示本身不承担动作。",
+    "recognitionProof": {
+      "wholeObjectForm": "订单行中的对象标题、状态徽章和配送信息",
+      "structuralAnchors": [
+        "订单对象",
+        "短状态徽章",
+        "状态说明"
+      ],
+      "partRelationships": [
+        "徽章靠近它说明的订单对象，颜色和短文本一起表达当前事实"
+      ],
+      "plausibleAlternativeReading": "也可能被误认为是可点击按钮或主题标签"
+    },
+    "stateCount": 3,
+    "primaryChanges": [
+      "待处理",
+      "备货中",
+      "已发货"
+    ],
+    "reentry": "共享图标按钮重新播放",
+    "reducedMotion": "直接停在最终状态。"
+  },
+  "sections": [
+    {
+      "id": "badge-hero",
+      "role": "hero",
+      "title": "Badge 为什么要贴在对象旁边？",
+      "headingPlan": {
+        "outerTitle": "订单状态从待处理到已发货",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Badge 用短文本提示当前事实、数量或提醒，不负责承载操作、对象详情或主题筛选。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "订单处理状态里，Badge 不是一颗装饰色块，而是贴着订单对象的短提示，让用户不用打开详情就能读到当前事实。"
+        },
+        {
+          "type": "bullet",
+          "text": "开始时：订单旁显示待处理，用户知道它还没有进入物流。"
+        },
+        {
+          "type": "bullet",
+          "text": "完成后：订单旁变成已发货，颜色、文字和对象关系一起保留。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "Badge 为什么要贴在对象旁边？只展示订单处理状态中的一个清楚例子。",
+      "demoKind": "narrative",
+      "visibleCopy": {
+        "labels": [
+          "徽章 Badge",
+          "订单状态"
+        ],
+        "states": [
+          "待处理",
+          "备货中",
+          "已发货"
+        ],
+        "feedback": [
+          "短提示贴着对象出现",
+          "状态文字和颜色共同表达事实"
+        ]
+      },
+      "effectLogic": {
+        "playback": "hero-autoplay-on-visible",
+        "states": [
+          "pending",
+          "processing",
+          "shipped"
+        ],
+        "primaryChanges": [
+          "订单旁的徽章文字更新",
+          "订单主体和上下文保持不变"
+        ],
+        "completion": "hold-final",
+        "reentry": "shared-icon-replay",
+        "reducedMotion": "直接保留最终状态，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "badge-confusion",
+      "role": "confusion",
+      "title": "徽章 Badge、标签 Tag 和状态 State，什么时候不能互换？",
+      "headingPlan": {
+        "outerTitle": "徽章与相邻表达的职责分界",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Badge 的身份来自它贴着对象表达短事实、数量或提醒，而不是来自胶囊形状。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "当用户要快速读取对象当前的事实或数量，使用 Badge；[[标签|tag]] ≠ [[状态|state]]，外形相似也不代表职责相同。"
+        },
+        {
+          "type": "bullet",
+          "text": "想表达“网页基础、响应式、入门”这样的可组合分类，处理的是 Tag。"
+        },
+        {
+          "type": "bullet",
+          "text": "想记录页面当前记住的事实和它如何被操作改变，处理的是 State；Badge 只负责把短结果读给用户。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "徽章 Badge、标签 Tag 和状态 State，什么时候不能互换？只展示订单处理状态中的一个清楚例子。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "徽章 Badge",
+          "标签 Tag",
+          "状态 State"
+        ],
+        "states": [],
+        "feedback": [
+          "先判断用户要读取什么，再选择表达方式"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "badge-anatomy",
+      "role": "anatomy",
+      "title": "徽章 Badge 由哪些真实部分组成？",
+      "headingPlan": {
+        "outerTitle": "徽章 Badge 在真实 DOM 中的组成",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "徽章的标注应该能在真实 DOM 中找到对象、徽章、文字、语气和上下文关系。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "看订单处理状态里的真实界面：每个标注都对应一个页面部件，不用图片坐标猜它说明了谁。"
+        },
+        {
+          "type": "bullet",
+          "text": "徽章贴着订单对象出现，离开对象就会失去可读的上下文。"
+        },
+        {
+          "type": "bullet",
+          "text": "这里的结构预览保持只读，点击编号或说明行查看真实部件的位置。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "徽章 Badge 由哪些真实部分组成？只展示订单处理状态中的一个清楚例子。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "订单对象",
+          "徽章",
+          "徽章文字",
+          "语气",
+          "上下文"
+        ],
+        "states": [
+          "静态结构",
+          "定位部件"
+        ],
+        "feedback": [
+          "标注跟随真实 DOM"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      }
+    },
+    {
+      "id": "badge-variants",
+      "role": "variants",
+      "title": "徽章 Badge 有哪些组件级变体？",
+      "headingPlan": {
+        "outerTitle": "徽章 Badge 自身状态的最小对照",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Variants 只描述徽章本身的语气、信息密度和语义用途，不带入完整订单流程。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "徽章的变体只回答“它要提示哪一类短事实”，不扩展成按钮、卡片或网络请求。"
+        },
+        {
+          "type": "bullet",
+          "text": "状态徽章表达当前进度，数量徽章表达未读或待处理数量，提醒徽章表达需要注意的事实。"
+        },
+        {
+          "type": "bullet",
+          "text": "每张卡只放一个代表性徽章，说明颜色和文字为什么适合这个语义。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "徽章 Badge 有哪些组件级变体？只展示订单处理状态中的一个清楚例子。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "处理中",
+          "已完成",
+          "需要注意"
+        ],
+        "states": [],
+        "feedback": [
+          "组件级展示，不混入业务结果"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "badge-behavior-scenarios",
+      "role": "behavior-scenarios",
+      "title": "徽章 Badge 放进真实场景后怎样回应？",
+      "headingPlan": {
+        "outerTitle": "订单状态变化后的局部反馈",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Behavior Scenario 只模拟一个真实业务外壳、一个主要动作和一个贴近对象的短反馈，不做完整物流流程。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "场景围绕订单处理状态中的一个主要动作：先看到当前徽章，再看到处理中和最终状态，订单标题和上下文始终保留。"
+        },
+        {
+          "type": "bullet",
+          "text": "独立场景：订单状态从待处理更新为已发货。"
+        },
+        {
+          "type": "bullet",
+          "text": "本地模拟 Badge 的局部反馈，重新进入会清理当前结果并回到待处理。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "徽章 Badge 放进真实场景后怎样回应？只展示订单处理状态中的一个清楚例子。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [],
+        "states": [
+          "可操作",
+          "处理中",
+          "已完成"
+        ],
+        "feedback": [
+          "短状态贴着对象更新",
+          "结果可重置"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "idle",
+          "processing",
+          "success-or-failure"
+        ],
+        "primaryChanges": [
+          "主要动作进入处理中",
+          "对象旁的徽章和局部反馈更新"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留反馈顺序，不播放装饰性位移。"
+      }
+    },
+    {
+      "id": "badge-usage-scenarios",
+      "role": "usage-scenarios",
+      "title": "徽章 Badge什么时候用、什么时候不用？",
+      "headingPlan": {
+        "outerTitle": "用两个小案例判断是否适合",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "需要用短文本、数量或颜色提示一个紧邻对象的事实时用 Badge；需要承载操作或长说明时换成真正的控件或正文。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "徽章 Badge什么时候用、什么时候不用？先看任务边界，再看组件外观。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候用：用短标签让用户一眼知道订单正在处理、已完成或待处理。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候不用：超过一小段事实就用正文或说明面板，不要让 Badge 变成缩小的卡片。"
+        },
+        {
+          "type": "paragraph",
+          "text": "怎么判断：先看用户要完成的任务和内容关系，再选择职责准确的组件。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "徽章 Badge什么时候用、什么时候不用？只展示两个短案例，每个判断都配一个可读的小预览。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [],
+        "states": [],
+        "feedback": [
+          "每个判断配一个小案例"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "badge-agent-brief",
+      "role": "agent-brief",
+      "title": "怎样把徽章 Badge 需求交给 Agent？",
+      "headingPlan": {
+        "outerTitle": "徽章 Badge 实现时必须说清的边界",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "给 Agent 说清楚徽章说明谁、表达什么短事实、如何响应更新和如何被读屏理解，就能生成可验证的实现。",
+      "body": [
+        {
+          "type": "quote",
+          "text": "请使用共享 Badge 组件实现订单处理状态：把待处理、备货中、已发货作为贴近订单的短提示，徽章只表达当前事实，不承担点击动作、主题筛选或对象详情；保留清晰的文本语义、键盘可读性和 390px、320px 下的自然换行。",
+          "attrs": {
+            "variant": "agent-prompt"
+          }
+        }
+      ],
+      "callout": null,
+      "demoPurpose": null,
+      "demoKind": "none",
+      "visibleCopy": null,
+      "effectLogic": null
+    }
+  ],
+  "agentRequest": "请使用共享 Badge 组件实现订单处理状态：把待处理、备货中、已发货作为贴近订单的短提示，徽章只表达当前事实，不承担点击动作、主题筛选或对象详情；保留清晰的文本语义、键盘可读性和 390px、320px 下的自然换行。",
+  "acceptance": [
+    "徽章 Badge 的基础节点和可选节点按真实能力生成。",
+    "Hero 使用共享 Vue 组件并保留最终状态。",
+    "Anatomy 的标注来自真实 DOM，扩展节点不混入完整业务流程。",
+    "响应式宽度下徽章可以自然换行，不产生横向裁切。"
+  ],
+  "questions": [
+    {
+      "question": "徽章 Badge 最主要解决什么问题？",
+      "options": [
+        "用短文本提示对象当前的事实、数量或提醒",
+        "承载一个对象的全部媒体和详情动作",
+        "把内容归入多个可组合主题"
+      ],
+      "answer": "用短文本提示对象当前的事实、数量或提醒",
+      "explanation": "Badge 的职责是让用户快速读到贴近对象的短信息。"
+    },
+    {
+      "question": "为什么徽章要贴着它说明的对象？",
+      "options": [
+        "保留对象上下文，让短状态不被误读",
+        "因为徽章必须替代对象标题",
+        "因为离开对象后就会自动变成按钮"
+      ],
+      "answer": "保留对象上下文，让短状态不被误读",
+      "explanation": "徽章本身信息很短，需要附近的对象关系帮助理解。"
+    },
+    {
+      "question": "Badge、Tag 和 State 的区别是什么？",
+      "options": [
+        "Badge 提示短事实，Tag 表达分类，State 记住当前事实及其变化",
+        "它们只要长得像胶囊就完全相同",
+        "Badge 必须承载对象详情，Tag 必须负责提交动作"
+      ],
+      "answer": "Badge 提示短事实，Tag 表达分类，State 记住当前事实及其变化",
+      "explanation": "外观不能决定组件身份，用户任务和数据关系才是边界。"
+    }
+  ],
+  "takeaway": null,
+  "groupDecisions": {
+    "variants": {
+      "applicable": true,
+      "reason": "本词条有可从真实控件上识别的组件级呈现或状态差异，已配置静态变体组。"
+    },
+    "usageScenarios": {
+      "applicable": true,
+      "reason": "本词条存在明确的适用与不适用边界，已配置两个短案例和可见预览。"
+    }
+  }
+}

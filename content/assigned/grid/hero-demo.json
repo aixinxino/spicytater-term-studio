@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "nodeId": "grid-hero-demo",
+  "renderMode": "configured-demo",
+  "engineKey": "configured-demo",
+  "templateKey": "concept-hero",
+  "playbackMode": "hero-autoplay",
+  "canvasLayout": "subject-fill",
+  "eyebrow": "课程总览的卡片网格",
+  "title": "四张卡片怎样自动放进网格？",
+  "heroStoryboard": "进入课程总览后，先看到课程、时长、进度和待复习四张卡片沿一列堆叠，再进入正在建立轨道，最后停在四张卡片进入两列网格并保持统一间距。",
+  "conceptHero": {
+    "kind": "grid",
+    "subjectLabel": "课程总览",
+    "sceneLabel": "Grid · 行列轨道 → 网格项目",
+    "title": "四张卡片怎样自动放进网格？",
+    "description": "Grid 让一个容器统一安排课程卡片的行、列、间距和占位。",
+    "controlLabel": "网格规则",
+    "idleValue": "四张卡片单列堆叠",
+    "processingValue": "正在建立行列轨道",
+    "successValue": "网格已铺开",
+    "resultIdle": "先看同一组课程信息还没有共享行列规则。",
+    "resultProcessing": "容器正在给网格项目分配列、行和间距。",
+    "resultSuccess": "课程信息进入清晰网格，用户可以快速扫读。",
+    "action": "铺开网格",
+    "processingAction": "建立轨道中…",
+    "successAction": "网格已铺开",
+    "sceneType": "grid-layout",
+    "sourceScenarioId": "grid-hero",
+    "autoplay": true
+  }
+}

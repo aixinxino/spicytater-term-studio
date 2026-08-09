@@ -1,0 +1,151 @@
+{
+  "status": "approved",
+  "version": "4.0.0",
+  "subject": {
+    "slug": "list",
+    "title": "列表"
+  },
+  "contentAuthority": "content-spec.json",
+  "layoutPrinciple": "布局示例只保留本周任务这一张代表性列表，让顺序、项目、内容和局部动作成为可观察的关系。",
+  "sharedCanvas": {
+    "width": "full",
+    "maxWidth": "1200px",
+    "sidePadding": "clamp(16px, 4vw, 48px)",
+    "background": "surface"
+  },
+  "tokens": {
+    "radiusCard": 12,
+    "radiusControl": 9,
+    "gapSection": 40,
+    "gapCard": 16,
+    "actionColor": "var(--ui-action)",
+    "mutedSurface": "var(--ui-surface-muted)"
+  },
+  "typography": {
+    "titleWeight": 700,
+    "sectionWeight": 700,
+    "bodyWeight": 400,
+    "labelWeight": 600,
+    "allowedWeights": [
+      400,
+      500,
+      600,
+      700
+    ]
+  },
+  "responsive": {
+    "breakpoints": [
+      1440,
+      720,
+      390,
+      320
+    ],
+    "rule": "桌面保持顺序标记、项目内容和局部动作的一行关系；390px 与 320px 可让动作换行，但不能让整页横向滚动，也不能丢失项目顺序。"
+  },
+  "roleModel": {
+    "required": [
+      "hero",
+      "confusion",
+      "anatomy",
+      "agent-brief"
+    ],
+    "optional": [
+      "variants",
+      "behavior-scenarios",
+      "usage-scenarios"
+    ],
+    "agentLast": true
+  },
+  "changingTextContract": {
+    "rule": "项目标题、截止时间、按钮文案和结果提示只在本周任务这一局部序列内同步更新。"
+  },
+  "sectionMapping": [
+    {
+      "role": "hero",
+      "template": "hero-autoplay",
+      "title": "为什么任务适合先做成列表？"
+    },
+    {
+      "role": "confusion",
+      "template": "confusion",
+      "title": "列表和表格、卡片网格，什么时候不能互换？"
+    },
+    {
+      "role": "anatomy",
+      "template": "component-anatomy",
+      "title": "列表由哪些真实部分组成？"
+    },
+    {
+      "role": "variants",
+      "template": "variants-grid",
+      "title": "列表的内容密度和动作差异"
+    },
+    {
+      "role": "usage-scenarios",
+      "template": "usage-scenarios",
+      "title": "列表什么时候用、什么时候不用？"
+    },
+    {
+      "role": "agent-brief",
+      "template": "agent-quote",
+      "title": "怎样把列表需求交给 Agent？"
+    }
+  ],
+  "sections": [
+    {
+      "role": "hero",
+      "id": "list-hero",
+      "layout": "single-subject-card"
+    },
+    {
+      "role": "confusion",
+      "id": "list-confusion",
+      "layout": "content"
+    },
+    {
+      "role": "anatomy",
+      "id": "list-anatomy",
+      "layout": "centered-anatomy"
+    },
+    {
+      "role": "variants",
+      "id": "list-variants",
+      "layout": "comparison-grid-natural"
+    },
+    {
+      "role": "usage-scenarios",
+      "id": "list-usage-scenarios",
+      "layout": "comparison-grid-natural"
+    },
+    {
+      "role": "agent-brief",
+      "id": "list-agent-brief",
+      "layout": "quote-last"
+    }
+  ],
+  "catalogPreviewLayout": {
+    "template": "list",
+    "rows": 1,
+    "representativeOnly": true,
+    "centered": true,
+    "maxWidth": "348px",
+    "caption": "本周任务的顺序项目和局部动作",
+    "comparisonZoneMatrix": {
+      "groupId": "list-catalog-single-subject",
+      "cardIds": [
+        "list-catalog-subject"
+      ],
+      "tracks": [
+        {
+          "id": "list-catalog-subject-track",
+          "semanticRole": "primary-subject",
+          "targets": {
+            "list-catalog-subject": "list-catalog-layout"
+          },
+          "alignment": "stretch-to-natural-row"
+        }
+      ],
+      "nonHomologousPolicy": "use-noncomparative-layout"
+    }
+  }
+}

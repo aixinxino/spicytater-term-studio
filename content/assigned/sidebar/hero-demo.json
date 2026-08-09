@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "nodeId": "sidebar-hero-demo",
+  "renderMode": "configured-demo",
+  "engineKey": "configured-demo",
+  "templateKey": "concept-hero",
+  "playbackMode": "hero-autoplay",
+  "canvasLayout": "subject-fill",
+  "eyebrow": "阅读页的章节目录侧边栏",
+  "title": "阅读页为什么需要一块侧边栏？",
+  "heroStoryboard": "进入阅读页后，先看到正文独占空间，再进入正在安排侧栏，最后停在左侧目录和右侧正文并列、当前章节被高亮的结果。",
+  "conceptHero": {
+    "kind": "sidebar",
+    "subjectLabel": "章节目录",
+    "sceneLabel": "Sidebar · 辅助区域 → 主内容",
+    "title": "阅读页为什么需要一块侧边栏？",
+    "description": "Sidebar 把目录放到正文旁边，让定位和连续阅读同时成立。",
+    "controlLabel": "页面骨架",
+    "idleValue": "目录未显示",
+    "processingValue": "正在安排侧栏",
+    "successValue": "目录与正文已并列",
+    "resultIdle": "先看正文还没有为章节定位保留独立区域。",
+    "resultProcessing": "正在给目录和主内容分配页面空间。",
+    "resultSuccess": "当前章节可以定位，正文仍保持连续阅读宽度。",
+    "action": "显示目录",
+    "processingAction": "安排侧栏中…",
+    "successAction": "目录已显示",
+    "sceneType": "sidebar-layout",
+    "sourceScenarioId": "sidebar-hero",
+    "autoplay": true
+  }
+}

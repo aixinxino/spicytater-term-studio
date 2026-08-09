@@ -1,0 +1,384 @@
+{
+  "schemaVersion": 3,
+  "slug": "checkbox",
+  "subject": {
+    "title": "复选框 Checkbox",
+    "englishName": "Checkbox",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "variants",
+    "behavior-scenarios",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "checkbox-anatomy",
+    "checkbox-variants",
+    "checkbox-behavior-scenarios",
+    "checkbox-usage-scenarios"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "checkbox-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "checkbox",
+        "label": "野餐用品",
+        "placeholder": "选择用品"
+      },
+      "parts": [
+        {
+          "key": "group",
+          "dataAnatomyPart": "group",
+          "number": 1,
+          "title": "Checkbox 组",
+          "english": "fieldset",
+          "description": "标题把多个独立项目归到同一份清单。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=group]"
+        },
+        {
+          "key": "control",
+          "dataAnatomyPart": "control",
+          "number": 2,
+          "title": "真实控件",
+          "english": "input[type=checkbox]",
+          "description": "每个真实 input 单独维护自己的 checked。",
+          "placement": "left",
+          "targetSelector": "[data-anatomy-part=control]"
+        },
+        {
+          "key": "label",
+          "dataAnatomyPart": "label",
+          "number": 3,
+          "title": "选项文字",
+          "english": "label",
+          "description": "文字和控件属于同一个选择路径，点击目标保持清楚。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=label]"
+        },
+        {
+          "key": "indicator",
+          "dataAnatomyPart": "indicator",
+          "number": 4,
+          "title": "checked indicator",
+          "english": "checked indicator",
+          "description": "方框和 checked 一起表达当前项目是否保留。",
+          "placement": "left",
+          "targetSelector": "[data-anatomy-part=indicator]"
+        },
+        {
+          "key": "feedback",
+          "dataAnatomyPart": "feedback",
+          "number": 5,
+          "title": "组级结果",
+          "english": "group feedback",
+          "description": "组附近统一总结当前已选项目。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=feedback]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "mode": "static-read-only",
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和右侧结构说明可以点击；Checkbox 选项本身只展示结构，不改变 checked。",
+        "keyboardPin": [
+          "编号和右侧结构说明"
+        ],
+        "hoverExitRestore": "标注悬停退出后恢复当前 pinned 部位。",
+        "reducedMotion": "保持静态布局。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "编号与真实 DOM 部位对应",
+          "右侧说明定位当前结构"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "checkbox-anatomy"
+    },
+    "variants": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+    "templateKey": "variants-grid",
+    "variantsLayout": "four-column",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "Variants · 组件自身的展示状态",
+      "title": "Checkbox 的状态如何展示？",
+    "description": "四个变体分别表达未选、已选、禁用和半选，仍属于同一个多选控件。",
+      "effectLogic": null,
+      "variants": [
+        {
+          "id": "checkbox-unchecked",
+          "sourceScenarioId": "checkbox-variant-unchecked",
+          "eyebrow": "默认",
+          "title": "未选中",
+          "componentType": "Checkbox",
+          "presentation": "control",
+          "visualStyle": "空方框，等待选择",
+          "semanticPurpose": "表达当前项目尚未保留",
+          "componentStates": [
+            "unchecked"
+          ],
+          "usageNote": "适合用户还没有选择的项目。",
+          "label": "带水壶",
+          "selected": false,
+          "kind": "checkbox"
+        },
+        {
+          "id": "checkbox-checked",
+          "sourceScenarioId": "checkbox-variant-checked",
+          "eyebrow": "已选",
+          "title": "已选中",
+          "componentType": "Checkbox",
+          "presentation": "control",
+          "visualStyle": "方框填充并显示勾号",
+          "semanticPurpose": "表达当前项目已经保留",
+          "componentStates": [
+            "checked"
+          ],
+          "usageNote": "多个 Checkbox 可以同时处于这个状态。",
+          "label": "带水壶",
+          "selected": true,
+          "kind": "checkbox"
+        },
+        {
+          "id": "checkbox-disabled",
+          "sourceScenarioId": "checkbox-variant-disabled",
+          "eyebrow": "不可用",
+          "title": "禁用",
+          "componentType": "Checkbox",
+          "presentation": "control",
+          "visualStyle": "降低对比度且不能操作",
+          "semanticPurpose": "表达当前条件下暂时不能选择",
+          "componentStates": [
+            "disabled"
+          ],
+          "usageNote": "要同时说明为什么暂不可选。",
+          "label": "带水壶",
+          "disabled": true,
+          "kind": "checkbox"
+        },
+        {
+          "id": "checkbox-indeterminate",
+          "sourceScenarioId": "checkbox-variant-indeterminate",
+          "eyebrow": "部分选择",
+          "title": "半选",
+          "componentType": "Checkbox",
+          "presentation": "control",
+          "visualStyle": "显示横线而不是完整勾号",
+          "semanticPurpose": "表达下级项目只选中了一部分",
+          "componentStates": [
+            "indeterminate"
+          ],
+          "usageNote": "常用于父级清单，不代表所有子项都已选。",
+          "label": "野餐用品",
+          "indeterminate": true,
+          "kind": "checkbox"
+        }
+      ],
+      "id": "checkbox-variants",
+      "role": "variants"
+    },
+    "behavior-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "behavior-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "Behavior Scenario · 多选并保存",
+      "title": "用户勾选野餐用品后，清单结果怎样局部更新？",
+    "description": "清单项目可以同时成立，保存后用全局消息反馈，不在卡片底部重复结果。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留当前清单结果，不播放装饰性移动。"
+      },
+      "scenarios": [
+        {
+          "id": "checkbox-picnic-list",
+          "sourceScenarioId": "checkbox-behavior-picnic-list",
+          "eyebrow": "清单操作",
+          "title": "周末野餐清单",
+          "helper": "可以同时勾选多个需要准备的用品。",
+          "shell": {
+            "mode": "surface",
+            "kind": "清单卡片",
+            "title": "周末野餐清单",
+            "detail": "把需要准备的项目一起勾选。"
+          },
+          "choiceControl": {
+            "type": "checkbox",
+            "name": "checkbox-picnic-list",
+            "legend": "准备带什么",
+            "initialChecked": [
+              "water"
+            ],
+            "required": true,
+            "localResult": "已选 {selectedLabels}",
+            "options": [
+              {
+                "id": "water",
+                "label": "带水壶",
+                "detail": "路上补充饮水"
+              },
+              {
+                "id": "mat",
+                "label": "带野餐垫",
+                "detail": "到公园后铺开"
+              },
+              {
+                "id": "fruit",
+                "label": "准备水果",
+                "detail": "切好后装盒"
+              }
+            ]
+          },
+          "value": {
+            "title": "已选项目会一起保留",
+            "detail": "每个 Checkbox 独立变化，组级摘要跟随更新。"
+          },
+          "action": {
+            "kind": "button",
+            "label": "保存清单",
+            "processingLabel": "保存中",
+            "successLabel": "清单已保存",
+            "durationMs": 700,
+            "requiredPattern": "choice"
+          },
+          "feedback": {
+            "idle": "选择项目后保存清单。",
+            "processing": "正在保存这份本地清单。",
+            "success": "清单已保存，已选项目保持不变。",
+            "failure": "保存未完成，请重新尝试。"
+          },
+          "resetLabel": "重新演示",
+          "states": {
+            "idle": {
+              "badge": "已选 1 项",
+              "tone": "info"
+            },
+            "processing": {
+              "badge": "处理中",
+              "tone": "info"
+            },
+            "success": {
+              "badge": "已保存",
+              "tone": "success"
+            }
+          },
+        "notificationMode": "shared-message-host"
+        ,"surfaceActionLayout": "inline-end"
+        ,"showSurfaceReset": false
+        }
+      ],
+      "id": "checkbox-behavior-scenarios",
+      "role": "behavior-scenarios"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+    "templateKey": "usage-scenarios",
+    "usageLayout": "side-by-side",
+    "showUsageSummaries": false,
+    "flattenUsagePreviews": true,
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "Usage Scenarios · 一个案例说明一个判断",
+      "title": "什么时候用 Checkbox，怎么避免把它当成单选？",
+      "description": "每个判断只放一个小案例，不重复堆叠可用不可用列表。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留案例内容。"
+      },
+      "usageItems": [
+        {
+          "id": "checkbox-use-picnic",
+          "sourceScenarioId": "checkbox-usage-picnic",
+          "judgment": "use",
+          "title": "多个偏好可以同时成立",
+          "summary": "野餐用品可以一起准备，用 Checkbox 让每个项目独立保留。",
+          "preview": {
+            "kind": "checkbox",
+            "eyebrow": "野餐清单小案例",
+            "title": "准备带什么",
+            "detail": "可以同时勾选多个项目",
+            "radioName": "checkbox-usage-picnic",
+            "initialValues": [
+              "water"
+            ],
+            "options": [
+              {
+                "id": "water",
+                "label": "带水壶",
+                "detail": "路上补充饮水"
+              },
+              {
+                "id": "fruit",
+                "label": "准备水果",
+                "detail": "切好后装盒"
+              }
+            ]
+          }
+        },
+        {
+          "id": "checkbox-avoid-delivery",
+          "sourceScenarioId": "checkbox-usage-delivery",
+          "judgment": "avoid",
+          "title": "答案只能成立一个",
+          "summary": "配送方式只能选一种，应该改用 Radio，不要让 Checkbox 制造错误的多选暗示。",
+          "preview": {
+            "kind": "radio",
+            "eyebrow": "结算页小案例",
+            "title": "配送方式",
+            "detail": "只能选择一种",
+            "radioName": "checkbox-usage-delivery",
+            "initialValue": "delivery",
+            "options": [
+              {
+                "id": "delivery",
+                "label": "配送到家",
+                "detail": "预计明天送达"
+              },
+              {
+                "id": "store",
+                "label": "到店取餐",
+                "detail": "准备好后到店领取"
+              }
+            ]
+          }
+        }
+      ],
+      "id": "checkbox-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

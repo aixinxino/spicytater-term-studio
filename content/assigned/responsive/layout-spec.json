@@ -1,0 +1,141 @@
+{
+  "status": "approved",
+  "version": "4.0.0",
+  "subject": {
+    "slug": "responsive",
+    "title": "响应式布局"
+  },
+  "contentAuthority": "content-spec.json",
+  "layoutPrinciple": "布局示例只保留活动列表这一组内容，让断点、流体宽度、列数变化和窄屏单列成为可观察的事实。",
+  "sharedCanvas": {
+    "width": "full",
+    "maxWidth": "1200px",
+    "sidePadding": "clamp(16px, 4vw, 48px)",
+    "background": "surface"
+  },
+  "tokens": {
+    "radiusCard": 12,
+    "radiusControl": 9,
+    "gapSection": 40,
+    "gapCard": 16,
+    "actionColor": "var(--ui-action)",
+    "mutedSurface": "var(--ui-surface-muted)"
+  },
+  "typography": {
+    "titleWeight": 700,
+    "sectionWeight": 700,
+    "bodyWeight": 400,
+    "labelWeight": 600,
+    "allowedWeights": [
+      400,
+      500,
+      600,
+      700
+    ]
+  },
+  "responsive": {
+    "breakpoints": [
+      1440,
+      720,
+      390,
+      320
+    ],
+    "rule": "桌面展示三列活动卡；720px 以下降为两列，390px 和 320px 优先单列，内容保持可读且不制造页面横向滚动。"
+  },
+  "roleModel": {
+    "required": [
+      "hero",
+      "confusion",
+      "anatomy",
+      "agent-brief"
+    ],
+    "optional": [
+      "variants",
+      "behavior-scenarios",
+      "usage-scenarios"
+    ],
+    "agentLast": true
+  },
+  "changingTextContract": {
+    "rule": "响应式状态、按钮文案和结果提示只在活动列表同一局部序列内同步更新。"
+  },
+  "sectionMapping": [
+    {
+      "role": "hero",
+      "template": "hero-autoplay",
+      "title": "同一组活动卡怎样适应手机？"
+    },
+    {
+      "role": "confusion",
+      "template": "confusion",
+      "title": "响应式布局和 Grid、CSS，什么时候不能互换？"
+    },
+    {
+      "role": "anatomy",
+      "template": "component-anatomy",
+      "title": "响应式布局由哪些真实部分组成？"
+    },
+    {
+      "role": "usage-scenarios",
+      "template": "usage-scenarios",
+      "title": "响应式布局什么时候用、什么时候不用？"
+    },
+    {
+      "role": "agent-brief",
+      "template": "agent-quote",
+      "title": "怎样把响应式需求交给 Agent？"
+    }
+  ],
+  "sections": [
+    {
+      "role": "hero",
+      "id": "responsive-hero",
+      "layout": "single-subject-card"
+    },
+    {
+      "role": "confusion",
+      "id": "responsive-confusion",
+      "layout": "content"
+    },
+    {
+      "role": "anatomy",
+      "id": "responsive-anatomy",
+      "layout": "centered-anatomy"
+    },
+    {
+      "role": "usage-scenarios",
+      "id": "responsive-usage-scenarios",
+      "layout": "comparison-grid-natural"
+    },
+    {
+      "role": "agent-brief",
+      "id": "responsive-agent-brief",
+      "layout": "quote-last"
+    }
+  ],
+  "catalogPreviewLayout": {
+    "template": "responsive",
+    "rows": 1,
+    "representativeOnly": true,
+    "centered": true,
+    "maxWidth": "320px",
+    "caption": "周末活动列表的桌面与手机排列",
+    "comparisonZoneMatrix": {
+      "groupId": "responsive-catalog-single-subject",
+      "cardIds": [
+        "responsive-catalog-subject"
+      ],
+      "tracks": [
+        {
+          "id": "responsive-catalog-subject-track",
+          "semanticRole": "primary-subject",
+          "targets": {
+            "responsive-catalog-subject": "responsive-catalog-items"
+          },
+          "alignment": "stretch-to-natural-responsive"
+        }
+      ],
+      "nonHomologousPolicy": "use-noncomparative-layout"
+    }
+  }
+}

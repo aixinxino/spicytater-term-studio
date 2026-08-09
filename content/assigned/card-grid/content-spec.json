@@ -1,0 +1,470 @@
+{
+  "subject": {
+    "title": "卡片网格",
+    "englishName": "Card Grid",
+    "slug": "card-grid",
+    "audience": "普通人",
+    "category": "前端与交互",
+    "subcategory": "页面布局",
+    "subcategoryKey": "PAGE_LAYOUT"
+  },
+  "pageGoal": "看懂重复内容如何排成可扫描的卡片网格，并能区分卡片网格的内容职责与 Grid、Flex 的排列规则。",
+  "catalogScene": "几张活动卡要排成整齐网格，用户扫一眼就能比较同类信息。",
+  "catalogPreview": {
+    "schemaVersion": 2,
+    "templateKey": "card-grid",
+    "sourceScenarioId": "card-grid-catalog-preview",
+    "visibleLabels": [
+      "Card Grid",
+      "周末活动",
+      "网格已铺开"
+    ],
+    "caption": "两张活动卡从单列变成等宽网格。",
+    "behaviorContract": {
+      "schemaVersion": 2,
+      "sourceScenarioId": "card-grid-catalog-preview",
+      "scene": "几张活动卡要排成整齐网格，用户扫一眼就能比较同类信息。",
+      "sceneCausality": {
+        "actor": "正在挑选周末活动的用户",
+        "situation": "活动信息连续堆叠，用户难以快速比较时间和地点",
+        "naturalAction": "铺开网格",
+        "subject": "同一活动列表中的两张重复卡片",
+        "before": "卡片按一列连续堆叠，比较成本较高",
+        "after": "同类卡片形成稳定的列和行，信息更容易扫读",
+        "usefulConsequence": "用户能在同一视野比较多张活动卡片"
+      },
+      "promise": "点击“铺开网格”后，同一组活动卡片会按统一列宽和间距排列。",
+      "visibleSubject": {
+        "id": "card-grid-catalog-subject",
+        "kind": "term-catalog-card",
+        "label": "周末活动卡片网格"
+      },
+      "control": {
+        "id": "card-grid-catalog-control",
+        "kind": "button",
+        "label": "铺开网格",
+        "interactive": true,
+        "directTrigger": true,
+        "valueSemantic": {
+          "kind": "layout-arrangement",
+          "unit": "列和行"
+        }
+      },
+      "initialValue": {
+        "value": "stacked",
+        "semanticKind": "layout-arrangement",
+        "unit": "列和行",
+        "visible": "卡片单列"
+      },
+      "userAction": {
+        "event": "activate:card-grid-catalog-control",
+        "targetId": "card-grid-catalog-control",
+        "description": "铺开网格"
+      },
+      "processingState": {
+        "required": true,
+        "stateId": "processing",
+        "duplicateActivation": "blocked",
+        "disabledControlIds": [
+          "card-grid-catalog-control"
+        ],
+        "visibleEvidence": "正在为活动卡片分配列和行，按钮暂时不能重复触发。"
+      },
+      "resultValue": {
+        "value": "grid",
+        "semanticKind": "layout-arrangement",
+        "unit": "列和行",
+        "visible": "网格已铺开"
+      },
+      "resultMode": "subject-effect",
+      "visibleResult": {
+        "summary": "网格已铺开",
+        "value": "网格已铺开",
+        "valueRef": "resultValue.visible",
+        "effectRefs": [
+          "card-grid-catalog-effect"
+        ]
+      },
+      "observableEffects": [
+        {
+          "id": "card-grid-catalog-effect",
+          "targetId": "card-grid-catalog-layout",
+          "property": "grid-template-columns",
+          "from": "1fr",
+          "to": "repeat(2, minmax(0, 1fr))",
+          "visibleEvidence": "活动卡片进入两列网格，列宽和间距保持一致。",
+          "persistence": "until-reset"
+        }
+      ],
+      "stateModel": {
+        "initial": "stacked",
+        "states": [
+          "stacked",
+          "processing",
+          "grid"
+        ],
+        "transitions": [
+          {
+            "from": "stacked",
+            "event": "activate:card-grid-catalog-control",
+            "to": "processing"
+          },
+          {
+            "from": "processing",
+            "event": "local result",
+            "to": "grid"
+          }
+        ]
+      },
+      "failureBehavior": {
+        "trigger": null,
+        "retainedValueRef": "initialValue.value",
+        "visibleEvidence": "卡片网格小案例不展开失败流程。",
+        "recoveryAction": "重新进入目录预览。"
+      },
+      "resetBehavior": {
+        "trigger": "重新进入目录预览",
+        "resultState": "stacked",
+        "cleanup": [
+          "恢复卡片单列的初始布局",
+          "清除处理中和完成提示"
+        ]
+      },
+      "readOnly": false,
+      "notificationBehavior": null,
+      "accessibility": {
+        "name": "周末活动卡片网格目录预览",
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space"
+        ]
+      },
+      "preview": {
+        "title": "周末活动",
+        "summary": "两张卡片单列",
+        "description": "卡片网格让同类内容沿统一列宽和间距排列，方便快速比较。",
+        "action": "铺开网格",
+        "processingAction": "建立网格中…",
+        "successAction": "网格已铺开",
+        "successSummary": "两张卡片进入两列网格",
+        "visualGrammar": {
+          "kind": "layout",
+          "model": "card-grid",
+          "visibleItems": 2,
+          "columns": 2,
+          "rows": 1
+        },
+        "cards": [
+          {
+            "label": "城市慢跑",
+            "value": "周六 09:00"
+          },
+          {
+            "label": "周末市集",
+            "value": "周六 14:00"
+          }
+        ]
+      }
+    }
+  },
+  "heroContract": {
+    "sourceScenarioId": "card-grid-hero",
+    "subject": "周末活动的卡片网格",
+    "mainScene": "用户需要同时比较多项活动，页面要把重复的活动信息排成可扫描的卡片集合",
+    "teachingPoint": "Card Grid 是一组同类内容的页面呈现方式；它依赖列、行和间距形成稳定重复关系，不等于某一种 CSS 属性，也不替代卡片内部的语义结构。",
+    "recognitionProof": {
+      "wholeObjectForm": "一组拥有相同结构、按列和行重复出现的活动卡片",
+      "structuralAnchors": [
+        "重复的卡片外壳",
+        "卡片之间统一的列宽和间距"
+      ],
+      "partRelationships": [
+        "同级卡片共享网格容器，列和行负责位置，卡片内部仍保留自己的标题、时间和操作"
+      ],
+      "plausibleAlternativeReading": "也可能被误认为是几张随意堆放的独立卡片"
+    },
+    "stateCount": 3,
+    "primaryChanges": [
+      "活动卡片从单列变成多列",
+      "同类信息沿统一列宽排列",
+      "卡片间距和内容顺序保持稳定"
+    ],
+    "reentry": "共享图标按钮重新播放",
+    "reducedMotion": "直接停在卡片已经形成网格的最终结果。"
+  },
+  "sections": [
+    {
+      "id": "card-grid-hero",
+      "role": "hero",
+      "title": "为什么活动卡片适合排成网格？",
+      "headingPlan": {
+        "outerTitle": "卡片网格让同类信息更容易比较",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "卡片网格把结构相同的活动信息放进同一个重复容器，让用户在同一视野里比较多个对象。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "一张活动卡片通常都有标题、时间、地点和操作。当这些信息属于同一类对象时，Card Grid 会让它们共享列宽、行关系和间距，阅读路径更清楚。"
+        },
+        {
+          "type": "bullet",
+          "text": "开始时：卡片一张接一张，用户需要不断上下移动来比较活动。"
+        },
+        {
+          "type": "bullet",
+          "text": "完成后：卡片形成稳定网格，同类字段在相近位置出现，比较更快。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "为什么活动卡片适合排成网格？只展示同一组周末活动卡片从单列到网格的真实布局变化。",
+      "demoKind": "narrative",
+      "visibleCopy": {
+        "labels": [
+          "Card Grid · 重复内容",
+          "列",
+          "行",
+          "统一间距"
+        ],
+        "states": [
+          "卡片单列",
+          "正在建立网格",
+          "网格已铺开"
+        ],
+        "feedback": [
+          "同类卡片共享页面规则",
+          "卡片内部语义保持不变"
+        ]
+      },
+      "effectLogic": {
+        "playback": "hero-autoplay-on-visible",
+        "states": [
+          "stacked",
+          "processing",
+          "grid"
+        ],
+        "primaryChanges": [
+          "卡片从单列变为多列",
+          "列和行关系变清楚",
+          "重复卡片保持统一间距"
+        ],
+        "completion": "hold-final",
+        "reentry": "shared-icon-replay",
+        "reducedMotion": "保留网格最终结果，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "card-grid-confusion",
+      "role": "confusion",
+      "title": "卡片网格和 Grid、Flex，什么时候不能互换？",
+      "headingPlan": {
+        "outerTitle": "内容角色和排列规则的职责分界",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "Card Grid 描述一组重复内容的页面呈现，[[Grid 布局|grid]] 是常用的二维排列规则，[[Flex 布局|flex]] 更适合处理一条轴上的排列；三者职责不同。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "当需求是展示多张结构相同的活动卡片时，定义 Card Grid；[[Grid 布局|grid]] 负责列和行，[[Flex 布局|flex]] 可以负责卡片内部一行按钮或标签的排列。卡片网格 ≠ Grid 属性，也不是 Flex 的另一个名字。"
+        },
+        {
+          "type": "bullet",
+          "text": "想改变重复内容的对象和字段，处理的是 Card Grid 的内容结构；想改变二维列行关系，处理的是 Grid。"
+        },
+        {
+          "type": "bullet",
+          "text": "想让一张卡片里的标签沿一条轴排列，可以使用 Flex；但 Flex 不会自动决定哪些内容应该成为同级卡片。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "卡片网格和 Grid、Flex，什么时候不能互换？只保留活动卡片这一组重复内容作为判断依据。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "卡片网格 Card Grid",
+          "二维排列 Grid",
+          "一轴排列 Flex"
+        ],
+        "states": [],
+        "feedback": [
+          "先判断问题属于内容集合还是排列规则"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "card-grid-anatomy",
+      "role": "anatomy",
+      "title": "卡片网格由哪些真实部分组成？",
+      "headingPlan": {
+        "outerTitle": "Card Grid 在真实 DOM 中的组成",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "卡片网格的关键不是四张背景色相同的卡片，而是容器、列、行、卡片和间距之间的真实关系。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "看活动列表的真实界面：标注会落在网格容器、列、行、单张卡片和卡片间距上。"
+        },
+        {
+          "type": "bullet",
+          "text": "点击编号或说明行可以固定当前部件，悬停离开后恢复已固定的部件。"
+        },
+        {
+          "type": "bullet",
+          "text": "标注来自真实 DOM 的部件，不用图片坐标猜测网格位置。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "卡片网格由哪些真实部分组成？只展示活动卡片、容器和列行间距的可定位例子。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "网格容器",
+          "列",
+          "行",
+          "卡片",
+          "间距"
+        ],
+        "states": [
+          "静态结构",
+          "定位部件"
+        ],
+        "feedback": [
+          "标注跟随真实 DOM"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 Card Grid DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "card-grid-usage-scenarios",
+      "role": "usage-scenarios",
+      "title": "卡片网格什么时候用、什么时候不用？",
+      "headingPlan": {
+        "outerTitle": "用两个小案例判断是否适合",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "多个同类对象需要并列扫描时用卡片网格；只有一个对象或字段必须逐列比较时不要强行套网格。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "卡片网格什么时候用、什么时候不用？先看任务边界，再看组件外观。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候用：每张卡片代表一个同类对象，网格让用户先扫标题再进入详情。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候不用：价格、状态和更新时间需要逐列对齐时，表格比卡片网格更可靠。"
+        },
+        {
+          "type": "paragraph",
+          "text": "怎么判断：先看用户要完成的任务和内容关系，再选择职责准确的组件。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "卡片网格什么时候用、什么时候不用？只展示两个短案例，每个判断都配一个可读的小预览。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [],
+        "states": [],
+        "feedback": [
+          "每个判断配一个小案例"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "card-grid-agent-brief",
+      "role": "agent-brief",
+      "title": "怎样把卡片网格需求交给 Agent？",
+      "headingPlan": {
+        "outerTitle": "Card Grid 实现时必须说清的边界",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "给 Agent 说清卡片字段、列数、间距、窄屏降级和卡片内部操作，就能生成可验证的 Card Grid。",
+      "body": [
+        {
+          "type": "quote",
+          "text": "请用 Card Grid 实现周末活动列表：每张卡片包含活动名、时间、地点和“查看详情”入口；桌面端 3 列、列行间距 16px，390px 与 320px 时改为单列，不拉伸文字、不制造横向滚动；卡片使用真实 DOM 和项目布局变量，键盘可以按顺序访问每张卡片的入口。",
+          "attrs": {
+            "variant": "agent-prompt"
+          }
+        }
+      ],
+      "callout": null,
+      "demoPurpose": null,
+      "demoKind": "none",
+      "visibleCopy": null,
+      "effectLogic": null
+    }
+  ],
+  "agentRequest": "请用 Card Grid 实现周末活动列表：每张卡片包含活动名、时间、地点和“查看详情”入口；桌面端 3 列、列行间距 16px，390px 与 320px 时改为单列，不拉伸文字、不制造横向滚动；卡片使用真实 DOM 和项目布局变量，键盘可以按顺序访问每张卡片的入口。",
+  "acceptance": [
+    "Hero 使用活动卡片网格这一概念特有的重复内容布局，自动播放一次并停在多列网格结果。",
+    "Anatomy 的五个标注均来自真实 DOM，悬停、点击固定和离开恢复行为可验证。",
+    "目录预览只有一个代表性活动列表，点击后真实形成两列卡片网格并保留卡片内容。",
+    "页面在 1440px、720px、390px 和 320px 宽度下无页面横向滚动，窄屏卡片保持可读。"
+  ],
+  "questions": [
+    {
+      "question": "卡片网格最主要解决什么问题？",
+      "options": [
+        "让同类重复内容沿统一列、行和间距排列，方便比较多个对象",
+        "把所有页面文字都变成按钮",
+        "替代卡片内部的标题和操作语义"
+      ],
+      "answer": "让同类重复内容沿统一列、行和间距排列，方便比较多个对象",
+      "explanation": "Card Grid 组织同类内容的重复关系，卡片内部仍然保留自己的语义和操作。"
+    },
+    {
+      "question": "卡片网格和 Grid 的关系是什么？",
+      "options": [
+        "Card Grid 是内容呈现角色，Grid 是可以实现列和行关系的布局规则",
+        "Card Grid 只是 Grid 的另一个英文拼写",
+        "用了 Card Grid 就不需要列、行或间距规则"
+      ],
+      "answer": "Card Grid 是内容呈现角色，Grid 是可以实现列和行关系的布局规则",
+      "explanation": "一个描述要呈现什么内容集合，一个描述如何排列这些同级内容。"
+    },
+    {
+      "question": "手机空间不足时，卡片网格更合理的处理是什么？",
+      "options": [
+        "改成可读的单列并保留卡片顺序和详情入口",
+        "继续保持三列并让文字缩到看不清",
+        "让卡片超出页面制造横向滚动"
+      ],
+      "answer": "改成可读的单列并保留卡片顺序和详情入口",
+      "explanation": "窄屏要调整排列方式，但每张卡片的内容顺序和可访问入口仍要稳定。"
+    }
+  ],
+  "takeaway": null,
+  "groupDecisions": {
+    "variants": {
+      "applicable": false,
+      "reason": "卡片网格是页面布局模式，不是独立控件级变体；等宽/重点卡片的取舍放进使用判断中。"
+    },
+    "usageScenarios": {
+      "applicable": true,
+      "reason": "本词条存在明确的适用与不适用边界，已配置两个短案例和可见预览。"
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 3,
+  "slug": "flex",
+  "subject": {
+    "title": "Flex 布局",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "flex-anatomy"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "flex-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "flex-layout",
+        "label": "订单摘要的 Flex 容器",
+        "placeholder": "点击编号查看真实部件"
+      },
+      "parts": [
+        {
+          "key": "container",
+          "dataAnatomyPart": "container",
+          "number": 1,
+          "title": "Flex 容器",
+          "english": "container",
+          "description": "包住同级卡片，统一决定它们怎样共享可用空间。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"container\"]"
+        },
+        {
+          "key": "direction",
+          "dataAnatomyPart": "direction",
+          "number": 2,
+          "title": "排列方向",
+          "english": "flex-direction",
+          "description": "决定卡片沿横向还是纵向前进。",
+          "placement": "left",
+          "targetSelector": "[data-anatomy-part=\"direction\"]"
+        },
+        {
+          "key": "gap",
+          "dataAnatomyPart": "gap",
+          "number": 3,
+          "title": "卡片间距",
+          "english": "gap",
+          "description": "在同级项目之间保持统一空隙。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"gap\"]"
+        },
+        {
+          "key": "align",
+          "dataAnatomyPart": "align",
+          "number": 4,
+          "title": "对齐方式",
+          "english": "align-items",
+          "description": "让不同内容高度的卡片在同一条视觉基线上相互对齐。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"align\"]"
+        },
+        {
+          "key": "items",
+          "dataAnatomyPart": "items",
+          "number": 5,
+          "title": "同级项目",
+          "english": "flex items",
+          "description": "真正参与这套空间分配的菜品、配送和金额卡片。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"items\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；订单摘要本身不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 Flex DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "flex-anatomy"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "usage-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "Flex 布局 · 使用判断",
+      "title": "Flex 布局什么时候用、什么时候不用？",
+      "description": "每个判断配一张小案例，不堆叠重复说明。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "flex-usage-1",
+          "sourceScenarioId": "flex-usage-1",
+          "judgment": "use",
+          "title": "排列订单摘要里的同级信息",
+          "summary": "菜品、配送和金额沿一条轴排开，间距和对齐由同一个容器管理。",
+          "preview": {
+            "kind": "visual",
+            "visualGrammar": "axis",
+            "title": "排列订单摘要里的同级信息",
+            "detail": "菜品、配送和金额沿一条轴排开，间距和对齐由同一个容器管理。",
+            "items": [
+              {
+                "label": "菜品",
+                "detail": "周末轻量背包"
+              },
+              {
+                "label": "配送",
+                "detail": "今天 18:30"
+              },
+              {
+                "label": "金额",
+                "detail": "¥32"
+              }
+            ]
+          }
+        },
+        {
+          "id": "flex-usage-2",
+          "sourceScenarioId": "flex-usage-2",
+          "judgment": "avoid",
+          "title": "二维页面骨架改用 Grid",
+          "summary": "需要同时控制行、列和跨轨道关系时，不要用多个 Flex 硬拼网格。",
+          "preview": {
+            "kind": "visual",
+            "visualGrammar": "grid",
+            "columns": 2,
+            "title": "二维页面骨架改用 Grid",
+            "detail": "需要同时控制行、列和跨轨道关系时，不要用多个 Flex 硬拼网格。",
+            "items": [
+              {
+                "label": "排列关系",
+                "detail": "行 + 列"
+              },
+              {
+                "label": "结构",
+                "detail": "二维页面骨架"
+              },
+              {
+                "label": "更合适",
+                "detail": "Grid"
+              }
+            ]
+          }
+        }
+      ],
+      "id": "flex-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

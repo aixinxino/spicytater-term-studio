@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 3,
+  "slug": "css",
+  "subject": {
+    "title": "CSS",
+    "englishName": "CSS",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "css-anatomy"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "css-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "css-card",
+        "label": "样式规则",
+        "placeholder": "输入内容"
+      },
+      "parts": [
+        {
+          "key": "source",
+          "dataAnatomyPart": "source",
+          "number": 1,
+          "title": "样式来源",
+          "english": "source",
+          "description": "规则从哪里加载，决定这一组声明是否会被页面采用。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"source\"]"
+        },
+        {
+          "key": "selector",
+          "dataAnatomyPart": "selector",
+          "number": 2,
+          "title": "选择器",
+          "english": "selector",
+          "description": "选择页面中的目标元素。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"selector\"]"
+        },
+        {
+          "key": "declaration",
+          "dataAnatomyPart": "declaration",
+          "number": 3,
+          "title": "声明",
+          "english": "declaration",
+          "description": "给命中的元素设置具体的样式属性和值。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"declaration\"]"
+        },
+        {
+          "key": "element",
+          "dataAnatomyPart": "element",
+          "number": 4,
+          "title": "命中的元素",
+          "english": "element",
+          "description": "被选择器选中的真实 DOM 元素。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"element\"]"
+        },
+        {
+          "key": "result",
+          "dataAnatomyPart": "result",
+          "number": 5,
+          "title": "应用结果",
+          "english": "result",
+          "description": "浏览器计算声明后呈现出的最终外观。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"result\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；组件展示本身不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "css-anatomy"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+    "templateKey": "usage-scenarios",
+    "usageLayout": "side-by-side",
+    "showUsageSummaries": false,
+    "flattenUsagePreviews": true,
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "CSS · 使用判断",
+      "title": "CSS什么时候用、什么时候不用？",
+  "description": "CSS 负责表现层的尺寸、间距和布局；业务结果交给状态与接口。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "css-usage-1",
+          "sourceScenarioId": "css-usage-1",
+          "judgment": "use",
+          "title": "让订单摘要在窄屏换行",
+          "summary": "用 CSS 描述尺寸、间距和布局变化，内容和数据仍由结构与逻辑负责。",
+          "preview": {
+            "kind": "list",
+        "title": "订单摘要布局",
+        "detail": "CSS 只描述间距与列数；数据仍来自页面结构。",
+            "rows": [
+              [
+                "要改变",
+                "间距 / 列数"
+              ],
+              [
+                "负责者",
+                "CSS"
+              ]
+            ],
+            "items": [
+              {
+                "label": "间距",
+                "detail": "16px"
+              },
+              {
+                "label": "列数",
+                "detail": "2 → 1"
+              },
+              {
+                "label": "负责者",
+                "detail": "CSS"
+              }
+            ]
+          }
+        },
+        {
+          "id": "css-usage-2",
+          "sourceScenarioId": "css-usage-2",
+          "judgment": "avoid",
+          "title": "业务结果不要写进样式",
+          "summary": "订单是否保存成功应由状态和接口结果决定，不是靠颜色或 class 假装完成。",
+          "preview": {
+            "kind": "list",
+        "title": "保存结果由 State 表达",
+        "detail": "成功与否来自状态或接口，不由颜色或 class 推断。",
+            "rows": [
+              [
+                "要表达",
+                "保存结果"
+              ],
+              [
+                "更合适",
+                "State / 接口"
+              ]
+            ],
+            "items": [
+              {
+                "label": "要表达",
+                "detail": "订单已保存"
+              },
+              {
+                "label": "真实来源",
+                "detail": "接口结果"
+              },
+              {
+                "label": "更合适",
+                "detail": "State"
+              }
+            ]
+          }
+        }
+      ],
+      "id": "css-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

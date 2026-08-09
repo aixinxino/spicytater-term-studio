@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "nodeId": "box-model-hero-demo",
+  "renderMode": "configured-demo",
+  "engineKey": "configured-demo",
+  "templateKey": "concept-hero",
+  "playbackMode": "hero-autoplay",
+  "canvasLayout": "subject-fill",
+  "eyebrow": "快递标签卡片的盒模型空间",
+  "title": "一张卡片为什么需要四层空间？",
+  "heroStoryboard": "进入快递标签后，先看到内容、内边距、边框和外边距挤在一起，再进入正在拆开空间层，最后停在四层空间从内容向外分开的结果。",
+  "conceptHero": {
+    "kind": "box-model",
+    "subjectLabel": "快递标签",
+    "sceneLabel": "盒模型 · 内容 → 外部间隔",
+    "title": "一张卡片为什么需要四层空间？",
+    "description": "盒模型把一个元素从内容向外分成 content、padding、border 和 margin。",
+    "controlLabel": "空间层",
+    "idleValue": "四层空间挤在一起",
+    "processingValue": "正在拆开空间层",
+    "successValue": "四层空间已展开",
+    "resultIdle": "先看同一张标签还没有把空间职责分开。",
+    "resultProcessing": "正在从内容向外标出 padding、border 和 margin。",
+    "resultSuccess": "现在可以把贴边、边界和卡片间隔分别对应到具体 CSS 层。",
+    "action": "展开盒模型",
+    "processingAction": "拆开空间层中…",
+    "successAction": "四层空间已展开",
+    "sceneType": "box-model-layout",
+    "sourceScenarioId": "box-model-hero",
+    "autoplay": true
+  }
+}

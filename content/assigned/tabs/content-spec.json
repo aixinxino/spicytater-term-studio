@@ -1,0 +1,567 @@
+{
+  "subject": {
+    "title": "标签页 Tabs",
+    "englishName": "Tabs",
+    "slug": "tabs",
+    "audience": "普通人"
+  },
+  "pageGoal": "理解 Tabs 如何在同一页面上下文中切换相关内容面板，保留当前标签、内容关系和键盘可达性，不把模式开关或页面导航混进来。",
+  "catalogScene": "内容太多时分成几个页签，点一下就换一块内容，页面不乱。",
+  "catalogPreview": {
+    "schemaVersion": 2,
+    "templateKey": "tabs",
+    "sourceScenarioId": "tabs-catalog-preview",
+    "visibleLabels": [
+      "Tabs",
+      "课程概览",
+      "学习资料",
+      "当前面板：课程概览"
+    ],
+    "caption": "选中一个页签，只替换对应内容面板。",
+    "behaviorContract": {
+      "schemaVersion": 2,
+      "sourceScenarioId": "tabs-catalog-preview",
+      "scene": "内容太多时分成几个页签，点一下就换一块内容，页面不乱。",
+      "sceneCausality": {
+        "actor": "正在查看课程详情的用户",
+        "situation": "用户已经在同一门课程里，需要查看概览或学习资料",
+        "naturalAction": "打开学习资料",
+        "subject": "同一个课程上下文里的标签和内容面板",
+        "before": "课程概览标签处于选中状态，面板显示课程摘要",
+        "after": "学习资料标签处于选中状态，面板替换为资料清单，仍属于同一课程",
+        "usefulConsequence": "用户不用离开当前课程就能读取相关内容"
+      },
+      "promise": "点击“学习资料”后，只替换当前内容面板，并保留标签与课程上下文。",
+      "visibleSubject": {
+        "id": "tabs-catalog-subject",
+        "kind": "term-catalog-card",
+        "label": "标签页 Tabs"
+      },
+      "control": {
+        "id": "tabs-catalog-control",
+        "kind": "tab",
+        "label": "学习资料",
+        "interactive": true,
+        "directTrigger": true,
+        "valueSemantic": {
+          "kind": "panel",
+          "unit": "个"
+        }
+      },
+      "initialValue": {
+        "value": "overview",
+        "semanticKind": "panel",
+        "unit": "个",
+        "visible": "课程概览"
+      },
+      "userAction": {
+        "event": "activate:tabs-catalog-control",
+        "targetId": "tabs-catalog-control",
+        "description": "打开学习资料"
+      },
+      "processingState": {
+        "required": false,
+        "stateId": "switching",
+        "duplicateActivation": "allowed",
+        "disabledControlIds": [],
+        "visibleEvidence": "面板在同一内容区域切换，不制造新的页面层级。"
+      },
+      "resultValue": {
+        "value": "materials",
+        "semanticKind": "panel",
+        "unit": "个",
+        "visible": "学习资料"
+      },
+      "resultMode": "control-value",
+      "visibleResult": {
+        "summary": "当前面板：学习资料",
+        "value": "学习资料",
+        "valueRef": "resultValue.visible",
+        "effectRefs": [
+          "tabs-catalog-panel"
+        ]
+      },
+      "observableEffects": [
+        {
+          "id": "tabs-catalog-panel",
+          "targetId": "tabs-catalog-panel",
+          "property": "content",
+          "from": "课程摘要和学习目标",
+          "to": "课件、练习和参考资料",
+          "visibleEvidence": "选中标签和对应面板同步变化，课程标题保持不变。",
+          "persistence": "until-next-action"
+        }
+      ],
+      "stateModel": {
+        "initial": "overview",
+        "states": [
+          "overview",
+          "materials",
+          "discussion"
+        ],
+        "transitions": [
+          {
+            "from": "overview",
+            "event": "activate:tabs-catalog-control",
+            "to": "materials"
+          },
+          {
+            "from": "materials",
+            "event": "activate:overview-tab",
+            "to": "overview"
+          }
+        ]
+      },
+      "failureBehavior": {
+        "trigger": null,
+        "retainedValueRef": "initialValue.value",
+        "visibleEvidence": "目录预览不展开加载失败流程。",
+        "recoveryAction": "重新进入目录预览。"
+      },
+      "resetBehavior": {
+        "trigger": "重新进入目录预览",
+        "resultState": "overview",
+        "cleanup": [
+          "恢复课程概览标签",
+          "清除上一次面板结果"
+        ]
+      },
+      "readOnly": false,
+      "notificationBehavior": null,
+      "accessibility": {
+        "name": "课程详情标签页",
+        "keyboard": [
+          "Tab",
+          "ArrowLeft",
+          "ArrowRight",
+          "Home",
+          "End"
+        ]
+      },
+      "preview": {
+        "title": "课程详情",
+        "tabs": [
+          {
+            "id": "overview",
+            "label": "课程概览",
+            "summary": "课程摘要",
+            "items": [
+              "学习目标",
+              "预计 12 分钟"
+            ]
+          },
+          {
+            "id": "materials",
+            "label": "学习资料",
+            "summary": "资料清单",
+            "items": [
+              "课件 PDF",
+              "练习：盒模型"
+            ]
+          },
+          {
+            "id": "discussion",
+            "label": "讨论",
+            "summary": "学习讨论",
+            "items": [
+              "3 条新回复",
+              "向同学提问"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "heroContract": {
+    "sourceScenarioId": "tabs-hero",
+    "subject": "课程详情标签页",
+    "mainScene": "用户已经打开一门课程，需要在课程概览和学习资料之间切换",
+    "teachingPoint": "Tabs 让一组相关面板共享同一个上下文；选中的 tab、可见 panel 和键盘关系必须同步。",
+    "recognitionProof": {
+      "wholeObjectForm": "一条标签栏连接一个当前可见内容面板",
+      "structuralAnchors": [
+        "标签栏",
+        "当前标签",
+        "面板",
+        "面板内容"
+      ],
+      "partRelationships": [
+        "当前标签通过 aria-controls 对应当前面板，其他面板不同时抢占阅读焦点"
+      ],
+      "plausibleAlternativeReading": "也可能被误认为是会离开当前页面的导航菜单"
+    },
+    "stateCount": 3,
+    "primaryChanges": [
+      "当前标签",
+      "可见面板内容",
+      "状态反馈"
+    ],
+    "reentry": "共享图标按钮重新播放",
+    "reducedMotion": "直接停在学习资料面板。"
+  },
+  "sections": [
+    {
+      "id": "tabs-hero",
+      "role": "hero",
+      "callout": null,
+      "title": "Tabs 为什么要把标签和面板绑在一起？",
+      "headingPlan": {
+        "outerTitle": "同一课程里的标签与内容面板切换",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "Tabs 让用户在同一个课程上下文里切换相关内容，选中状态、面板内容和键盘方向必须保持对应。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "课程详情页里，用户先看到课程概览，再打开学习资料。Tabs 会保留课程标题和页面上下文，只把当前内容面板换成资料清单。"
+        },
+        {
+          "type": "bullet",
+          "text": "开始时：课程概览 tab 被选中，对应面板显示学习目标和预计时长。"
+        },
+        {
+          "type": "bullet",
+          "text": "完成后：学习资料 tab 被选中，对应面板显示课件和练习，标签关系仍然清楚。"
+        }
+      ],
+      "demoPurpose": "Tabs 为什么要把标签和面板绑在一起？只展示同一课程里的真实面板切换。",
+      "demoKind": "narrative",
+      "visibleCopy": {
+        "labels": [
+          "标签栏",
+          "当前标签",
+          "内容面板"
+        ],
+        "states": [
+          "课程概览",
+          "正在切换",
+          "学习资料"
+        ],
+        "feedback": [
+          "标签与面板同步",
+          "课程上下文不变"
+        ]
+      },
+      "effectLogic": {
+        "playback": "hero-autoplay-on-visible",
+        "states": [
+          "overview",
+          "switching",
+          "materials"
+        ],
+        "primaryChanges": [
+          "当前标签切换",
+          "当前面板替换",
+          "关联关系保持"
+        ],
+        "completion": "hold-final",
+        "reentry": "shared-icon-replay",
+        "reducedMotion": "直接展示最终面板。"
+      }
+    },
+    {
+      "id": "tabs-confusion",
+      "role": "confusion",
+      "callout": null,
+      "title": "Tabs 和 Radio、导航，什么时候不能互换？",
+      "headingPlan": {
+        "outerTitle": "内容面板、模式值和页面入口的职责分界",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "Tabs 切换同一上下文里的相关内容面板，[[Radio|radio]] 切换一个任务的模式或值，导航则带用户进入另一个页面。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Tabs ≠ Radio：如果用户只是查看同一课程的不同内容，使用 Tabs；[[Radio|radio]] 更适合在列表和看板模式之间切换，[[Link|link]] 则负责进入另一个页面。"
+        },
+        {
+          "type": "bullet",
+          "text": "课程概览、学习资料、讨论属于同一课程上下文，适合 Tabs。"
+        },
+        {
+          "type": "bullet",
+          "text": "列表/网格属于同一个任务的展示模式，适合 Radio；离开课程去设置页则使用导航。"
+        }
+      ],
+      "demoPurpose": "Tabs 和 Radio、导航，什么时候不能互换？只保留同一课程的内容面板作为判断依据。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "Tabs",
+          "Radio",
+          "导航"
+        ],
+        "states": [],
+        "feedback": [
+          "先判断是否仍在同一内容上下文"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "tabs-anatomy",
+      "role": "anatomy",
+      "callout": null,
+      "title": "Tabs 由哪些真实部分组成？",
+      "headingPlan": {
+        "outerTitle": "标签页在真实 DOM 中的组成",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "Tabs 的关键不是几颗按钮排在一起，而是 tablist、tab、tabpanel 和当前关联关系形成可访问结构。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "看课程详情里的真实标签页：标注会落在标签栏、单个 tab、当前状态和内容面板上。"
+        },
+        {
+          "type": "bullet",
+          "text": "点击编号或说明行可以固定当前部件，悬停离开后恢复已固定的部件。"
+        },
+        {
+          "type": "bullet",
+          "text": "标注来自真实 DOM 的角色和 aria 关系，不使用图片坐标。"
+        }
+      ],
+      "demoPurpose": "Tabs 由哪些真实部分组成？展示 tablist、tab、当前状态和 panel 的真实结构。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "标签栏",
+          "标签",
+          "当前状态",
+          "内容面板"
+        ],
+        "states": [
+          "静态结构",
+          "定位部件"
+        ],
+        "feedback": [
+          "标注跟随真实 DOM"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注对应真实 Tabs DOM"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持当前标注。"
+      }
+    },
+    {
+      "id": "tabs-variants",
+      "role": "variants",
+      "callout": null,
+      "title": "Tabs 有哪些组件级变体？",
+      "headingPlan": {
+        "outerTitle": "同一面板关系的最小对照",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "Tabs 的变体只调整标签密度、位置或可滚动性，不改变一个 tab 对应一个面板的关系。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Tabs 可以有默认、紧凑和可滚动的展示方式，但它们都必须保留当前标签与面板的对应关系。"
+        },
+        {
+          "type": "bullet",
+          "text": "默认 Tabs 适合课程详情这样的主内容区域。"
+        },
+        {
+          "type": "bullet",
+          "text": "紧凑 Tabs 适合卡片顶部；可滚动 Tabs 适合窄屏下较多标签。"
+        }
+      ],
+      "demoPurpose": "Tabs 有哪些组件级变体？只展示默认、紧凑和窄屏可滚动三种组件形态。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "默认",
+          "紧凑",
+          "可滚动"
+        ],
+        "states": [],
+        "feedback": [
+          "变体不改变面板语义"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "tabs-behavior-scenarios",
+      "role": "behavior-scenarios",
+      "callout": null,
+      "title": "Tabs 放进真实场景后怎样回应？",
+      "headingPlan": {
+        "outerTitle": "切换面板后的局部反馈",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "Behavior Scenario 只模拟用户在课程详情里打开学习资料，内容面板局部切换，标签和上下文保持稳定。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "场景只有一个主要动作：从课程概览切换到学习资料。切换后，当前标签、面板标题和面板内容一起更新。"
+        },
+        {
+          "type": "bullet",
+          "text": "独立场景：课程概览 → 学习资料。"
+        },
+        {
+          "type": "bullet",
+          "text": "本地模拟标签页的局部切换，重新进入会回到课程概览。"
+        }
+      ],
+      "demoPurpose": "Tabs 放进真实场景后怎样回应？模拟课程详情里的面板切换反馈。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [],
+        "states": [
+          "概览",
+          "资料"
+        ],
+        "feedback": [
+          "面板局部切换",
+          "当前标签清楚"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+        "primaryChanges": [
+          "激活资料标签",
+          "切换当前面板"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留反馈顺序。"
+      }
+    },
+    {
+      "id": "tabs-usage-scenarios",
+      "role": "usage-scenarios",
+      "title": "标签页 Tabs什么时候用、什么时候不用？",
+      "headingPlan": {
+        "outerTitle": "用两个小案例判断是否适合",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "同一页面上下文里有几组平行内容需要来回切换时用 Tabs；不同任务、不同路径或必须同时比较的内容不要藏在标签页里。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "标签页 Tabs什么时候用、什么时候不用？先看任务边界，再看组件外观。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候用：用户仍在同一课程上下文中，只是切换当前要看的内容面板。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候不用：如果每个入口都要独立分享、返回或保留历史记录，就不要用 Tabs 假装页面导航。"
+        },
+        {
+          "type": "paragraph",
+          "text": "怎么判断：先看用户要完成的任务和内容关系，再选择职责准确的组件。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "标签页 Tabs什么时候用、什么时候不用？只展示两个短案例，每个判断都配一个可读的小预览。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [],
+        "states": [],
+        "feedback": [
+          "每个判断配一个小案例"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "tabs-agent-brief",
+      "role": "agent-brief",
+      "callout": null,
+      "title": "怎样把 Tabs 需求交给 Agent？",
+      "headingPlan": {
+        "outerTitle": "标签页实现时必须说清的边界",
+        "avoidParaphrase": true,
+        "cardTitleScope": "local-subject-only"
+      },
+      "coreJudgment": "给 Agent 说清 tab 与 panel 的对应关系、默认项、键盘行为和窄屏策略，就能生成可核对的 Tabs。",
+      "body": [
+        {
+          "type": "quote",
+          "text": "请用 Tabs 实现课程详情页的内容切换：默认选中“课程概览”，点击“学习资料”后只替换当前 panel，课程标题和页面上下文保持不变；使用 role=tablist、role=tab、role=tabpanel 以及 aria-controls/aria-labelledby，支持左右方向键和 Home/End，390px 和 320px 下标签可横向滚动但页面不横向溢出；不要把它做成 Segmented 模式开关或跳转导航。",
+          "attrs": {
+            "variant": "agent-prompt"
+          }
+        }
+      ],
+      "demoKind": "none",
+      "visibleCopy": null,
+      "effectLogic": null
+    }
+  ],
+  "agentRequest": "请用 Tabs 实现课程详情页的内容切换：默认选中“课程概览”，点击“学习资料”后只替换当前 panel，课程标题和页面上下文保持不变；使用 role=tablist、role=tab、role=tabpanel 以及 aria-controls/aria-labelledby，支持左右方向键和 Home/End，390px 和 320px 下标签可横向滚动但页面不横向溢出；不要把它做成 Segmented 模式开关或跳转导航。",
+  "acceptance": [
+    "Hero 使用真实 tab 与 panel 关系，自动播放一次并停在学习资料面板。",
+    "Anatomy 的四个标注来自真实 DOM，悬停、点击固定和离开恢复行为可验证。",
+    "目录预览只有一个课程详情小例子，点击学习资料后真实更新当前面板且不改变外层卡片高度。",
+    "页面在 1440px、720px、390px 和 320px 宽度下无页面横向滚动，窄屏标签可以在局部区域滚动。"
+  ],
+  "questions": [
+    {
+      "question": "Tabs 最主要解决什么问题？",
+      "options": [
+        "在同一上下文中切换相关内容面板",
+        "让用户进入完全不同的页面",
+        "切换同一个输入值的显示模式"
+      ],
+      "answer": "在同一上下文中切换相关内容面板",
+      "explanation": "Tabs 让相关内容共享一个上下文，当前 tab 与 panel 必须对应。"
+    },
+    {
+      "question": "Tabs 为什么需要 aria-controls 和 aria-labelledby？",
+      "options": [
+        "让当前标签和对应面板的关系可以被辅助技术理解",
+        "因为每个按钮都必须跳转到新页面",
+        "为了把所有面板同时读出来"
+      ],
+      "answer": "让当前标签和对应面板的关系可以被辅助技术理解",
+      "explanation": "这组关系让 tab 与 panel 的语义绑定可被程序识别。"
+    },
+    {
+      "question": "Tabs 和 Segmented 的区别是什么？",
+      "options": [
+        "Tabs 切换内容面板，Segmented 切换一个任务里的模式或值",
+        "Tabs 只能用于表单，Segmented 只能用于文章",
+        "两者只要有按钮就完全相同"
+      ],
+      "answer": "Tabs 切换内容面板，Segmented 切换一个任务里的模式或值",
+      "explanation": "判断依据是内容上下文是否保持，以及切换的是面板还是一个值。"
+    }
+  ],
+  "takeaway": null,
+  "groupDecisions": {
+    "variants": {
+      "applicable": true,
+      "reason": "本词条有可从真实控件上识别的组件级呈现或状态差异，已配置静态变体组。"
+    },
+    "usageScenarios": {
+      "applicable": true,
+      "reason": "本词条存在明确的适用与不适用边界，已配置两个短案例和可见预览。"
+    }
+  }
+}

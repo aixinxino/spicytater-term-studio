@@ -1,0 +1,534 @@
+{
+  "subject": {
+    "title": "状态 State",
+    "englishName": "State",
+    "slug": "state",
+    "audience": "普通人"
+  },
+  "pageGoal": "看懂 State 记住的是当前事实，用户动作会让这个事实按顺序改变，并在页面上留下可见结果。",
+  "catalogScene": "订单支付状态需要被页面记住，用户回来还能复查当前值。",
+  "catalogPreview": {
+    "schemaVersion": 2,
+    "templateKey": "state",
+    "sourceScenarioId": "state-catalog-preview",
+    "visibleLabels": [
+      "State",
+      "订单详情",
+      "已支付"
+    ],
+    "caption": "以订单支付为例，展示状态事实如何从待支付变为已支付。",
+    "behaviorContract": {
+      "schemaVersion": 2,
+      "sourceScenarioId": "state-catalog-preview",
+      "scene": "订单支付状态需要被页面记住，用户回来还能复查当前值。",
+      "promise": "State 在订单详情中把一次支付操作留下为可复查的状态事实。",
+      "preview": {
+        "title": "订单详情",
+        "definitionLabel": "当前订单状态",
+        "componentName": "订单状态",
+        "idleStatus": "待支付",
+        "successStatus": "已支付",
+        "idleValue": "订单尚未完成支付",
+        "processingValue": "支付处理中",
+        "successValue": "下次进入仍显示已支付",
+        "idleDetail": "点击后把订单状态推进到支付处理中",
+        "processingDetail": "当前按钮暂时锁定",
+        "successDetail": "下次进入仍能复查已支付状态",
+        "action": "支付订单",
+        "successAction": "已支付"
+      },
+      "visibleSubject": {
+        "id": "state-catalog-subject",
+        "kind": "term-catalog-card",
+        "label": "State"
+      },
+      "control": {
+        "id": "state-catalog-control",
+        "kind": "state",
+        "label": "支付订单",
+        "interactive": true,
+        "directTrigger": true,
+        "valueSemantic": {
+          "kind": "state",
+          "unit": ""
+        }
+      },
+      "initialValue": {
+        "value": "待支付",
+        "semanticKind": "state",
+        "unit": "",
+        "visible": "当前状态：待支付"
+      },
+      "userAction": {
+        "event": "activate:state-catalog-control",
+        "targetId": "state-catalog-control",
+        "description": "支付订单"
+      },
+      "processingState": {
+        "required": true,
+        "stateId": "processing",
+        "duplicateActivation": "blocked",
+        "disabledControlIds": [
+          "state-catalog-control"
+        ],
+        "visibleEvidence": "支付处理中，订单当前状态仍然可见。"
+      },
+      "resultValue": {
+        "value": "已支付",
+        "semanticKind": "state",
+        "unit": "",
+        "visible": "当前状态：已支付"
+      },
+      "resultMode": "control-value",
+      "visibleResult": {
+        "summary": "状态已更新",
+      "value": "当前状态：已支付",
+        "valueRef": "resultValue.visible",
+        "effectRefs": [
+          "state-catalog-effect"
+        ]
+      },
+      "observableEffects": [
+        {
+          "id": "state-catalog-effect",
+          "targetId": "state-catalog-control",
+          "property": "state",
+        "from": "当前状态：待支付",
+        "to": "当前状态：已支付",
+        "visibleEvidence": "订单状态和附近说明同步更新。",
+          "persistence": "until-reset"
+        }
+      ],
+      "stateModel": {
+        "initial": "idle",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+        "transitions": [
+          {
+            "from": "idle",
+            "event": "activate:state-catalog-control",
+            "to": "processing"
+          },
+          {
+            "from": "processing",
+            "event": "local result",
+            "to": "success"
+          }
+        ]
+      },
+      "failureBehavior": {
+        "trigger": null,
+        "retainedValueRef": "initialValue.value",
+        "visibleEvidence": "目录小案例不展开失败流程。",
+        "recoveryAction": "重新进入目录预览。"
+      },
+      "resetBehavior": {
+        "trigger": "重新进入目录预览",
+        "resultState": "idle",
+        "cleanup": [
+          "清除当前事实和结果反馈"
+        ]
+      },
+      "readOnly": false,
+      "notificationBehavior": null,
+      "accessibility": {
+        "name": "State 目录预览",
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space"
+        ]
+      }
+    }
+  },
+  "heroContract": {
+    "sourceScenarioId": "state-hero",
+    "subject": "State：订单当前支付状态",
+    "mainScene": "以订单支付为例，页面记录并保留当前订单状态",
+    "teachingPoint": "看懂 State 记住的是当前事实，用户动作会让这个事实按顺序改变，并在页面上留下可见结果。",
+    "recognitionProof": {
+      "wholeObjectForm": "State 概念在订单详情中的订单信息、支付入口、当前状态和结果反馈",
+      "structuralAnchors": [
+        "订单主体",
+        "当前状态与支付控制"
+      ],
+      "partRelationships": [
+        "支付控制靠近订单主体，当前状态和结果在同一局部区域回显"
+      ],
+      "plausibleAlternativeReading": "也可能被误认为只是按钮颜色变化"
+    },
+    "stateCount": 3,
+    "primaryChanges": [
+      "待支付",
+      "支付处理中",
+      "已支付"
+    ],
+    "reentry": "共享图标按钮重新播放",
+    "reducedMotion": "直接停在最终结果。"
+  },
+  "sections": [
+    {
+      "id": "state-hero",
+      "role": "hero",
+    "title": "订单配送为什么会进入下一种状态？",
+      "headingPlan": {
+        "outerTitle": "State 如何把一次操作留下为可复查事实",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "看懂 State 记住的是当前事实，用户动作会让这个事实按顺序改变，并在页面上留下可见结果。",
+      "body": [
+        {
+          "type": "paragraph",
+      "text": "State 记住的是页面当前事实；这里用订单配送作为案例，订单会从待发货进入配送中，最后停在已送达，用户再次进入仍能看到最新阶段。"
+        },
+        {
+          "type": "bullet",
+      "text": "开始时：订单已经确认，当前状态是待发货。"
+        },
+        {
+          "type": "bullet",
+      "text": "完成后：包裹已送达，订单仍保留已送达状态。"
+        }
+      ],
+      "callout": null,
+    "demoPurpose": "以订单配送为例，展示 State 如何让订单阶段从待发货进入配送中并停在已送达。",
+      "demoKind": "narrative",
+      "visibleCopy": {
+        "labels": [
+          "State",
+        "订单详情",
+        "配送状态"
+        ],
+        "states": [
+        "待发货",
+        "配送中",
+        "已送达"
+        ],
+        "feedback": [
+        "物流事件推进订单当前阶段",
+        "下次进入仍可复查已送达状态"
+        ]
+      },
+      "effectLogic": {
+        "playback": "hero-autoplay-on-visible",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+        "primaryChanges": [
+        "待发货",
+        "配送中",
+        "已送达"
+        ],
+        "completion": "hold-final",
+        "reentry": "shared-icon-replay",
+        "reducedMotion": "直接保留最终可见结果，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "state-confusion",
+      "role": "confusion",
+      "title": "状态 State和按钮 Button，什么时候不能互换？",
+      "headingPlan": {
+        "outerTitle": "状态 State与相邻控件的职责分界",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "状态 State的身份来自它接收的值、执行的动作和最终结果，不是来自颜色或圆角。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "先看用户是在订单支付状态案例中填写、选择、移动还是执行动作：按钮 Button ≠ [[事件 Event|component]]，外观相似也不代表职责相同。"
+        },
+        {
+          "type": "bullet",
+          "text": "如果用户要完成支付订单，页面必须把触发方式和结果说清楚。"
+        },
+        {
+          "type": "bullet",
+          "text": "在订单支付状态里，只在订单状态附近保留当前任务的状态和反馈。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "状态 State和按钮 Button，什么时候不能互换？只展示订单支付状态中的一个清楚例子。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "状态 State",
+          "按钮 Button",
+          "事件 Event"
+        ],
+        "states": [],
+        "feedback": [
+          "先判断职责，再选择组件"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "state-anatomy",
+      "role": "anatomy",
+      "title": "状态 State由哪些真实部分组成？",
+      "headingPlan": {
+        "outerTitle": "状态 State在真实 DOM 中的组成",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "状态 State的组成应该能在真实 DOM 中找到对应目标，说明、控件、值和反馈各自有清楚职责。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "看订单详情里的真实界面：每个标注都对应一个页面部件，不用图片坐标猜位置。"
+        },
+        {
+          "type": "bullet",
+          "text": "结构预览保持只读；这里重点看订单标题、当前状态、支付动作和结果反馈如何组成当前界面。"
+        },
+        {
+          "type": "bullet",
+          "text": "订单卡片本体只做静态结构展示，编号和说明行负责定位对应部件。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "状态 State由哪些真实部分组成？只展示订单详情中的一个清楚例子。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "对象标题",
+          "对象信息",
+          "当前事实",
+          "触发动作",
+          "状态反馈"
+        ],
+        "states": [
+          "静态结构",
+          "定位部件"
+        ],
+        "feedback": [
+          "标注跟随真实 DOM"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      }
+    },
+    {
+      "id": "state-variants",
+      "role": "variants",
+      "title": "状态 State有哪些组件级变体？",
+      "headingPlan": {
+        "outerTitle": "同一个状态在不同组件中的呈现",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Variants 只描述组件本身的视觉、语义和局部状态，不带入保存订单或网络结果。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "State 的变体比较同一个状态值在不同组件形态中的呈现，不把处理中或成功流程误当成变体。"
+        },
+        {
+          "type": "bullet",
+          "text": "行内徽标、对象卡片和时间线节点分别对应不同的信息密度与空间关系。"
+        },
+        {
+          "type": "bullet",
+      "text": "State 的业务成功、失败和网络反馈放到 Behavior Scenario。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "比较“已送达”在行内徽标、对象卡片和时间线节点中的组件级呈现。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "状态徽标",
+          "卡片状态",
+          "时间线节点"
+        ],
+        "states": [],
+        "feedback": [
+          "同一状态值，不同组件结构"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "state-behavior-scenarios",
+      "role": "behavior-scenarios",
+      "title": "状态 State放进真实场景后怎样回应？",
+      "headingPlan": {
+        "outerTitle": "状态 State动作后的局部反馈",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Behavior Scenario 只模拟一个真实业务外壳、一个主要动作和一个局部反馈，不做完整产品流程。",
+      "body": [
+        {
+          "type": "paragraph",
+      "text": "收藏文章后，阅读卡只保留当前收藏事实，按钮负责触发一次局部更新。"
+        },
+        {
+          "type": "bullet",
+      "text": "初始是未收藏；点击收藏文章后，按钮进入保存中。"
+        },
+        {
+          "type": "bullet",
+      "text": "完成后显示已收藏，重新演示回到未收藏。"
+        }
+      ],
+      "callout": null,
+  "demoPurpose": "只展示文章阅读卡从未收藏到已收藏的一次局部更新。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [],
+        "states": [
+          "可操作",
+          "处理中",
+          "完成或失败"
+        ],
+        "feedback": [
+          "主要动作有真实反馈",
+          "结果可重置"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "idle",
+          "processing",
+          "success-or-failure"
+        ],
+        "primaryChanges": [
+          "主要动作进入处理中",
+          "局部反馈和最终结果可见"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留反馈顺序，不播放装饰性位移。"
+      }
+    },
+    {
+      "id": "state-usage-scenarios",
+      "role": "usage-scenarios",
+      "title": "状态 State什么时候用、什么时候不用？",
+      "headingPlan": {
+        "outerTitle": "用两个小案例判断是否适合",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "页面需要记住会因用户动作改变的事实时用 State；静态文案或可以从现有数据直接计算的值不要重复存一份状态。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "状态 State什么时候用、什么时候不用？先看任务边界，再看组件外观。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候用：收藏后页面要保留“已收藏”状态，重新进入时也能展示当前值。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候不用：总价可以由商品和数量计算出来，不要再维护一个容易不同步的副本。"
+        },
+        {
+          "type": "paragraph",
+          "text": "怎么判断：先看用户要完成的任务和内容关系，再选择职责准确的组件。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "状态 State什么时候用、什么时候不用？只展示两个短案例，每个判断都配一个可读的小预览。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [],
+        "states": [],
+        "feedback": [
+          "每个判断配一个小案例"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "state-agent-brief",
+      "role": "agent-brief",
+      "title": "怎样把状态 State需求交给 Agent？",
+      "headingPlan": {
+        "outerTitle": "状态 State实现时必须说清的边界",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "给 Agent 说清楚组件职责、真实动作、状态变化和最终结果，就能生成可验证的实现。",
+      "body": [
+        {
+          "type": "quote",
+          "text": "请使用共享 State 组件实现订单支付案例：State 负责记住订单当前事实，不把概念缩减成颜色；保留待支付、支付处理中和已支付三个真实状态，并让已支付状态在下次进入时可复查。失败时保留当前订单状态和可重试入口，不要用 iframe、手写控件外观或硬编码颜色。",
+          "attrs": {
+            "variant": "agent-prompt"
+          }
+        }
+      ],
+      "callout": null,
+      "demoPurpose": null,
+      "demoKind": "none",
+      "visibleCopy": null,
+      "effectLogic": null
+    }
+  ],
+  "agentRequest": "请使用共享 State 组件实现订单支付案例：State 负责记住订单当前事实，不把概念缩减成颜色；保留待支付、支付处理中和已支付三个真实状态，并让已支付状态在下次进入时可复查。失败时保留当前订单状态和可重试入口，不要用 iframe、手写控件外观或硬编码颜色。",
+  "acceptance": [
+    "状态 State的基础节点和可选节点按真实能力生成。",
+    "Hero 使用共享 Vue 组件并保留最终结果。",
+    "Anatomy 的标注来自真实 DOM，扩展节点不混入无关业务流程。",
+    "响应式宽度下没有空白占位或横向裁切。"
+  ],
+  "questions": [
+    {
+      "question": "状态 State最主要解决什么问题？",
+      "options": [
+        "看懂 State 记住的是当前事实，用户动作会让这个事实按顺序改变，并在页面上留下可见结果。",
+        "只改变颜色，不保存任何事实",
+        "替代所有其他页面结构"
+      ],
+      "answer": "看懂 State 记住的是当前事实，用户动作会让这个事实按顺序改变，并在页面上留下可见结果。",
+      "explanation": "组件职责来自真实值、动作和结果。"
+    },
+    {
+      "question": "处理中时最合理的行为是什么？",
+      "options": [
+        "保留当前内容并暂时阻止重复操作",
+        "立即显示成功并清空字段",
+        "隐藏所有反馈"
+      ],
+      "answer": "保留当前内容并暂时阻止重复操作",
+      "explanation": "处理中表示动作已收到，结果还没有最终确定。"
+    },
+    {
+      "question": "给 Agent 的需求应该包含什么？",
+      "options": [
+        "组件职责、真实动作、状态变化和最终结果",
+        "只说优化一下",
+        "只给颜色和圆角"
+      ],
+      "answer": "组件职责、真实动作、状态变化和最终结果",
+      "explanation": "可执行需求必须能被实现和验收。"
+    }
+  ],
+  "takeaway": null,
+  "groupDecisions": {
+    "variants": {
+      "applicable": true,
+      "reason": "本词条有可从真实控件上识别的组件级呈现或状态差异，已配置静态变体组。"
+    },
+    "usageScenarios": {
+      "applicable": true,
+      "reason": "本词条存在明确的适用与不适用边界，已配置两个短案例和可见预览。"
+    }
+  }
+}

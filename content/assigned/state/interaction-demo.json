@@ -1,0 +1,346 @@
+{
+  "schemaVersion": 3,
+  "slug": "state",
+  "subject": {
+    "title": "状态 State",
+    "englishName": "State",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "variants",
+    "behavior-scenarios",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "state-anatomy",
+    "state-variants",
+    "state-behavior-scenarios"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "state-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "state-product",
+        "label": "订单状态",
+        "placeholder": "输入内容"
+      },
+      "parts": [
+        {
+          "key": "title",
+          "dataAnatomyPart": "title",
+          "number": 1,
+          "title": "对象标题",
+          "english": "title",
+          "description": "订单标题说明当前状态对应的是哪一笔订单。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"title\"]"
+        },
+        {
+          "key": "meta",
+          "dataAnatomyPart": "meta",
+          "number": 2,
+          "title": "对象信息",
+          "english": "meta",
+          "description": "订单信息补充支付对象，帮助用户确认自己操作的是哪一笔订单。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"meta\"]"
+        },
+        {
+          "key": "value",
+          "dataAnatomyPart": "value",
+          "number": 3,
+          "title": "当前事实",
+          "english": "value",
+          "description": "状态标签显示页面当前记住的是待支付、处理中还是已支付。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"value\"]"
+        },
+        {
+          "key": "action",
+          "dataAnatomyPart": "action",
+          "number": 4,
+          "title": "触发动作",
+          "english": "action",
+          "description": "支付按钮触发状态变化，但按钮本身不是状态。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"action\"]"
+        },
+        {
+          "key": "feedback",
+          "dataAnatomyPart": "feedback",
+          "number": 5,
+          "title": "状态反馈",
+          "english": "feedback",
+          "description": "反馈区域说明保存是否完成，以及下次打开页面会看到什么。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"feedback\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；组件展示本身不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "state-anatomy"
+    },
+    "variants": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "variants-grid",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "状态 State · 组件级变体",
+      "title": "同一个“已送达”状态可以怎样呈现？",
+      "description": "同一个“已送达”状态放进不同组件形态，比较它们的结构和使用位置。",
+      "effectLogic": null,
+      "variants": [
+        {
+          "id": "state-variant-1",
+          "sourceScenarioId": "state-variant-1",
+          "eyebrow": "行内状态",
+          "title": "状态徽标",
+          "componentType": "UiBadge",
+          "presentation": "status",
+          "visualStyle": "单行显示当前值，不占用对象布局",
+          "semanticPurpose": "列表或表格只需要快速扫读状态",
+          "componentStates": [
+            "已送达"
+          ],
+          "usageNote": "适合：列表或表格只需要快速扫读状态。",
+          "label": "已送达",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "badge"
+        },
+        {
+          "id": "state-variant-2",
+          "sourceScenarioId": "state-variant-2",
+          "eyebrow": "对象卡片",
+          "title": "卡片状态",
+          "componentType": "UiSurface",
+          "presentation": "compact",
+          "visualStyle": "状态与订单主体放在同一块信息内",
+          "semanticPurpose": "详情页需要同时看对象和状态",
+          "componentStates": [
+            "已送达"
+          ],
+          "usageNote": "适合：详情页需要同时看对象和状态。",
+          "label": "订单 #2048 · 已送达",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "surface"
+        },
+        {
+          "id": "state-variant-3",
+          "sourceScenarioId": "state-variant-3",
+          "eyebrow": "顺序进度",
+          "title": "时间线节点",
+          "componentType": "UiStepper",
+          "presentation": "progress",
+          "visualStyle": "把当前值放进有顺序的阶段轨迹",
+          "semanticPurpose": "物流、审批等需要表达先后关系",
+          "componentStates": [
+            "已送达"
+          ],
+          "usageNote": "适合：物流、审批等需要表达先后关系。",
+          "label": "已送达",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "stepper",
+          "steps": [
+            { "key": "pending", "title": "待发货" },
+            { "key": "moving", "title": "配送中" },
+            { "key": "success", "title": "已送达" }
+          ]
+        }
+      ],
+      "id": "state-variants",
+      "role": "variants"
+    },
+    "behavior-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "behavior-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "hideArticleBody": false,
+      "eyebrow": "State · 收藏状态更新",
+      "title": "点击收藏后，页面怎样留下当前状态？",
+      "description": "每个场景只有一个主要动作，结果可以重新进入。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留状态顺序和结果，不播放装饰性移动。"
+      },
+      "scenarios": [
+        {
+          "id": "state-action",
+          "sourceScenarioId": "state-behavior-state-action",
+          "eyebrow": "场景 1",
+          "title": "收藏文章后，页面怎样留下可复查事实？",
+          "shell": {
+            "mode": "favorite",
+            "kind": "State · 文章收藏案例",
+            "title": "如何写出清楚的产品说明？",
+            "detail": "从标题、结构到示例，整理一篇让读者快速理解产品的文章。"
+          },
+          "action": {
+            "kind": "button",
+            "label": "收藏文章",
+            "icon": "star"
+          },
+          "notificationMode": "shared-message-host",
+          "outcome": "success",
+          "durationMs": 680,
+          "feedback": {
+            "idle": "文章尚未收藏。",
+            "processing": "正在保存收藏事实。",
+            "success": "文章已收藏。",
+            "failure": "收藏没有完成，可以重试。"
+          },
+          "result": "已收藏",
+          "resetLabel": "重新演示"
+        }
+      ],
+      "id": "state-behavior-scenarios",
+      "role": "behavior-scenarios"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "usage-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "hideArticleBody": false,
+      "usageLayout": "side-by-side",
+      "showUsageSummaries": false,
+      "flattenUsagePreviews": true,
+      "eyebrow": "状态 State · 使用判断",
+      "title": "状态 State什么时候用、什么时候不用？",
+      "description": "每个判断配一张小案例，不堆叠重复说明。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "state-usage-1",
+          "sourceScenarioId": "state-usage-1",
+          "judgment": "use",
+          "title": "记住收藏是否成功",
+          "summary": "收藏后页面要保留“已收藏”状态，重新进入时也能展示当前值。",
+          "preview": {
+            "kind": "state-persistence",
+            "title": "记住收藏是否成功",
+            "detail": "收藏后页面要保留“已收藏”状态，重新进入时也能展示当前值。",
+            "rows": [
+              [
+                "事实",
+                "收藏状态"
+              ],
+              [
+                "变化",
+                "未收藏 → 已收藏"
+              ]
+            ],
+            "items": [
+              {
+                "label": "初始",
+                "detail": "未收藏"
+              },
+              {
+                "label": "结果",
+                "detail": "已收藏"
+              },
+              {
+                "label": "再次进入",
+                "detail": "保留当前值"
+              }
+            ]
+          }
+        },
+        {
+          "id": "state-usage-2",
+          "sourceScenarioId": "state-usage-2",
+          "judgment": "avoid",
+          "title": "可计算内容不要重复存状态",
+          "summary": "总价可以由商品和数量计算出来，不要再维护一个容易不同步的副本。",
+          "preview": {
+            "kind": "derived-calculation",
+            "title": "可计算内容不要重复存状态",
+            "detail": "总价可以由商品和数量计算出来，不要再维护一个容易不同步的副本。",
+            "rows": [
+              [
+                "数据来源",
+                "商品 + 数量"
+              ],
+              [
+                "更合适",
+                "派生计算"
+              ]
+            ],
+            "items": [
+              {
+                "label": "数据来源",
+                "detail": "商品 × 数量"
+              },
+              {
+                "label": "结果",
+                "detail": "总价"
+              },
+              {
+                "label": "做法",
+                "detail": "由数据计算"
+              }
+            ]
+          }
+        }
+      ],
+      "id": "state-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

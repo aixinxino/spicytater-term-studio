@@ -1,0 +1,488 @@
+{
+  "subject": {
+    "title": "弹出层 Popover",
+    "englishName": "Popover",
+    "slug": "popover",
+    "audience": "普通人"
+  },
+  "pageGoal": "看懂弹出层是贴着一个入口临时展开补充信息的区域，打开、关闭和焦点都要有明确结果。",
+  "catalogScene": "订单页点一下入口就能展开说明，关掉后继续看原来的内容。",
+  "catalogPreview": {
+    "schemaVersion": 2,
+    "templateKey": "popover",
+    "sourceScenarioId": "popover-catalog-order-details",
+    "visibleLabels": [
+      "弹出层 Popover",
+      "查看订单说明",
+      "配送说明"
+    ],
+    "caption": "订单详情入口旁展开一小段配送说明。",
+    "preview": {
+      "title": "订单说明",
+      "triggerLabel": "查看订单说明",
+      "panelTitle": "配送说明",
+      "panelText": "今天 18:30 前送达"
+    },
+    "behaviorContract": {
+      "schemaVersion": 2,
+      "sourceScenarioId": "popover-catalog-order-details",
+      "scene": "订单页点一下入口就能展开说明，关掉后继续看原来的内容。",
+      "promise": "弹出层 Popover贴着查看订单说明入口展开补充信息，不离开当前页面。",
+      "visibleSubject": {
+        "id": "popover-catalog-subject",
+        "kind": "term-catalog-card",
+        "label": "弹出层 Popover"
+      },
+      "control": {
+        "id": "popover-catalog-control",
+        "kind": "popover",
+        "label": "查看订单说明",
+        "interactive": true,
+        "directTrigger": true,
+        "valueSemantic": {
+          "kind": "visibility",
+          "unit": "panel"
+        }
+      },
+      "initialValue": {
+        "value": false,
+        "semanticKind": "visibility",
+        "unit": "panel",
+        "visible": "说明面板未展开"
+      },
+      "userAction": {
+        "event": "click:popover-catalog-control",
+        "targetId": "popover-catalog-control",
+        "description": "展开订单说明"
+      },
+      "processingState": {
+        "required": false,
+        "stateId": null,
+        "duplicateActivation": "ignored",
+        "disabledControlIds": [],
+        "visibleEvidence": "弹出层直接切换可见状态，不模拟网络等待。"
+      },
+      "resultValue": {
+        "value": true,
+        "semanticKind": "visibility",
+        "unit": "panel",
+        "visible": "配送说明已展开"
+      },
+      "resultMode": "subject-effect",
+      "visibleResult": {
+        "summary": "配送说明已展开",
+        "value": "配送说明已展开",
+        "valueRef": "resultValue.visible",
+        "effectRefs": [
+          "popover-catalog-effect"
+        ]
+      },
+      "observableEffects": [
+        {
+          "id": "popover-catalog-effect",
+          "targetId": "popover-catalog-subject",
+          "property": "panel-visibility",
+          "from": "说明面板未展开",
+          "to": "配送说明已展开",
+          "visibleEvidence": "说明面板贴着入口出现，订单页主体仍保留在原位。",
+          "persistence": "until-next-action"
+        }
+      ],
+      "stateModel": {
+        "initial": "closed",
+        "states": [
+          "closed",
+          "open"
+        ],
+        "transitions": [
+          {
+            "from": "closed",
+            "event": "click:popover-catalog-control",
+            "to": "open"
+          },
+          {
+            "from": "open",
+            "event": "dismiss:popover-catalog-panel",
+            "to": "closed"
+          }
+        ]
+      },
+      "failureBehavior": {
+        "trigger": null,
+        "retainedValueRef": "initialValue.value",
+        "visibleEvidence": "目录小案例不展开加载失败流程。",
+        "recoveryAction": "重新点击查看订单说明。"
+      },
+      "resetBehavior": {
+        "trigger": "关闭面板或重新进入目录预览",
+        "resultState": "closed",
+        "cleanup": [
+          "移除弹出层并把焦点交回入口"
+        ]
+      },
+      "readOnly": false,
+      "notificationBehavior": null,
+      "accessibility": {
+        "name": "弹出层 Popover目录预览",
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space",
+          "Escape"
+        ]
+      }
+    }
+  },
+  "heroContract": {
+    "sourceScenarioId": "popover-hero-order-details",
+    "subject": "订单说明入口",
+    "mainScene": "订单页展开配送说明",
+    "teachingPoint": "看懂弹出层是贴着一个入口临时展开补充信息的区域，打开、关闭和焦点都要有明确结果。",
+    "recognitionProof": {
+      "wholeObjectForm": "订单页中的说明入口、贴近入口的弹层和原页面内容",
+      "structuralAnchors": [
+        "触发入口",
+        "弹出面板",
+        "返回原页面"
+      ],
+      "partRelationships": [
+        "弹出面板贴着触发入口出现，关闭后订单页内容不被替换"
+      ],
+      "plausibleAlternativeReading": "也可能被误认为是跳转到另一页或需要单独保存的对话框"
+    },
+    "stateCount": 3,
+    "primaryChanges": [
+      "订单页保留在当前位置",
+      "配送说明贴着入口展开",
+      "关闭后焦点回到查看订单说明"
+    ],
+    "reentry": "共享图标按钮重新播放一次",
+    "reducedMotion": "直接停在弹出层已展开的最终结果。"
+  },
+  "sections": [
+    {
+      "id": "popover-hero",
+      "role": "hero",
+      "title": "点一下入口，补充说明应该出现在哪里？",
+      "headingPlan": {
+        "outerTitle": "订单页中的说明入口与临时面板",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "弹出层 Popover贴着入口临时展开补充信息，关闭后继续留在原来的页面。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "订单页已经有主要内容时，Popover 只在查看订单说明附近补充一小段信息，不把用户带到另一页。"
+        },
+        {
+          "type": "bullet",
+          "text": "开始时：订单页只显示查看订单说明入口。"
+        },
+        {
+          "type": "bullet",
+          "text": "完成后：配送说明贴着入口展开，关闭后页面主体和焦点关系仍然清楚。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "点一下入口，补充说明应该出现在哪里？只展示订单页展开配送说明的一个清楚例子。",
+      "demoKind": "narrative",
+      "visibleCopy": {
+        "labels": [
+          "订单说明",
+          "查看订单说明",
+          "配送说明"
+        ],
+        "states": [
+          "未展开",
+          "正在展开",
+          "已展开"
+        ],
+        "feedback": [
+          "面板贴着入口出现",
+          "关闭后回到原页面"
+        ]
+      },
+      "effectLogic": {
+        "playback": "hero-autoplay-on-visible",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+        "primaryChanges": [
+          "入口保持原位",
+          "说明面板出现",
+          "最终焦点关系可理解"
+        ],
+        "completion": "hold-final",
+        "reentry": "shared-icon-replay",
+        "reducedMotion": "直接保留最终可见结果，不播放装饰性位移。"
+      }
+    },
+    {
+      "id": "popover-confusion",
+      "role": "confusion",
+      "title": "Popover和对话框，为什么不能只看有没有遮罩？",
+      "headingPlan": {
+        "outerTitle": "临时补充信息与必须处理的任务",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "组件职责来自是否离开当前上下文、是否要求用户完成任务以及关闭后的焦点结果。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "先判断用户是临时查看说明，还是必须完成一次确认：按钮 Button ≠ [[链接 Link|link]]，外观接近也不代表负责同一件事。"
+        },
+        {
+          "type": "bullet",
+          "text": "Popover适合贴着入口解释一个局部信息，用户可以关掉后继续阅读。"
+        },
+        {
+          "type": "bullet",
+          "text": "需要阻断当前任务、确认危险动作或填写完整内容时，应改用更明确的界面结构。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "Popover和对话框，为什么不能只看有没有遮罩？只展示当前词条的职责边界。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "局部说明",
+          "当前页面",
+          "职责边界"
+        ],
+        "states": [],
+        "feedback": [
+          "先看任务是否被阻断"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "popover-anatomy",
+      "role": "anatomy",
+      "title": "Popover由哪些真实部分组成？",
+      "headingPlan": {
+        "outerTitle": "弹出层在真实 DOM 中的组成",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "触发入口、弹出面板、说明内容和关闭路径都应能在真实 DOM 中找到对应目标。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "看订单页中的真实界面：标注跟着触发入口和 Teleport 到 body 的弹出面板走，不靠图片坐标猜位置。"
+        },
+        {
+          "type": "bullet",
+          "text": "结构预览默认只读；点击编号或说明行可以定位真实部件。"
+        },
+        {
+          "type": "bullet",
+          "text": "重点观察入口的 aria-expanded、面板的角色、说明内容和 Escape 关闭路径。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "Popover由哪些真实部分组成？只展示订单页局部说明的真实结构。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "触发入口",
+          "弹出面板",
+          "说明内容",
+          "关闭路径"
+        ],
+        "states": [
+          "静态结构",
+          "定位部件"
+        ],
+        "feedback": [
+          "标注跟随真实 DOM"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      }
+    },
+    {
+      "id": "popover-behavior-scenarios",
+      "role": "behavior-scenarios",
+      "title": "Popover放进订单页后怎样打开和收起？",
+      "headingPlan": {
+        "outerTitle": "弹出层动作后的局部反馈",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "真实场景只模拟一个说明入口、一个弹出面板和一条可重入的关闭路径。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "点击查看订单说明，面板应贴着入口出现；点击关闭或按 Escape，面板消失并把用户带回原页面。"
+        },
+        {
+          "type": "bullet",
+          "text": "主要动作：打开订单说明；局部结果：配送说明可读。"
+        },
+        {
+          "type": "bullet",
+          "text": "重新进入会清理面板状态，避免上一次打开结果污染下一次演示。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "Popover放进订单页后怎样打开和收起？只展示一次局部说明交互。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "查看订单说明",
+          "配送说明",
+          "关闭说明"
+        ],
+        "states": [
+          "可打开",
+          "已展开",
+          "已关闭"
+        ],
+        "feedback": [
+          "面板状态可见",
+          "结果可重新进入"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "closed",
+          "open",
+          "reset"
+        ],
+        "primaryChanges": [
+          "面板出现并保留说明",
+          "关闭后入口仍然可用"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留打开、关闭和重置顺序，不播放装饰性位移。"
+      }
+    },
+    {
+      "id": "popover-usage-scenarios",
+      "role": "usage-scenarios",
+      "title": "Popover什么时候用、什么时候不用？",
+      "headingPlan": {
+        "outerTitle": "用两个小案例判断是否适合",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "需要贴着入口补充一小段信息且不离开当前上下文时用 Popover；必须阻断任务或完成完整表单时改用对话框或独立页面。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Popover什么时候用、什么时候不用？先看任务边界，再看组件外观。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候用：用户看完局部说明后仍留在订单页，面板关闭后继续原来的阅读。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候不用：需要用户完成确认、填写多个字段或处理错误时，不要把任务藏在轻量说明面板里。"
+        },
+        {
+          "type": "paragraph",
+          "text": "怎么判断：先看用户要完成的任务和内容关系，再选择职责准确的组件。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "Popover什么时候用、什么时候不用？只展示两个短案例，每个判断都配一个可读的小预览。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [],
+        "states": [],
+        "feedback": [
+          "每个判断配一个小案例"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "popover-agent-brief",
+      "role": "agent-brief",
+      "title": "怎样把 Popover需求交给 Agent？",
+      "headingPlan": {
+        "outerTitle": "Popover实现时必须说清的边界",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "把触发入口、面板内容、关闭路径、焦点和响应式边界说清楚，Agent才有可验收的实现目标。",
+      "body": [
+        {
+          "type": "quote",
+          "text": "请使用共享 Popover 组件实现订单页说明入口：点击“查看订单说明”时在入口附近展开“配送说明”，不离开当前页面；支持 Enter、Space 打开，Escape 和关闭按钮收起，并把焦点关系保持清楚。面板内容要适配 320px 宽度，不能用图片坐标、iframe 或手写一张假卡片。",
+          "attrs": {
+            "variant": "agent-prompt"
+          }
+        }
+      ],
+      "callout": null,
+      "demoPurpose": null,
+      "demoKind": "none",
+      "visibleCopy": null,
+      "effectLogic": null
+    }
+  ],
+  "agentRequest": "请使用共享 Popover 组件实现订单页说明入口：点击“查看订单说明”时在入口附近展开“配送说明”，不离开当前页面；支持 Enter、Space 打开，Escape 和关闭按钮收起，并把焦点关系保持清楚。面板内容要适配 320px 宽度，不能用图片坐标、iframe 或手写一张假卡片。",
+  "acceptance": [
+    "目录预览只保留一个可识别的说明入口，卡片只展示词条的代表性内容。",
+    "Hero 使用共享 Popover 语义场景并在最终状态保留面板结果。",
+    "Anatomy 的标注来自真实 DOM，包含触发入口、Teleport 面板和关闭路径。",
+    "行为演示可以打开、关闭、重置，并在 320px 宽度下不发生横向裁切。"
+  ],
+  "questions": [
+    {
+      "question": "Popover最适合解决什么问题？",
+      "options": [
+        "贴着当前入口补充一小段信息，关闭后继续看原页面",
+        "替代所有页面跳转",
+        "把完整表单藏到任意位置"
+      ],
+      "answer": "贴着当前入口补充一小段信息，关闭后继续看原页面",
+      "explanation": "Popover的职责是局部、临时的补充说明。"
+    },
+    {
+      "question": "用户关闭 Popover 后应该发生什么？",
+      "options": [
+        "面板消失，入口和原页面内容仍然可继续使用",
+        "跳转到另一页并清空当前上下文",
+        "保留一个看不见的遮罩阻止操作"
+      ],
+      "answer": "面板消失，入口和原页面内容仍然可继续使用",
+      "explanation": "关闭是局部状态变化，不应破坏用户当前的阅读位置。"
+    },
+    {
+      "question": "给 Agent 的 Popover需求至少要说清什么？",
+      "options": [
+        "触发入口、面板内容、关闭路径、焦点和响应式边界",
+        "只说做一个漂亮的浮层",
+        "只指定颜色、阴影和圆角"
+      ],
+      "answer": "触发入口、面板内容、关闭路径、焦点和响应式边界",
+      "explanation": "这些内容才能让实现结果被真实操作和 DOM 结构验收。"
+    }
+  ],
+  "takeaway": null,
+  "groupDecisions": {
+    "variants": {
+      "applicable": false,
+      "reason": "Popover 的帮助说明与操作菜单会落入不同组件职责；本词条只讲局部补充说明，避免把菜单伪装成 Popover 变体。"
+    },
+    "usageScenarios": {
+      "applicable": true,
+      "reason": "本词条存在明确的适用与不适用边界，已配置两个短案例和可见预览。"
+    }
+  }
+}

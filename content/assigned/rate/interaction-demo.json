@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 3,
+  "slug": "rate",
+  "subject": {
+    "title": "评分 Rate",
+    "englishName": "Rate",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "variants",
+    "behavior-scenarios",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "rate-anatomy",
+    "rate-variants",
+    "rate-behavior-scenarios",
+    "rate-usage-scenarios"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "rate-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "form-control",
+        "variant": "rate",
+        "label": "本次服务",
+        "placeholder": "输入内容"
+      },
+      "parts": [
+        {
+          "key": "label",
+          "dataAnatomyPart": "label",
+          "number": 1,
+          "title": "字段标签",
+          "english": "label",
+          "description": "让用户知道这里要评价的是本次服务。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"label\"]"
+        },
+        {
+          "key": "control",
+          "dataAnatomyPart": "control",
+          "number": 2,
+          "title": "真实控件",
+          "english": "control",
+          "description": "星级控件接收一个 1–5 的有序等级。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"control\"]"
+        },
+        {
+          "key": "value",
+          "dataAnatomyPart": "value",
+          "number": 3,
+          "title": "当前值",
+          "english": "value",
+          "description": "当前点亮的星数就是用户给出的等级。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"value\"]"
+        },
+        {
+          "key": "action",
+          "dataAnatomyPart": "action",
+          "number": 4,
+          "title": "局部动作",
+          "english": "action",
+          "description": "点击或用方向键调整当前星级。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"action\"]"
+        },
+        {
+          "key": "feedback",
+          "dataAnatomyPart": "feedback",
+          "number": 5,
+          "title": "反馈结果",
+          "english": "feedback",
+          "description": "提交后的等级和附近结果保持一致。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"feedback\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；组件展示本身不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "rate-anatomy"
+    },
+    "variants": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+    "templateKey": "variants-grid",
+    "variantsLayout": "three-column",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "评分 Rate · 组件级变体",
+      "title": "评分 Rate的组件状态",
+    "description": "空评分、已选评分和只读评分共享同一组有序等级表达。",
+      "effectLogic": null,
+      "variants": [
+        {
+          "id": "rate-variant-1",
+          "sourceScenarioId": "rate-variant-1",
+          "eyebrow": "未评分",
+          "title": "Empty",
+          "componentType": "Rate",
+          "presentation": "control",
+          "visibleFacts": [],
+          "visualStyle": "没有激活等级",
+          "semanticPurpose": "避免替用户预先打分",
+          "componentStates": [
+            "未评分"
+          ],
+          "usageNote": "适合：避免替用户预先打分。",
+          "label": "0 星",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "rate",
+          "max": 5,
+          "value": 0,
+          "readonly": true
+        },
+        {
+          "id": "rate-variant-2",
+          "sourceScenarioId": "rate-variant-2",
+          "eyebrow": "已评分",
+          "title": "Selected",
+          "componentType": "Rate",
+          "presentation": "control",
+          "visibleFacts": [],
+          "visualStyle": "前方星级被点亮",
+          "semanticPurpose": "清楚表达当前等级",
+          "componentStates": [
+            "已评分"
+          ],
+          "usageNote": "适合：清楚表达当前等级。",
+          "label": "4 星",
+          "selected": true,
+          "disabled": false,
+          "loading": false,
+          "kind": "rate",
+          "max": 5,
+          "value": 4,
+          "readonly": true
+        },
+        {
+          "id": "rate-variant-3",
+          "sourceScenarioId": "rate-variant-3",
+          "eyebrow": "只读结果",
+          "title": "Read-only",
+          "componentType": "Rate",
+          "presentation": "control",
+          "visibleFacts": [],
+          "visualStyle": "只展示最终等级",
+          "semanticPurpose": "提交后避免再次修改",
+          "componentStates": [
+            "只读结果"
+          ],
+          "usageNote": "适合：提交后避免再次修改。",
+          "label": "4 / 5",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "rate",
+          "max": 5,
+          "value": 4,
+          "readonly": true
+        }
+      ],
+      "id": "rate-variants",
+      "role": "variants"
+    },
+    "behavior-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "behavior-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "评分 Rate · 短交互",
+      "title": "评分 Rate在真实场景中的局部反馈",
+    "description": "订单完成后提交一次服务评分，结果通过全局消息反馈。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留状态顺序和结果，不播放装饰性移动。"
+      },
+      "scenarios": [
+        {
+          "id": "rate-action",
+          "sourceScenarioId": "rate-behavior-rate-action",
+          "eyebrow": "场景 1",
+          "title": "订单完成后的服务评分完成后，局部结果怎样更新？",
+          "shell": {
+            "mode": "surface",
+            "kind": "评分 Rate场景",
+            "title": "订单完成后的服务评分",
+            "detail": "Rate 记录的是一个有顺序的等级值，不只是装饰性的星星图案。"
+          },
+          "rateControl": {
+            "kind": "rate",
+            "label": "服务评分",
+            "max": 5,
+            "initialValue": 0,
+            "required": true
+          },
+          "action": {
+            "kind": "button",
+            "label": "提交评分",
+            "icon": "check"
+          },
+        "notificationMode": "shared-message-host",
+        "surfaceActionLayout": "inline-end",
+        "showSurfaceReset": false,
+          "outcome": "success",
+          "durationMs": 680,
+          "feedback": {
+            "idle": "可以提交评分。",
+            "processing": "正在提交服务评分，当前控件暂时锁定。",
+            "success": "评分 Rate的局部结果已经更新。",
+            "failure": "评分 Rate没有完成，当前内容保留，可以重试。"
+          },
+          "result": "结果：已提交 {{value}}",
+          "resetLabel": "重新演示"
+        }
+      ],
+      "id": "rate-behavior-scenarios",
+      "role": "behavior-scenarios"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+    "templateKey": "usage-scenarios",
+    "usageLayout": "side-by-side",
+    "showUsageSummaries": false,
+    "flattenUsagePreviews": true,
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "评分 Rate · 使用判断",
+      "title": "评分 Rate什么时候用？",
+  "description": "需要表达有顺序的满意度等级时使用；互斥判断改用 Radio。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "rate-usage-1",
+          "sourceScenarioId": "rate-usage-1",
+          "judgment": "use",
+      "title": "订单完成后的服务评分",
+      "summary": "用户要表达有顺序的满意度等级时，用 Rate 直接点选星级。",
+          "preview": {
+            "kind": "rate",
+            "eyebrow": "评分 Rate小案例",
+        "title": "服务评分",
+        "detail": "1–5 星是有序等级，不是装饰图案。",
+            "rateValue": 4,
+            "rateMax": 5,
+            "rateReadonly": false,
+            "rateResult": "用户提交前可以修改星级。"
+          }
+        },
+        {
+          "id": "rate-usage-2",
+          "sourceScenarioId": "rate-usage-2",
+          "judgment": "avoid",
+      "title": "二选一判断改用 Radio",
+      "summary": "如果答案只能成立一个，使用 Radio 表达互斥关系。",
+          "preview": {
+            "kind": "radio",
+            "eyebrow": "固定判断的小案例",
+            "title": "固定判断应改用 Radio",
+            "detail": "只有“满意/不满意”这种固定判断时，不要用星级表达。",
+            "radioName": "service-satisfaction",
+            "initialValue": "satisfied",
+            "options": [
+              {
+                "id": "satisfied",
+                "label": "满意"
+              },
+              {
+                "id": "unsatisfied",
+                "label": "不满意"
+              }
+            ]
+          }
+        }
+      ],
+      "id": "rate-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

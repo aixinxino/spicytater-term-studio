@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "nodeId": "responsive-hero-demo",
+  "renderMode": "configured-demo",
+  "engineKey": "configured-demo",
+  "templateKey": "concept-hero",
+  "playbackMode": "hero-autoplay",
+  "canvasLayout": "subject-fill",
+  "eyebrow": "周末活动列表的桌面与手机排列",
+  "title": "同一组活动卡怎样适应手机？",
+  "heroStoryboard": "进入活动列表后，先看到三张活动卡在桌面三列并排，再进入正在适配宽度，最后停在手机单列且标题、时间、地点和操作顺序保持不变。",
+  "conceptHero": {
+    "kind": "responsive",
+    "subjectLabel": "周末活动列表",
+    "sceneLabel": "响应式 · 可用宽度 → 可读排列",
+    "title": "同一组活动卡怎样适应手机？",
+    "description": "响应式布局让同一组活动卡根据可用宽度改变列数和空间。",
+    "controlLabel": "适配规则",
+    "idleValue": "桌面三列",
+    "processingValue": "正在适配宽度",
+    "successValue": "手机单列",
+    "resultIdle": "先看活动卡使用桌面宽度并排展示。",
+    "resultProcessing": "容器正在根据可用宽度调整列数。",
+    "resultSuccess": "卡片回到可读单列，内容顺序保持不变。",
+    "action": "切换手机排列",
+    "processingAction": "适配中…",
+    "successAction": "手机排列已适配",
+    "sceneType": "responsive-layout",
+    "sourceScenarioId": "responsive-hero",
+    "autoplay": true
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 2,
+  "slug": "tabs",
+  "sectionId": "tabs-hero",
+  "title": "Tabs 为什么要把标签和面板绑在一起？",
+  "eyebrow": "课程详情标签页",
+  "text": "Tabs 为什么要把标签和面板绑在一起？只展示同一课程里的真实面板切换。",
+  "kind": "tabs",
+  "templateKey": "concept-hero",
+  "enabled": true,
+  "renderMode": "configured-demo",
+  "playbackMode": "hero-autoplay",
+  "sourceScenarioId": "tabs-hero",
+  "canvasLayout": "subject-fill",
+  "heroStoryboard": "进入课程详情后，先看到课程概览，再切换到学习资料，标签与当前面板始终对应。",
+  "effectLogic": { "playback": "hero-autoplay-on-visible", "states": ["overview", "switching", "materials"], "primaryChanges": ["当前标签切换", "当前面板替换", "关联关系保持"], "completion": "hold-final", "reentry": "shared-icon-replay", "reducedMotion": "直接展示最终面板。" },
+  "conceptHero": {
+    "kind": "tabs",
+    "subjectLabel": "课程详情 Tabs",
+    "sceneLabel": "Tabs · 标签 → 面板",
+    "title": "Tabs 为什么要把标签和面板绑在一起？",
+    "description": "Tabs 让相关内容共享同一个课程上下文。",
+    "controlLabel": "当前标签",
+    "idleValue": "课程概览",
+    "processingValue": "切换中",
+    "successValue": "学习资料",
+    "resultIdle": "先看课程摘要和学习目标。",
+    "resultProcessing": "正在切换面板，课程上下文仍保持不变。",
+    "resultSuccess": "现在可以读取课件和练习，当前标签与 panel 已对应。",
+    "action": "打开学习资料",
+    "processingAction": "切换中…",
+    "successAction": "资料面板已打开",
+    "sceneType": "tabs-panels",
+    "sourceScenarioId": "tabs-hero",
+    "autoplay": true,
+    "tabs": [
+      { "id": "overview", "label": "课程概览", "summary": "课程摘要", "items": ["学习目标", "预计 12 分钟"] },
+      { "id": "materials", "label": "学习资料", "summary": "资料清单", "items": ["课件 PDF", "练习：盒模型"] },
+      { "id": "discussion", "label": "讨论", "summary": "学习讨论", "items": ["3 条新回复", "向同学提问"] }
+    ]
+  }
+}

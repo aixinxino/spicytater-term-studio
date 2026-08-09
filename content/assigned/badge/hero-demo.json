@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "nodeId": "badge-hero-demo",
+  "renderMode": "configured-demo",
+  "engineKey": "configured-demo",
+  "templateKey": "concept-hero",
+  "playbackMode": "hero-autoplay",
+  "canvasLayout": "subject-fill",
+  "eyebrow": "订单处理状态",
+  "title": "Badge 为什么要贴在对象旁边？",
+  "heroStoryboard": "进入订单处理状态后，先展示待处理，再进入备货中，最后停在已发货。",
+  "conceptHero": {
+    "kind": "badge",
+    "subjectLabel": "订单 #2048",
+    "sceneLabel": "订单列表 · 待处理",
+    "title": "Badge 为什么要贴在对象旁边？",
+    "description": "Badge 用短文本把当前事实贴在对象旁边，用户能快速读到提示，但提示本身不承担动作。",
+    "controlLabel": "订单状态",
+    "idleValue": "待处理",
+    "processingValue": "备货中",
+    "successValue": "已发货",
+    "resultIdle": "订单旁显示待处理，用户知道它还没有进入物流。",
+    "resultProcessing": "订单和状态上下文仍然保留，徽章正在更新。",
+    "resultSuccess": "订单旁显示已发货，短提示和对象关系清楚可读。",
+    "action": "更新状态",
+    "processingAction": "更新中…",
+    "successAction": "状态已更新",
+    "sceneType": "badge-status",
+    "sourceScenarioId": "badge-hero",
+    "autoplay": true
+  }
+}

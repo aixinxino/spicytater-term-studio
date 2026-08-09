@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 3,
+  "slug": "popover",
+  "subject": {
+    "title": "弹出层 Popover",
+    "englishName": "Popover",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "behavior-scenarios",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "popover-anatomy",
+    "popover-behavior-scenarios"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "popover-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "popover",
+        "label": "订单说明",
+        "placeholder": "查看订单说明"
+      },
+      "parts": [
+        {
+          "key": "trigger",
+          "dataAnatomyPart": "popover-trigger",
+          "number": 1,
+          "title": "触发入口",
+          "english": "trigger",
+          "description": "用户点击或用键盘操作的说明入口。",
+          "placement": "left",
+          "targetSelector": "[data-anatomy-part=\"popover-trigger\"]"
+        },
+        {
+          "key": "panel",
+          "dataAnatomyPart": "popover-panel",
+          "number": 2,
+          "title": "弹出面板",
+          "english": "panel",
+          "description": "贴着入口出现的临时区域，承载局部说明。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"popover-panel\"]"
+        },
+        {
+          "key": "content",
+          "dataAnatomyPart": "popover-content",
+          "number": 3,
+          "title": "说明内容",
+          "english": "content",
+          "description": "面板里真正需要用户读懂的一小段配送信息。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"popover-content\"]"
+        },
+        {
+          "key": "dismiss",
+          "dataAnatomyPart": "popover-dismiss",
+          "number": 4,
+          "title": "关闭路径",
+          "english": "dismiss",
+          "description": "关闭按钮和 Escape 都能结束临时查看并回到入口。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"popover-dismiss\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": true,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；真实 Popover 仍然使用自己的打开和关闭逻辑。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "popover-anatomy"
+    },
+    "behavior-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "behavior-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "Popover · 短交互",
+      "title": "Popover在订单页中的打开与收起",
+      "description": "只演示一个说明入口，打开后可关闭并重新进入。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留打开、关闭和重置顺序，不播放装饰性位移。"
+      },
+      "scenarios": [
+        {
+          "id": "popover-open-order-details",
+          "sourceScenarioId": "popover-behavior-open-order-details",
+          "eyebrow": "场景 1 · 查看局部说明",
+          "title": "点击“查看订单说明”，面板怎样回应？",
+          "shell": {
+            "mode": "surface",
+            "kind": "订单页说明入口",
+            "title": "订单 #2048 · 待发货",
+            "detail": "Popover只补充配送说明，不替换当前页面。"
+          },
+          "popoverControl": {
+            "kind": "popover",
+            "triggerLabel": "查看订单说明",
+            "panelTitle": "配送说明",
+            "panelDetail": "今天 18:30 前送达 · 满额免配送费",
+            "closeLabel": "关闭说明",
+            "initialOpen": false,
+            "successOpen": true
+          },
+          "action": {
+            "kind": "button",
+            "label": "查看订单说明",
+            "processingLabel": "展开中…",
+            "successLabel": "说明已展开",
+            "retryLabel": "重新查看",
+            "icon": "info"
+          },
+          "notificationMode": "shared-message-host",
+          "outcome": "success",
+          "durationMs": 320,
+          "feedback": {
+            "idle": "说明面板尚未展开。",
+            "processing": "正在贴着入口展开说明。",
+            "success": "配送说明已经可读，订单页主体仍然保留。",
+            "failure": "面板没有打开，入口保留，可以重新尝试。"
+          },
+          "result": "结果：配送说明已展开",
+          "resetLabel": "重新演示"
+        }
+      ],
+      "id": "popover-behavior-scenarios",
+      "role": "behavior-scenarios"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "usage-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "Popover · 使用判断",
+      "title": "Popover什么时候用、什么时候不用？",
+      "description": "每个判断配一张小案例，不堆叠重复说明。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "popover-usage-1",
+          "sourceScenarioId": "popover-usage-1",
+          "judgment": "use",
+          "title": "查看订单配送说明",
+          "summary": "用户看完局部说明后仍留在订单页，面板关闭后继续原来的阅读。",
+          "preview": {
+            "kind": "popover",
+            "title": "查看订单配送说明",
+            "detail": "说明贴着订单入口出现，关闭后继续阅读。",
+            "triggerLabel": "查看订单说明",
+            "panelTitle": "配送说明",
+            "panelText": "今天 18:30 前送达 · 满额免配送费",
+            "closeLabel": "关闭说明"
+          }
+        },
+        {
+          "id": "popover-usage-2",
+          "sourceScenarioId": "popover-usage-2",
+          "judgment": "avoid",
+          "title": "确认危险操作改用 Dialog",
+          "summary": "需要用户确认、填写或处理错误时，应该用独立的 Dialog 承载任务。",
+          "preview": {
+            "kind": "confirm",
+            "title": "确认删除订单？",
+            "detail": "删除后无法恢复，先让用户确认再执行。",
+            "buttonLabel": "删除订单",
+            "buttonVariant": "danger",
+            "buttonResult": "已确认删除意图，任务仍留在页面。",
+            "panelTitle": "确认删除订单？",
+            "panelText": "删除后无法恢复，请确认是否继续。",
+            "actions": [
+              {
+                "label": "取消",
+                "variant": "outline"
+              },
+              {
+                "label": "确认删除",
+                "variant": "danger"
+              }
+            ]
+          }
+        }
+      ],
+      "id": "popover-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

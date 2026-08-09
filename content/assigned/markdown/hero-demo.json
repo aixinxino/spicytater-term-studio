@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "nodeId": "markdown-hero-demo",
+  "renderMode": "configured-demo",
+  "engineKey": "configured-demo",
+  "templateKey": "concept-hero",
+  "playbackMode": "hero-autoplay",
+  "canvasLayout": "subject-fill",
+  "eyebrow": "",
+  "title": "几行符号怎样变成一页可读文档？",
+  "heroStoryboard": "进入项目 README 的文档预览后，先展示# 标题 · - 列表 · [链接]，再进入正在渲染文档，最后停在README 预览已生成。",
+  "conceptHero": {
+    "kind": "markdown",
+    "subjectLabel": "README 文档预览",
+    "sceneLabel": "文档 · 标题 / 列表 / 链接",
+    "title": "几行符号怎样变成一页可读文档？",
+    "description": "Markdown 负责表达内容结构，渲染结果仍然要保持标题、列表和链接的含义。",
+    "controlLabel": "文档结构",
+    "idleValue": "# 标题 · - 列表 · [链接]",
+    "processingValue": "正在渲染文档",
+    "successValue": "README 预览已生成",
+    "resultIdle": "先看原始标记表达了什么。",
+    "resultProcessing": "渲染过程中保留原始内容。",
+    "resultSuccess": "页面预览和文档结构保持对应。",
+    "action": "查看文档预览",
+    "processingAction": "渲染中…",
+    "successAction": "预览已打开",
+    "sceneType": "markdown-preview",
+    "sourceScenarioId": "markdown-hero",
+    "autoplay": true
+  }
+}

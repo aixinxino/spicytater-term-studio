@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 3,
+  "slug": "card-grid",
+  "subject": {
+    "title": "卡片网格",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "card-grid-anatomy"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "card-grid-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "card-grid-layout",
+        "label": "周末活动的卡片网格",
+        "placeholder": "点击编号查看真实部件"
+      },
+      "parts": [
+        {
+          "key": "container",
+          "dataAnatomyPart": "container",
+          "number": 1,
+          "title": "网格容器",
+          "english": "container",
+          "description": "承载同级卡片并决定列、行和间距的页面区域。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"container\"]"
+        },
+        {
+          "key": "column",
+          "dataAnatomyPart": "column",
+          "number": 2,
+          "title": "列",
+          "english": "column",
+          "description": "让同一列中的卡片共享横向位置和宽度。",
+          "placement": "left",
+          "targetSelector": "[data-anatomy-part=\"column\"]"
+        },
+        {
+          "key": "row",
+          "dataAnatomyPart": "row",
+          "number": 3,
+          "title": "行",
+          "english": "row",
+          "description": "让卡片按内容高度换到下一条水平轨道。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"row\"]"
+        },
+        {
+          "key": "card",
+          "dataAnatomyPart": "card",
+          "number": 4,
+          "title": "卡片",
+          "english": "card",
+          "description": "重复出现的同类内容单元，内部仍有标题、时间和操作。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"card\"]"
+        },
+        {
+          "key": "gap",
+          "dataAnatomyPart": "gap",
+          "number": 5,
+          "title": "间距",
+          "english": "gap",
+          "description": "让卡片之间保持可读的空隙，不把多个对象黏成一块。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"gap\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；卡片内容本身不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 Card Grid DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "card-grid-anatomy"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "usage-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "卡片网格 · 使用判断",
+      "title": "卡片网格什么时候用、什么时候不用？",
+      "description": "每个判断配一张小案例，不堆叠重复说明。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "card-grid-usage-1",
+          "sourceScenarioId": "card-grid-usage-1",
+          "judgment": "use",
+          "title": "展示课程或商品集合",
+          "summary": "每张卡片代表一个同类对象，网格让用户先扫标题再进入详情。",
+          "preview": {
+            "kind": "list",
+            "title": "展示课程或商品集合",
+            "detail": "每张卡片代表一个同类对象，网格让用户先扫标题再进入详情。",
+            "rows": [
+              [
+                "对象数量",
+                "多个同类对象"
+              ],
+              [
+                "排列",
+                "等宽网格"
+              ]
+            ],
+            "items": [
+              {
+                "label": "对象",
+                "detail": "课程卡片"
+              },
+              {
+                "label": "排列",
+                "detail": "3 列等宽"
+              },
+              {
+                "label": "入口",
+                "detail": "查看详情"
+              }
+            ]
+          }
+        },
+        {
+          "id": "card-grid-usage-2",
+          "sourceScenarioId": "card-grid-usage-2",
+          "judgment": "avoid",
+          "title": "逐字段比较改用表格",
+          "summary": "价格、状态和更新时间需要逐列对齐时，表格比卡片网格更可靠。",
+          "preview": {
+            "kind": "list",
+            "title": "逐字段比较改用表格",
+            "detail": "价格、状态和更新时间需要逐列对齐时，表格比卡片网格更可靠。",
+            "rows": [
+              [
+                "任务",
+                "逐列比较字段"
+              ],
+              [
+                "更合适",
+                "Table"
+              ]
+            ],
+            "items": [
+              {
+                "label": "主要任务",
+                "detail": "逐列比较字段"
+              },
+              {
+                "label": "字段",
+                "detail": "价格 / 状态 / 时间"
+              },
+              {
+                "label": "更合适",
+                "detail": "Table"
+              }
+            ]
+          }
+        }
+      ],
+      "id": "card-grid-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

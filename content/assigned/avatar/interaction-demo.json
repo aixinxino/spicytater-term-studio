@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 3,
+  "slug": "avatar",
+  "subject": {
+    "title": "头像 Avatar",
+    "englishName": "Avatar",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "variants",
+    "behavior-scenarios",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "avatar-anatomy",
+    "avatar-variants",
+    "avatar-behavior-scenarios"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "avatar-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "avatar-identity",
+        "label": "团队评论者",
+        "placeholder": "点击说明查看真实部件"
+      },
+      "parts": [
+        {
+          "key": "context",
+          "dataAnatomyPart": "context",
+          "number": 1,
+          "title": "评论上下文",
+          "english": "context",
+          "description": "评论上下文告诉用户头像正在说明哪条内容里的谁。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"context\"]"
+        },
+        {
+          "key": "avatar",
+          "dataAnatomyPart": "avatar",
+          "number": 2,
+          "title": "头像",
+          "english": "avatar",
+          "description": "头像容器承载图片或回退首字母，保持身份入口稳定。",
+          "placement": "left",
+          "targetSelector": "[data-anatomy-part=\"avatar\"]"
+        },
+        {
+          "key": "fallback",
+          "dataAnatomyPart": "fallback",
+          "number": 3,
+          "title": "首字母",
+          "english": "fallback",
+          "description": "图片不可用时，首字母继续提供可读的身份线索。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"fallback\"]"
+        },
+        {
+          "key": "name",
+          "dataAnatomyPart": "name",
+          "number": 4,
+          "title": "姓名角色",
+          "english": "name",
+          "description": "文字身份和角色让用户不必只靠头像外观猜测人物。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"name\"]"
+        },
+        {
+          "key": "status",
+          "dataAnatomyPart": "status",
+          "number": 5,
+          "title": "状态点",
+          "english": "status",
+          "description": "状态点补充在线事实，但不能替代姓名和头像身份。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"status\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；结构展示本身不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "avatar-anatomy"
+    },
+    "variants": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "variants-grid",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "头像 Avatar · 组件级变体",
+      "title": "头像 Avatar 的组件状态",
+      "description": "只看身份呈现本身，不带入完整评论流程。",
+      "effectLogic": null,
+      "variants": [
+        {
+          "id": "avatar-variant-1",
+          "sourceScenarioId": "avatar-variant-1",
+          "eyebrow": "图片身份",
+          "title": "图片头像",
+          "componentType": "UiAvatar",
+          "presentation": "image",
+          "src": "/vibe-avatar-linmo.svg",
+          "alt": "林墨的头像",
+          "fallback": "LM",
+          "size": "lg",
+          "visualStyle": "头像图片",
+          "semanticPurpose": "展示稳定的身份素材",
+          "componentStates": [
+            "图片可用"
+          ],
+          "usageNote": "适合：团队成员已经有可用头像图片。",
+          "label": "林墨",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "avatar"
+        },
+        {
+          "id": "avatar-variant-2",
+          "sourceScenarioId": "avatar-variant-2",
+          "eyebrow": "安全回退",
+          "title": "LM",
+          "componentType": "UiAvatar",
+          "presentation": "fallback",
+          "fallback": "LM",
+          "alt": "林墨的头像",
+          "size": "lg",
+          "visualStyle": "首字母渐变",
+          "semanticPurpose": "图片缺失时继续识别人物",
+          "componentStates": [
+            "图片失败"
+          ],
+          "usageNote": "适合：头像图片尚未加载或加载失败。",
+          "label": "林墨",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "avatar"
+        },
+        {
+          "id": "avatar-variant-3",
+          "sourceScenarioId": "avatar-variant-3",
+          "eyebrow": "在线事实",
+          "title": "在线",
+          "componentType": "UiAvatar",
+          "presentation": "status",
+          "fallback": "LM",
+          "alt": "林墨的头像",
+          "status": "online",
+          "size": "lg",
+          "visualStyle": "头像右下角状态点",
+          "semanticPurpose": "补充当前在线事实",
+          "componentStates": [
+            "在线"
+          ],
+          "usageNote": "适合：协作场景需要知道成员是否在线。",
+          "label": "在线",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "avatar"
+        }
+      ],
+      "id": "avatar-variants",
+      "role": "variants"
+    },
+    "behavior-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "behavior-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "头像 Avatar · 短交互",
+      "title": "评论者身份显示后，头像怎样给出局部反馈？",
+      "description": "场景只有一个主要动作，结果可以重新进入。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留身份顺序和结果，不播放装饰性移动。"
+      },
+      "scenarios": [
+        {
+          "id": "avatar-identify",
+          "sourceScenarioId": "avatar-behavior-identify",
+          "eyebrow": "场景 1",
+          "title": "评论者身份显示后，局部头像怎样更新？",
+          "shell": {
+            "mode": "surface",
+            "kind": "头像 Avatar场景",
+            "title": "团队评论者",
+            "detail": "Avatar 只帮助识别评论是谁，不替代评论正文或其他身份信息。"
+          },
+          "avatarControl": {
+            "kind": "avatar",
+            "subjectLabel": "评论者",
+            "subjectDetail": "身份线索等待读取",
+            "successLabel": "林墨",
+            "successDetail": "产品设计 · 正在编辑",
+            "successStatus": "online",
+            "fallback": "LM",
+            "alt": "林墨的头像",
+            "size": "lg"
+          },
+          "action": {
+            "kind": "button",
+            "label": "显示头像",
+            "icon": "user"
+          },
+          "notificationMode": "shared-message-host",
+          "outcome": "success",
+          "durationMs": 680,
+          "feedback": {
+            "idle": "当前头像：占位状态。",
+            "processing": "正在读取评论者身份，头像暂时保留占位。",
+            "success": "头像已显示，姓名和在线状态与评论者保持对应。",
+            "failure": "身份没有完成，首字母回退保留，可以重试。"
+          },
+          "result": "结果：林墨已识别",
+          "resetLabel": "重新演示"
+        }
+      ],
+      "id": "avatar-behavior-scenarios",
+      "role": "behavior-scenarios"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "usage-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "头像 Avatar · 使用判断",
+      "title": "头像 Avatar什么时候用、什么时候不用？",
+      "description": "每个判断配一张小案例，不堆叠重复说明。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "avatar-usage-1",
+          "sourceScenarioId": "avatar-usage-1",
+          "judgment": "use",
+          "title": "评论区识别成员",
+          "summary": "头像把姓名和在线状态放在同一个身份线索里。",
+          "preview": {
+            "kind": "avatar",
+            "title": "评论者头像",
+            "detail": "林墨 · 产品设计 · 在线",
+            "avatarFallback": "LM",
+            "avatarAlt": "林墨的头像",
+            "avatarStatus": "online",
+            "avatarSize": "lg"
+          }
+        },
+        {
+          "id": "avatar-usage-2",
+          "sourceScenarioId": "avatar-usage-2",
+          "judgment": "avoid",
+          "title": "状态提醒改用徽章",
+          "summary": "只是提示“有 3 条未读”时用 Badge，不要用头像暗示数量。",
+          "preview": {
+            "kind": "badge",
+            "title": "未读提醒",
+            "detail": "这里只表达数量，不表达人物身份。",
+            "badgeLabel": "未读 3",
+            "badgeTone": "info",
+            "badgeVariant": "soft",
+            "badgeDot": true
+          }
+        }
+      ],
+      "id": "avatar-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

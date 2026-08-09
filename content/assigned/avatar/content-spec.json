@@ -1,0 +1,534 @@
+{
+  "subject": {
+    "title": "头像 Avatar",
+    "englishName": "Avatar",
+    "slug": "avatar",
+    "audience": "普通人"
+  },
+  "pageGoal": "看懂 Avatar 用图像、首字母或占位状态识别是谁，并通过尺寸、替代文本和在线状态保持身份线索可读。",
+  "catalogScene": "评论区要让人马上认出是谁在说话，头像和名字一起放在前面。",
+  "catalogPreview": {
+    "schemaVersion": 2,
+    "templateKey": "avatar",
+    "sourceScenarioId": "avatar-catalog-preview",
+    "visibleLabels": [
+      "头像 Avatar",
+      "团队评论者",
+      "身份已显示"
+    ],
+    "caption": "头像和姓名并排，评论者身份马上可认。",
+    "behaviorContract": {
+      "schemaVersion": 2,
+      "sourceScenarioId": "avatar-catalog-preview",
+      "scene": "评论区要让人马上认出是谁在说话，头像和名字一起放在前面。",
+      "promise": "Avatar 在评论行中从占位头像变成可识别的林墨头像，同时保留姓名和在线状态。",
+      "preview": {
+        "title": "团队评论",
+        "idleStatus": "未识别",
+        "processingStatus": "加载中",
+        "successStatus": "身份已显示",
+        "idleValue": "评论者头像暂未加载",
+        "processingValue": "正在读取评论者身份",
+        "successValue": "林墨 · 产品设计",
+        "action": "显示头像",
+        "processingAction": "加载中…",
+        "successAction": "已显示",
+        "fallback": "LM",
+        "alt": "林墨的头像",
+        "status": "online"
+      },
+      "visibleSubject": {
+        "id": "avatar-catalog-subject",
+        "kind": "term-catalog-card",
+        "label": "头像 Avatar"
+      },
+      "control": {
+        "id": "avatar-catalog-control",
+        "kind": "button",
+        "label": "显示头像",
+        "interactive": true,
+        "directTrigger": true,
+        "valueSemantic": {
+          "kind": "identity",
+          "unit": "评论者"
+        }
+      },
+      "initialValue": {
+        "value": "placeholder",
+        "semanticKind": "identity",
+        "unit": "评论者",
+        "visible": "当前身份：未识别"
+      },
+      "userAction": {
+        "event": "activate:avatar-catalog-control",
+        "targetId": "avatar-catalog-control",
+        "description": "显示头像"
+      },
+      "processingState": {
+        "required": true,
+        "stateId": "processing",
+        "duplicateActivation": "blocked",
+        "disabledControlIds": [
+          "avatar-catalog-control"
+        ],
+        "visibleEvidence": "Avatar 进入加载中，评论正文和上下文仍然可见。"
+      },
+      "resultValue": {
+        "value": "identified",
+        "semanticKind": "identity",
+        "unit": "评论者",
+        "visible": "当前身份：林墨"
+      },
+      "resultMode": "subject-effect",
+      "visibleResult": {
+        "summary": "当前身份：林墨",
+        "value": "当前身份：林墨",
+        "valueRef": "resultValue.visible",
+        "effectRefs": [
+          "avatar-catalog-effect"
+        ]
+      },
+      "observableEffects": [
+        {
+          "id": "avatar-catalog-effect",
+          "targetId": "avatar-catalog-layout",
+          "property": "display",
+          "from": "占位头像",
+          "to": "首字母头像与姓名",
+          "visibleEvidence": "评论者头像、姓名和在线状态出现在同一行，评论内容不被头像替代。",
+          "persistence": "until-reset"
+        }
+      ],
+      "stateModel": {
+        "initial": "placeholder",
+        "states": [
+          "placeholder",
+          "processing",
+          "identified"
+        ],
+        "transitions": [
+          {
+            "from": "placeholder",
+            "event": "activate:avatar-catalog-control",
+            "to": "processing"
+          },
+          {
+            "from": "processing",
+            "event": "local result",
+            "to": "identified"
+          }
+        ]
+      },
+      "failureBehavior": {
+        "trigger": null,
+        "retainedValueRef": "initialValue.value",
+        "visibleEvidence": "目录小案例不展开失败流程。",
+        "recoveryAction": "重新进入目录预览。"
+      },
+      "resetBehavior": {
+        "trigger": "重新进入目录预览",
+        "resultState": "placeholder",
+        "cleanup": [
+          "清除加载中和完成提示",
+          "恢复占位头像"
+        ]
+      },
+      "readOnly": false,
+      "notificationBehavior": null,
+      "accessibility": {
+        "name": "头像 Avatar目录预览",
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space"
+        ]
+      }
+    }
+  },
+  "heroContract": {
+    "sourceScenarioId": "avatar-hero",
+    "subject": "团队评论者头像",
+    "mainScene": "团队评论者头像",
+    "teachingPoint": "Avatar 用图像、首字母和替代文本帮助用户识别是谁，并把身份线索放回评论或成员对象的上下文。",
+    "recognitionProof": {
+      "wholeObjectForm": "评论行中的头像、姓名、角色和在线状态",
+      "structuralAnchors": [
+        "身份头像",
+        "姓名与角色",
+        "状态点"
+      ],
+      "partRelationships": [
+        "头像和姓名属于同一个评论者对象，状态点补充当前在线事实"
+      ],
+      "plausibleAlternativeReading": "也可能被误认为只是装饰图片或徽章"
+    },
+    "stateCount": 3,
+    "primaryChanges": [
+      "占位头像",
+      "正在识别",
+      "林墨头像"
+    ],
+    "reentry": "共享图标按钮重新播放",
+    "reducedMotion": "直接停在最终身份。"
+  },
+  "sections": [
+    {
+      "id": "avatar-hero",
+      "role": "hero",
+      "title": "Avatar 为什么要和姓名一起出现？",
+      "headingPlan": {
+        "outerTitle": "评论者身份从占位到可识别",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Avatar 用图像、首字母或占位状态识别是谁，并通过尺寸、替代文本和在线状态保持身份线索可读。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "团队评论里，Avatar 不是一张孤立的装饰图，而是评论者身份对象的视觉入口。它需要和姓名、角色或状态一起出现。"
+        },
+        {
+          "type": "bullet",
+          "text": "开始时：头像还没加载，界面保留占位内容和评论上下文。"
+        },
+        {
+          "type": "bullet",
+          "text": "完成后：头像、首字母回退、姓名和在线状态共同让用户知道是谁。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "Avatar 为什么要和姓名一起出现？只展示团队评论者头像中的一个清楚例子。",
+      "demoKind": "narrative",
+      "visibleCopy": {
+        "labels": [
+          "头像 Avatar",
+          "团队评论者"
+        ],
+        "states": [
+          "占位",
+          "识别中",
+          "已识别"
+        ],
+        "feedback": [
+          "身份和评论上下文保持在一起",
+          "图片失败时仍可读首字母"
+        ]
+      },
+      "effectLogic": {
+        "playback": "hero-autoplay-on-visible",
+        "states": [
+          "placeholder",
+          "processing",
+          "identified"
+        ],
+        "primaryChanges": [
+          "头像从占位变成首字母身份",
+          "姓名、角色和在线状态保持可读"
+        ],
+        "completion": "hold-final",
+        "reentry": "shared-icon-replay",
+        "reducedMotion": "直接保留最终身份，不播放装饰性移动。"
+      }
+    },
+    {
+      "id": "avatar-confusion",
+      "role": "confusion",
+      "title": "头像 Avatar、标签 Tag 和徽章 Badge，什么时候不能互换？",
+      "headingPlan": {
+        "outerTitle": "头像与相邻表达的职责分界",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Avatar 的身份来自它帮助用户识别对象或人物，而不是来自圆形外观。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "当用户要知道评论是谁写的，使用 Avatar；[[标签|tag]] ≠ [[徽章|badge]]，它们都可能是小块信息，但不负责识别人。"
+        },
+        {
+          "type": "bullet",
+          "text": "想表达“网页基础、响应式、入门”这样的可组合分类，处理的是 Tag。"
+        },
+        {
+          "type": "bullet",
+          "text": "想表达“已发货、3 条待处理”这样的短事实，处理的是 Badge；头像只提供人物或对象身份线索。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "头像 Avatar、标签 Tag 和徽章 Badge，什么时候不能互换？只展示团队评论者头像中的一个清楚例子。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "头像 Avatar",
+          "标签 Tag",
+          "徽章 Badge"
+        ],
+        "states": [],
+        "feedback": [
+          "先判断用户要识别谁，再选择表达方式"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "avatar-anatomy",
+      "role": "anatomy",
+      "title": "头像 Avatar 由哪些真实部分组成？",
+      "headingPlan": {
+        "outerTitle": "头像 Avatar 在真实 DOM 中的组成",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "头像的标注应该能在真实 DOM 中找到评论者、头像、首字母、替代文本和上下文关系。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "看团队评论者头像的真实界面：每个标注都对应一个页面部件，不用图片坐标猜它表示谁。"
+        },
+        {
+          "type": "bullet",
+          "text": "头像本体负责视觉身份，替代文本和首字母回退负责在图片不可用时继续表达身份。"
+        },
+        {
+          "type": "bullet",
+          "text": "点击编号或说明行查看头像、姓名、角色和状态点如何组成同一个评论者对象。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "头像 Avatar 由哪些真实部分组成？只展示团队评论者头像中的一个清楚例子。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [
+          "评论者",
+          "头像",
+          "首字母",
+          "替代文本",
+          "上下文"
+        ],
+        "states": [
+          "静态结构",
+          "定位部件"
+        ],
+        "feedback": [
+          "标注跟随真实 DOM"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      }
+    },
+    {
+      "id": "avatar-variants",
+      "role": "variants",
+      "title": "头像 Avatar 有哪些组件级变体？",
+      "headingPlan": {
+        "outerTitle": "头像 Avatar 自身状态的最小对照",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Variants 只描述头像的图片、首字母、尺寸和在线状态，不带入完整社交产品流程。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "头像变体只回答“身份线索如何被看见”，不扩展成个人主页、评论编辑或权限流程。"
+        },
+        {
+          "type": "bullet",
+          "text": "图片头像适合身份素材稳定的成员，首字母头像适合图片缺失或加载失败的回退。"
+        },
+        {
+          "type": "bullet",
+          "text": "尺寸、状态点和替代文本要和使用位置匹配，不能只靠颜色传递身份。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "头像 Avatar 有哪些组件级变体？只展示团队评论者头像中的一个清楚例子。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [
+          "图片",
+          "首字母回退",
+          "在线状态"
+        ],
+        "states": [],
+        "feedback": [
+          "组件级展示，不混入业务流程"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "avatar-behavior-scenarios",
+      "role": "behavior-scenarios",
+      "title": "头像 Avatar 放进真实场景后怎样回应？",
+      "headingPlan": {
+        "outerTitle": "评论者身份加载后的局部反馈",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "Behavior Scenario 只模拟一个评论外壳、一个主要动作和一个局部身份反馈，不做完整社交流程。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "场景围绕团队评论者头像中的一个主要动作：先保留占位头像，再显示身份和在线状态，评论正文始终可以继续阅读。"
+        },
+        {
+          "type": "bullet",
+          "text": "独立场景：评论者身份从占位状态变成可读头像。"
+        },
+        {
+          "type": "bullet",
+          "text": "本地模拟 Avatar 的局部反馈，重新进入会清理当前结果并回到占位状态。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "头像 Avatar 放进真实场景后怎样回应？只展示团队评论者头像中的一个清楚例子。",
+      "demoKind": "interaction",
+      "visibleCopy": {
+        "labels": [],
+        "states": [
+          "可操作",
+          "加载中",
+          "已识别"
+        ],
+        "feedback": [
+          "身份线索在原地完成更新",
+          "结果可重置"
+        ]
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "idle",
+          "processing",
+          "success-or-failure"
+        ],
+        "primaryChanges": [
+          "主要动作进入加载中",
+          "头像和身份上下文更新"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留反馈顺序，不播放装饰性位移。"
+      }
+    },
+    {
+      "id": "avatar-usage-scenarios",
+      "role": "usage-scenarios",
+      "title": "头像 Avatar什么时候用、什么时候不用？",
+      "headingPlan": {
+        "outerTitle": "用两个小案例判断是否适合",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "需要快速识别说话的人或当前成员时用 Avatar；只是表达状态或数量时不要让头像承担别的职责。",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "头像 Avatar什么时候用、什么时候不用？先看任务边界，再看组件外观。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候用：头像把姓名和在线状态放在同一个身份线索里。"
+        },
+        {
+          "type": "bullet",
+          "text": "什么时候不用：只是提示“有 3 条未读”时用 Badge，不要用头像暗示数量。"
+        },
+        {
+          "type": "paragraph",
+          "text": "怎么判断：先看用户要完成的任务和内容关系，再选择职责准确的组件。"
+        }
+      ],
+      "callout": null,
+      "demoPurpose": "头像 Avatar什么时候用、什么时候不用？只展示两个短案例，每个判断都配一个可读的小预览。",
+      "demoKind": "composition",
+      "visibleCopy": {
+        "labels": [],
+        "states": [],
+        "feedback": [
+          "每个判断配一个小案例"
+        ]
+      },
+      "effectLogic": null
+    },
+    {
+      "id": "avatar-agent-brief",
+      "role": "agent-brief",
+      "title": "怎样把头像 Avatar 需求交给 Agent？",
+      "headingPlan": {
+        "outerTitle": "头像 Avatar 实现时必须说清的边界",
+        "avoidParaphrase": true
+      },
+      "coreJudgment": "给 Agent 说清楚头像识别谁、图片失败如何回退、替代文本如何提供和状态点说明什么，就能生成可验证的实现。",
+      "body": [
+        {
+          "type": "quote",
+          "text": "请使用共享 Avatar 组件实现团队评论者头像：优先显示图片，失败时回退到林墨的首字母 LM；头像旁保留姓名、角色和在线状态，替代文本可读，尺寸在 390px 和 320px 下不挤压评论正文。不要把头像当成 Badge、Tag 或个人主页入口。",
+          "attrs": {
+            "variant": "agent-prompt"
+          }
+        }
+      ],
+      "callout": null,
+      "demoPurpose": null,
+      "demoKind": "none",
+      "visibleCopy": null,
+      "effectLogic": null
+    }
+  ],
+  "agentRequest": "请使用共享 Avatar 组件实现团队评论者头像：优先显示图片，失败时回退到林墨的首字母 LM；头像旁保留姓名、角色和在线状态，替代文本可读，尺寸在 390px 和 320px 下不挤压评论正文。不要把头像当成 Badge、Tag 或个人主页入口。",
+  "acceptance": [
+    "头像 Avatar 的基础节点和可选节点按真实能力生成。",
+    "Hero 使用共享 Vue 组件并保留最终身份。",
+    "Anatomy 的标注来自真实 DOM，图片失败时仍有首字母回退。",
+    "响应式宽度下头像、姓名和评论正文不产生横向裁切。"
+  ],
+  "questions": [
+    {
+      "question": "头像 Avatar 最主要解决什么问题？",
+      "options": [
+        "帮助用户识别是谁，并保留必要的身份线索",
+        "提示订单当前是否已发货",
+        "把文章归入多个主题集合"
+      ],
+      "answer": "帮助用户识别是谁，并保留必要的身份线索",
+      "explanation": "Avatar 的职责是表达人物或对象身份，而不是表达状态或分类。"
+    },
+    {
+      "question": "头像图片加载失败时最合理的行为是什么？",
+      "options": [
+        "用可读的首字母或占位内容回退，并保留替代文本",
+        "让整行评论消失",
+        "只显示颜色，不提供任何身份线索"
+      ],
+      "answer": "用可读的首字母或占位内容回退，并保留替代文本",
+      "explanation": "身份线索不应依赖一张一定会加载成功的图片。"
+    },
+    {
+      "question": "Avatar、Badge 和 Tag 的区别是什么？",
+      "options": [
+        "Avatar 识别人，Badge 提示短事实，Tag 表达可组合分类",
+        "它们只要使用圆角就完全相同",
+        "Avatar 必须负责提交，Badge 必须承载评论正文"
+      ],
+      "answer": "Avatar 识别人，Badge 提示短事实，Tag 表达可组合分类",
+      "explanation": "组件身份来自用户任务和信息关系，不来自外形。"
+    }
+  ],
+  "takeaway": null,
+  "groupDecisions": {
+    "variants": {
+      "applicable": true,
+      "reason": "本词条有可从真实控件上识别的组件级呈现或状态差异，已配置静态变体组。"
+    },
+    "usageScenarios": {
+      "applicable": true,
+      "reason": "本词条存在明确的适用与不适用边界，已配置两个短案例和可见预览。"
+    }
+  }
+}

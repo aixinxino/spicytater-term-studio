@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 3,
+  "slug": "badge",
+  "subject": {
+    "title": "徽章 Badge",
+    "englishName": "Badge",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "variants",
+    "behavior-scenarios",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "badge-anatomy",
+    "badge-variants",
+    "badge-behavior-scenarios"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "badge-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "badge-status",
+        "label": "订单处理状态",
+        "placeholder": "点击说明查看真实部件"
+      },
+      "parts": [
+        {
+          "key": "subject",
+          "dataAnatomyPart": "subject",
+          "number": 1,
+          "title": "对象",
+          "english": "subject",
+          "description": "订单对象告诉用户这枚徽章正在说明谁。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"subject\"]"
+        },
+        {
+          "key": "badge",
+          "dataAnatomyPart": "badge",
+          "number": 2,
+          "title": "徽章",
+          "english": "badge",
+          "description": "徽章容器承载短状态，并与订单保持近距离关系。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"badge\"]"
+        },
+        {
+          "key": "label",
+          "dataAnatomyPart": "label",
+          "number": 3,
+          "title": "文字",
+          "english": "label",
+          "description": "短文字直接说出当前事实，避免只靠颜色猜意思。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"label\"]"
+        },
+        {
+          "key": "tone",
+          "dataAnatomyPart": "tone",
+          "number": 4,
+          "title": "语气",
+          "english": "tone",
+          "description": "颜色和对比度帮助用户判断提醒语气，但不能替代文字。",
+          "placement": "left",
+          "targetSelector": "[data-anatomy-part=\"tone\"]"
+        },
+        {
+          "key": "context",
+          "dataAnatomyPart": "context",
+          "number": 5,
+          "title": "上下文",
+          "english": "context",
+          "description": "旁边的订单信息让短徽章知道自己在说明什么。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"context\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；结构展示本身不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "badge-anatomy"
+    },
+    "variants": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "variants-grid",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "徽章 Badge · 组件级变体",
+      "title": "徽章 Badge 的组件状态",
+      "description": "只看短提示本身，不带入完整订单流程。",
+      "effectLogic": null,
+      "variants": [
+        {
+          "id": "badge-variant-1",
+          "sourceScenarioId": "badge-variant-1",
+          "eyebrow": "处理中",
+          "title": "备货中",
+          "componentType": "UiBadge",
+          "presentation": "status",
+          "visualStyle": "信息色软底",
+          "semanticPurpose": "提示结果尚未确定",
+          "componentStates": [
+            "处理中"
+          ],
+          "usageNote": "适合：用户需要知道事情正在进行。",
+          "label": "备货中",
+          "selected": false,
+          "disabled": false,
+          "loading": true,
+          "kind": "badge"
+        },
+        {
+          "id": "badge-variant-2",
+          "sourceScenarioId": "badge-variant-2",
+          "eyebrow": "完成事实",
+          "title": "已发货",
+          "componentType": "UiBadge",
+          "presentation": "status",
+          "visualStyle": "成功色软底",
+          "semanticPurpose": "提示结果已经落地",
+          "componentStates": [
+            "完成"
+          ],
+          "usageNote": "适合：用户需要快速确认结果。",
+          "label": "已发货",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "badge"
+        },
+        {
+          "id": "badge-variant-3",
+          "sourceScenarioId": "badge-variant-3",
+          "eyebrow": "数量提醒",
+          "title": "3 条待处理",
+          "componentType": "UiBadge",
+          "presentation": "count",
+          "visualStyle": "提醒色高对比",
+          "semanticPurpose": "提示需要注意的数量",
+          "componentStates": [
+            "数量"
+          ],
+          "usageNote": "适合：导航或列表需要提示未处理数量。",
+          "label": "3 条待处理",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "badge"
+        }
+      ],
+      "id": "badge-variants",
+      "role": "variants"
+    },
+    "behavior-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "behavior-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "徽章 Badge · 短交互",
+      "title": "订单状态更新后，徽章怎样给出局部反馈？",
+      "description": "场景只有一个主要动作，结果可以重新进入。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留状态顺序和结果，不播放装饰性移动。"
+      },
+      "scenarios": [
+        {
+          "id": "badge-status-update",
+          "sourceScenarioId": "badge-behavior-status-update",
+          "eyebrow": "场景 1",
+          "title": "订单从待处理更新后，局部徽章怎样变化？",
+          "shell": {
+            "mode": "surface",
+            "kind": "徽章 Badge场景",
+            "title": "订单处理状态",
+            "detail": "Badge 只把短状态贴在订单旁边，不替代订单对象或操作入口。"
+          },
+          "badgeControl": {
+            "kind": "badge",
+            "subjectLabel": "订单 #2048",
+            "subjectDetail": "普通快递 · 预计明天送达",
+            "label": "待处理",
+            "processingLabel": "备货中",
+            "successLabel": "已发货"
+          },
+          "action": {
+            "kind": "button",
+            "label": "更新状态",
+            "icon": "check"
+          },
+          "notificationMode": "shared-message-host",
+          "outcome": "success",
+          "durationMs": 680,
+          "feedback": {
+            "idle": "当前徽章：待处理。",
+            "processing": "正在更新订单状态，徽章暂时显示备货中。",
+            "success": "订单旁的 Badge 已更新为已发货。",
+            "failure": "状态没有完成，原徽章保留，可以重试。"
+          },
+          "result": "结果：已发货",
+          "resetLabel": "重新演示"
+        }
+      ],
+      "id": "badge-behavior-scenarios",
+      "role": "behavior-scenarios"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "usage-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "徽章 Badge · 使用判断",
+      "title": "徽章 Badge什么时候用、什么时候不用？",
+      "description": "每个判断配一张小案例，不堆叠重复说明。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "badge-usage-1",
+          "sourceScenarioId": "badge-usage-1",
+          "judgment": "use",
+          "title": "订单状态提示",
+          "summary": "用短标签让用户一眼知道订单正在处理、已完成或待处理。",
+          "preview": {
+            "kind": "badge",
+            "title": "订单状态",
+            "detail": "短标签贴在订单旁边，直接说明当前状态。",
+            "badgeLabel": "待发货",
+            "badgeTone": "warning",
+            "badgeVariant": "soft"
+          }
+        },
+        {
+          "id": "badge-usage-2",
+          "sourceScenarioId": "badge-usage-2",
+          "judgment": "avoid",
+          "title": "长说明不要塞进徽章",
+          "summary": "超过一小段事实就用正文或说明面板，不要让 Badge 变成缩小的卡片。",
+          "preview": {
+            "kind": "popover",
+            "eyebrow": "改用说明入口",
+            "title": "配送规则",
+            "detail": "较长的解释放在说明面板里，不要把徽章变成缩小的卡片。",
+            "triggerLabel": "查看配送规则",
+            "panelTitle": "配送规则说明",
+            "panelText": "满 99 元免配送费；偏远地区和冷藏商品另计。",
+            "closeLabel": "收起说明"
+          }
+        }
+      ],
+      "id": "badge-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

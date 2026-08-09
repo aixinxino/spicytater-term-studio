@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 3,
+  "slug": "responsive",
+  "subject": {
+    "title": "响应式布局",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "responsive-anatomy"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "responsive-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "responsive-layout",
+        "label": "周末活动列表的响应式容器",
+        "placeholder": "点击编号查看真实部件"
+      },
+      "parts": [
+        {
+          "key": "container",
+          "dataAnatomyPart": "container",
+          "number": 1,
+          "title": "响应式容器",
+          "english": "container",
+          "description": "包住活动卡，统一承接不同宽度下的排列变化。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"container\"]"
+        },
+        {
+          "key": "breakpoint",
+          "dataAnatomyPart": "breakpoint",
+          "number": 2,
+          "title": "断点",
+          "english": "breakpoint",
+          "description": "描述什么时候从桌面列数降到更适合手机的列数。",
+          "placement": "left",
+          "targetSelector": "[data-anatomy-part=\"breakpoint\"]"
+        },
+        {
+          "key": "fluid",
+          "dataAnatomyPart": "fluid",
+          "number": 3,
+          "title": "流体宽度",
+          "english": "fluid width",
+          "description": "让容器和卡片随可用空间伸缩，而不是固定挤压内容。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"fluid\"]"
+        },
+        {
+          "key": "stack",
+          "dataAnatomyPart": "stack",
+          "number": 4,
+          "title": "单列降级",
+          "english": "stack",
+          "description": "宽度不足时让卡片上下排列，保留阅读和点击空间。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"stack\"]"
+        },
+        {
+          "key": "items",
+          "dataAnatomyPart": "items",
+          "number": 5,
+          "title": "活动项目",
+          "english": "items",
+          "description": "真正参与适配的活动标题、时间、地点和操作卡片。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"items\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；活动卡本身不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实响应式 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态适配示意。"
+      },
+      "id": "responsive-anatomy"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "usage-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "响应式布局 · 使用判断",
+      "title": "响应式布局什么时候用、什么时候不用？",
+      "description": "每个判断配一张小案例，不堆叠重复说明。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "responsive-usage-1",
+          "sourceScenarioId": "responsive-usage-1",
+          "judgment": "use",
+          "title": "让订单页适配手机",
+          "summary": "窄屏时调整列数、间距和顺序，内容仍然可读、可点。",
+          "preview": {
+            "kind": "list",
+            "title": "让订单页适配手机",
+            "detail": "窄屏时调整列数、间距和顺序，内容仍然可读、可点。",
+            "rows": [
+              [
+                "宽度变化",
+                "桌面 → 手机"
+              ],
+              [
+                "保留",
+                "可读 + 可操作"
+              ]
+            ],
+            "items": [
+              {
+                "label": "桌面",
+                "detail": "3 列卡片"
+              },
+              {
+                "label": "手机",
+                "detail": "单列排列"
+              },
+              {
+                "label": "目标",
+                "detail": "可读 / 可点"
+              }
+            ]
+          }
+        },
+        {
+          "id": "responsive-usage-2",
+          "sourceScenarioId": "responsive-usage-2",
+          "judgment": "avoid",
+          "title": "不同任务不要只做缩放",
+          "summary": "移动端如果需要完全不同的任务顺序，应重新安排信息层级，而不是把桌面页面缩得很小。",
+          "preview": {
+            "kind": "list",
+            "title": "不同任务不要只做缩放",
+            "detail": "移动端如果需要完全不同的任务顺序，应重新安排信息层级，而不是把桌面页面缩得很小。",
+            "rows": [
+              [
+                "问题",
+                "任务顺序不同"
+              ],
+              [
+                "更合适",
+                "重排结构"
+              ]
+            ],
+            "items": [
+              {
+                "label": "问题",
+                "detail": "任务顺序不同"
+              },
+              {
+                "label": "做法",
+                "detail": "重新排信息层级"
+              },
+              {
+                "label": "不要",
+                "detail": "只缩小桌面页"
+              }
+            ]
+          }
+        }
+      ],
+      "id": "responsive-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

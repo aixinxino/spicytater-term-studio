@@ -1,0 +1,147 @@
+{
+  "status": "approved",
+  "version": "4.0.0",
+  "subject": {
+    "slug": "flex",
+    "title": "Flex 布局"
+  },
+  "contentAuthority": "content-spec.json",
+  "layoutPrinciple": "布局示例只保留订单摘要这一组同级内容，让容器、方向、间距、对齐和窄屏换行成为可观察的事实。",
+  "sharedCanvas": {
+    "width": "full",
+    "maxWidth": "1200px",
+    "sidePadding": "clamp(16px, 4vw, 48px)",
+    "background": "surface"
+  },
+  "tokens": {
+    "radiusCard": 12,
+    "radiusControl": 9,
+    "gapSection": 40,
+    "gapCard": 16,
+    "actionColor": "var(--ui-action)",
+    "mutedSurface": "var(--ui-surface-muted)"
+  },
+  "typography": {
+    "titleWeight": 700,
+    "sectionWeight": 700,
+    "bodyWeight": 400,
+    "labelWeight": 600,
+    "allowedWeights": [
+      400,
+      500,
+      600,
+      700
+    ]
+  },
+  "responsive": {
+    "breakpoints": [
+      1440,
+      720,
+      390,
+      320
+    ],
+    "rule": "桌面展示三张同级卡片的横向关系；720px 以下允许自然换行，390px 和 320px 保持可读宽度且不制造页面横向滚动。"
+  },
+  "roleModel": {
+    "required": [
+      "hero",
+      "confusion",
+      "anatomy",
+      "agent-brief"
+    ],
+    "optional": [
+      "variants",
+      "behavior-scenarios",
+      "usage-scenarios"
+    ],
+    "agentLast": true
+  },
+  "changingTextContract": {
+    "rule": "布局状态、按钮文案和结果提示只在订单摘要同一局部序列内同步更新。"
+  },
+  "sectionMapping": [
+    {
+      "role": "hero",
+      "template": "hero-autoplay",
+      "title": "三张卡片怎样自动排成一行？"
+    },
+    {
+      "role": "confusion",
+      "template": "confusion",
+      "title": "Flex 和 CSS、组件，什么时候不能互换？"
+    },
+    {
+      "role": "anatomy",
+      "template": "component-anatomy",
+      "title": "Flex 由哪些真实部分组成？"
+    },
+    {
+      "role": "usage-scenarios",
+      "template": "usage-scenarios",
+      "title": "Flex 布局什么时候用、什么时候不用？"
+    },
+    {
+      "role": "agent-brief",
+      "template": "agent-quote",
+      "title": "怎样把 Flex 需求交给 Agent？"
+    }
+  ],
+  "sections": [
+    {
+      "role": "hero",
+      "id": "flex-hero",
+      "layout": "single-subject-card"
+    },
+    {
+      "role": "confusion",
+      "id": "flex-confusion",
+      "layout": "content"
+    },
+    {
+      "role": "anatomy",
+      "id": "flex-anatomy",
+      "layout": "centered-anatomy"
+    },
+    {
+      "role": "usage-scenarios",
+      "id": "flex-usage-scenarios",
+      "layout": "comparison-grid-natural"
+    },
+    {
+      "role": "agent-brief",
+      "id": "flex-agent-brief",
+      "layout": "quote-last"
+    }
+  ],
+  "catalogPreviewLayout": {
+    "template": "flex",
+    "rows": 1,
+    "representativeOnly": true,
+    "centered": true,
+    "maxWidth": "320px",
+    "visualGrammar": {
+      "kind": "layout",
+      "model": "flex",
+      "visibleItems": 2,
+      "axis": "row"
+    },
+    "caption": "外卖订单摘要的卡片排列",
+    "comparisonZoneMatrix": {
+      "groupId": "flex-catalog-single-subject",
+      "cardIds": [
+        "flex-catalog-subject"
+      ],
+      "tracks": [
+        {
+          "id": "flex-catalog-subject-track",
+          "semanticRole": "primary-subject",
+          "targets": {
+            "flex-catalog-subject": "flex-catalog-items"
+          },
+          "alignment": "stretch-to-natural-row"
+        }
+      ],
+      "nonHomologousPolicy": "use-noncomparative-layout"
+    }
+  }
+}

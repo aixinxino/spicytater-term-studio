@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 3,
+  "slug": "time-picker",
+  "subject": {
+    "title": "时间选择器 TimePicker",
+    "englishName": "TimePicker",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "variants",
+    "behavior-scenarios",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "time-picker-anatomy",
+    "time-picker-variants",
+    "time-picker-behavior-scenarios",
+    "time-picker-usage-scenarios"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "time-picker-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "form-control",
+        "variant": "time-picker",
+        "label": "开始时间",
+        "placeholder": "选择时间"
+      },
+      "parts": [
+        {
+          "key": "label",
+          "dataAnatomyPart": "label",
+          "number": 1,
+          "title": "字段标签",
+          "english": "label",
+          "description": "字段标签在时间选择器 TimePicker中承担清楚、可验证的职责。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"label\"]"
+        },
+        {
+          "key": "control",
+          "dataAnatomyPart": "control",
+          "number": 2,
+          "title": "真实控件",
+          "english": "control",
+          "description": "真实控件在时间选择器 TimePicker中承担清楚、可验证的职责。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"control\"]"
+        },
+        {
+          "key": "value",
+          "dataAnatomyPart": "value",
+          "number": 3,
+          "title": "当前值",
+          "english": "value",
+          "description": "当前值在时间选择器 TimePicker中承担清楚、可验证的职责。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"value\"]"
+        },
+        {
+          "key": "action",
+          "dataAnatomyPart": "action",
+          "number": 4,
+          "title": "局部动作",
+          "english": "action",
+          "description": "局部动作在时间选择器 TimePicker中承担清楚、可验证的职责。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"action\"]"
+        },
+        {
+          "key": "feedback",
+          "dataAnatomyPart": "feedback",
+          "number": 5,
+          "title": "反馈结果",
+          "english": "feedback",
+          "description": "反馈结果在时间选择器 TimePicker中承担清楚、可验证的职责。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"feedback\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；组件展示本身不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "time-picker-anatomy"
+    },
+    "variants": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+    "templateKey": "variants-grid",
+    "variantsLayout": "three-column",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "时间选择器 TimePicker · 组件级变体",
+      "title": "时间选择器 TimePicker的组件状态",
+    "description": "未选、已选和不可用时间共享同一字段，不把固定时段列表混入控件状态。",
+      "effectLogic": null,
+      "variants": [
+        {
+          "id": "time-picker-variant-1",
+          "sourceScenarioId": "time-picker-variant-1",
+          "eyebrow": "未选择",
+          "title": "Empty",
+          "componentType": "TimePicker",
+          "presentation": "control",
+          "visualStyle": "字段显示时间提示",
+          "semanticPurpose": "用户还没有选完整时间",
+          "componentStates": [
+            "未选择"
+          ],
+          "usageNote": "适合：用户还没有选完整时间。",
+          "label": "",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "time-picker"
+        },
+        {
+          "id": "time-picker-variant-2",
+          "sourceScenarioId": "time-picker-variant-2",
+          "eyebrow": "已选择",
+          "title": "Selected",
+          "componentType": "TimePicker",
+          "presentation": "control",
+          "visualStyle": "小时和分钟组成完整值",
+          "semanticPurpose": "让预约结果可复查",
+          "componentStates": [
+            "已选择"
+          ],
+          "usageNote": "适合：让预约结果可复查。",
+          "label": "18:00",
+          "selected": true,
+          "disabled": false,
+          "loading": false,
+          "kind": "time-picker"
+        },
+        {
+          "id": "time-picker-variant-3",
+          "sourceScenarioId": "time-picker-variant-3",
+          "eyebrow": "不可用",
+          "title": "Disabled",
+          "componentType": "TimePicker",
+          "presentation": "control",
+          "visualStyle": "占用时段不能点击",
+          "semanticPurpose": "避免预约冲突时间",
+          "componentStates": [
+            "不可用"
+          ],
+          "usageNote": "适合：避免预约冲突时间。",
+          "label": "",
+          "selected": false,
+          "disabled": true,
+          "loading": false,
+          "kind": "time-picker"
+        }
+      ],
+      "id": "time-picker-variants",
+      "role": "variants"
+    },
+    "behavior-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "behavior-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "时间选择器 TimePicker · 短交互",
+      "title": "时间选择器 TimePicker在真实场景中的局部反馈",
+    "description": "为会议预约确认一个具体开始时间，并把结果回写到预约摘要。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留状态顺序和结果，不播放装饰性移动。"
+      },
+      "scenarios": [
+        {
+          "id": "time-picker-action",
+          "sourceScenarioId": "time-picker-behavior-time-picker-action",
+          "eyebrow": "场景 1",
+          "title": "会议预约选择开始时间完成后，局部结果怎样更新？",
+          "shell": {
+            "mode": "surface",
+            "kind": "时间选择器 TimePicker场景",
+            "title": "会议预约选择开始时间",
+            "detail": "TimePicker 把时间拆成可理解的选择步骤，最后回到一个完整字段值。"
+          },
+          "timeControl": {
+            "kind": "time-picker",
+            "label": "会议时间",
+            "placeholder": "选择时间",
+            "initialValue": "",
+            "required": true
+          },
+          "action": {
+            "kind": "button",
+            "label": "确认时间",
+            "icon": "check"
+          },
+        "notificationMode": "shared-message-host",
+        "surfaceActionLayout": "inline-end",
+        "showSurfaceReset": false,
+          "outcome": "success",
+          "durationMs": 680,
+          "feedback": {
+            "idle": "可以确认时间。",
+            "processing": "正在会议预约选择开始时间，当前控件暂时锁定。",
+            "success": "时间选择器 TimePicker的局部结果已经更新。",
+            "failure": "时间选择器 TimePicker没有完成，当前内容保留，可以重试。"
+          },
+          "result": "结果：已预约 09:30",
+          "resetLabel": "重新演示"
+        }
+      ],
+      "id": "time-picker-behavior-scenarios",
+      "role": "behavior-scenarios"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+    "templateKey": "usage-scenarios",
+    "usageLayout": "side-by-side",
+    "showUsageSummaries": false,
+    "flattenUsagePreviews": true,
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "时间选择器 TimePicker · 使用判断",
+      "title": "时间选择器 TimePicker什么时候用？",
+  "description": "用户需要组合出一个具体时刻时使用；固定候选时段改用 Select。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "time-picker-usage-1",
+          "sourceScenarioId": "time-picker-usage-1",
+          "judgment": "use",
+      "title": "安排会议开始时间",
+      "summary": "用户需要组合出一个具体时刻，而不是从固定时段列表里选标签。",
+          "preview": {
+            "kind": "time-picker",
+            "eyebrow": "预约开始时间",
+            "title": "从可用时段中选一个开始时间",
+            "detail": "时间不是自由文本，而是从小时和分钟组成一个可确认的值。",
+            "label": "会议开始时间",
+            "timeValue": "18:00"
+          }
+        },
+        {
+          "id": "time-picker-usage-2",
+          "sourceScenarioId": "time-picker-usage-2",
+          "judgment": "avoid",
+      "title": "固定时段改用 Select",
+      "summary": "候选已经是预定义时段时，直接列出可预约时段更清楚。",
+          "preview": {
+            "kind": "select",
+            "eyebrow": "固定时段替代示例",
+        "title": "预约时段",
+        "detail": "明天 18:00–20:00 等固定候选直接选择。",
+            "options": [
+              {
+                "id": "morning",
+                "label": "09:00–09:30"
+              },
+              {
+                "id": "afternoon",
+                "label": "14:00–14:30"
+              }
+            ],
+            "selectResult": "选择后的时段直接回到预约字段。"
+          }
+        }
+      ],
+      "id": "time-picker-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "status": "approved",
+  "version": "4.0.0",
+  "subject": {
+    "slug": "grid",
+    "title": "Grid 布局"
+  },
+  "contentAuthority": "content-spec.json",
+  "layoutPrinciple": "布局示例只保留课程总览这一组二维信息，让容器、列轨道、行轨道、间距和窄屏单列成为可观察的事实。",
+  "sharedCanvas": {
+    "width": "full",
+    "maxWidth": "1200px",
+    "sidePadding": "clamp(16px, 4vw, 48px)",
+    "background": "surface"
+  },
+  "tokens": {
+    "radiusCard": 12,
+    "radiusControl": 9,
+    "gapSection": 40,
+    "gapCard": 16,
+    "actionColor": "var(--ui-action)",
+    "mutedSurface": "var(--ui-surface-muted)"
+  },
+  "typography": {
+    "titleWeight": 700,
+    "sectionWeight": 700,
+    "bodyWeight": 400,
+    "labelWeight": 600,
+    "allowedWeights": [
+      400,
+      500,
+      600,
+      700
+    ]
+  },
+  "responsive": {
+    "breakpoints": [
+      1440,
+      720,
+      390,
+      320
+    ],
+    "rule": "桌面展示四张课程卡片的两列关系；720px 以下降为单列，390px 和 320px 保持可读宽度且不制造页面横向滚动。"
+  },
+  "roleModel": {
+    "required": [
+      "hero",
+      "confusion",
+      "anatomy",
+      "agent-brief"
+    ],
+    "optional": [
+      "variants",
+      "behavior-scenarios",
+      "usage-scenarios"
+    ],
+    "agentLast": true
+  },
+  "changingTextContract": {
+    "rule": "网格状态、按钮文案和结果提示只在课程总览同一局部序列内同步更新。"
+  },
+  "sectionMapping": [
+    {
+      "role": "hero",
+      "template": "hero-autoplay",
+      "title": "四张卡片怎样自动放进网格？"
+    },
+    {
+      "role": "confusion",
+      "template": "confusion",
+      "title": "Grid 和 Flex、CSS，什么时候不能互换？"
+    },
+    {
+      "role": "anatomy",
+      "template": "component-anatomy",
+      "title": "Grid 由哪些真实部分组成？"
+    },
+    {
+      "role": "usage-scenarios",
+      "template": "usage-scenarios",
+      "title": "Grid 布局什么时候用、什么时候不用？"
+    },
+    {
+      "role": "agent-brief",
+      "template": "agent-quote",
+      "title": "怎样把 Grid 需求交给 Agent？"
+    }
+  ],
+  "sections": [
+    {
+      "role": "hero",
+      "id": "grid-hero",
+      "layout": "single-subject-card"
+    },
+    {
+      "role": "confusion",
+      "id": "grid-confusion",
+      "layout": "content"
+    },
+    {
+      "role": "anatomy",
+      "id": "grid-anatomy",
+      "layout": "centered-anatomy"
+    },
+    {
+      "role": "usage-scenarios",
+      "id": "grid-usage-scenarios",
+      "layout": "comparison-grid-natural"
+    },
+    {
+      "role": "agent-brief",
+      "id": "grid-agent-brief",
+      "layout": "quote-last"
+    }
+  ],
+  "catalogPreviewLayout": {
+    "template": "grid",
+    "rows": 1,
+    "representativeOnly": true,
+    "centered": true,
+    "maxWidth": "320px",
+    "visualGrammar": {
+      "kind": "layout",
+      "model": "grid",
+      "visibleItems": 2,
+      "columns": 2,
+      "rows": 2,
+      "placements": [
+        { "column": 1, "row": 1 },
+        { "column": 2, "row": 2 }
+      ]
+    },
+    "caption": "课程总览的卡片网格",
+    "comparisonZoneMatrix": {
+      "groupId": "grid-catalog-single-subject",
+      "cardIds": [
+        "grid-catalog-subject"
+      ],
+      "tracks": [
+        {
+          "id": "grid-catalog-subject-track",
+          "semanticRole": "primary-subject",
+          "targets": {
+            "grid-catalog-subject": "grid-catalog-items"
+          },
+          "alignment": "stretch-to-natural-grid"
+        }
+      ],
+      "nonHomologousPolicy": "use-noncomparative-layout"
+    }
+  }
+}

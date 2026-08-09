@@ -1,0 +1,353 @@
+{
+  "schemaVersion": 3,
+  "slug": "input-number",
+  "subject": {
+    "title": "数字输入框 InputNumber",
+    "englishName": "InputNumber",
+    "scope": "post-hero"
+  },
+  "playbackMode": "manual-entry-local-sequence",
+  "sectionOrder": [
+    "anatomy",
+    "variants",
+    "behavior-scenarios",
+    "usage-scenarios"
+  ],
+  "stableSectionIds": [
+    "input-number-anatomy",
+    "input-number-variants",
+    "input-number-behavior-scenarios",
+    "input-number-usage-scenarios"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "input-number-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "form-control",
+        "variant": "input-number",
+        "label": "购买数量",
+        "placeholder": "输入内容"
+      },
+      "parts": [
+        {
+          "key": "label",
+          "dataAnatomyPart": "label",
+          "number": 1,
+          "title": "字段标签",
+          "english": "label",
+          "description": "让用户知道这里要调整的是购买数量。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"label\"]"
+        },
+        {
+          "key": "control",
+          "dataAnatomyPart": "control",
+          "number": 2,
+          "title": "真实控件",
+          "english": "control",
+          "description": "数字输入框接收整数，并提供按 1 加减的入口。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"control\"]"
+        },
+        {
+          "key": "value",
+          "dataAnatomyPart": "value",
+          "number": 3,
+          "title": "当前值",
+          "english": "value",
+          "description": "当前数字就是即将提交的数量。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"value\"]"
+        },
+        {
+          "key": "action",
+          "dataAnatomyPart": "action",
+          "number": 4,
+          "title": "局部动作",
+          "english": "action",
+          "description": "加号和减号分别把数量按 1 调整。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"action\"]"
+        },
+        {
+          "key": "feedback",
+          "dataAnatomyPart": "feedback",
+          "number": 5,
+          "title": "反馈结果",
+          "english": "feedback",
+          "description": "库存校验和结果提示留在控件附近。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"feedback\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；组件展示本身不被标注交互改写。",
+        "hoverExitRestore": "悬停离开后恢复已固定部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "input-number-anatomy"
+    },
+    "variants": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+    "templateKey": "variants-grid",
+    "variantsLayout": "three-column",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "数字输入框 InputNumber · 组件级变体",
+      "title": "数字输入框 InputNumber的组件状态",
+    "description": "同一个数量控件在最小值、可编辑值和最大值时保持边界清楚。",
+      "effectLogic": null,
+      "variants": [
+        {
+          "id": "input-number-variant-1",
+          "sourceScenarioId": "input-number-variant-1",
+          "eyebrow": "最小值",
+          "title": "Min",
+          "componentType": "InputNumber",
+          "presentation": "control",
+          "visibleFacts": [],
+          "visualStyle": "1 不能继续减",
+          "semanticPurpose": "防止提交零件数",
+          "componentStates": [
+            "最小值"
+          ],
+          "usageNote": "适合：防止提交零件数。",
+          "label": "1",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "input-number",
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "value": 1,
+          "interactive": true,
+          "unit": "件"
+        },
+        {
+          "id": "input-number-variant-2",
+          "sourceScenarioId": "input-number-variant-2",
+          "eyebrow": "可直接输入",
+          "title": "Editable",
+          "componentType": "InputNumber",
+          "presentation": "control",
+          "visibleFacts": [],
+          "visualStyle": "接受整数输入",
+          "semanticPurpose": "快速输入目标数量",
+          "componentStates": [
+            "可直接输入"
+          ],
+          "usageNote": "适合：快速输入目标数量。",
+          "label": "8",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "input-number",
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "value": 8,
+          "interactive": true,
+          "unit": "件"
+        },
+        {
+          "id": "input-number-variant-3",
+          "sourceScenarioId": "input-number-variant-3",
+          "eyebrow": "最大值",
+          "title": "Max",
+          "componentType": "InputNumber",
+          "presentation": "control",
+          "visibleFacts": [],
+          "visualStyle": "20 不能继续加",
+          "semanticPurpose": "与前端显示范围一致",
+          "componentStates": [
+            "最大值"
+          ],
+          "usageNote": "适合：与前端显示范围一致。",
+          "label": "20",
+          "selected": false,
+          "disabled": false,
+          "loading": false,
+          "kind": "input-number",
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "value": 20,
+          "interactive": true,
+          "unit": "件"
+        }
+      ],
+      "id": "input-number-variants",
+      "role": "variants"
+    },
+    "behavior-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+      "templateKey": "behavior-scenarios",
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "数字输入框 InputNumber · 短交互",
+      "title": "数字输入框 InputNumber在真实场景中的局部反馈",
+    "description": "购物车修改数量后检查库存，并把更新后的件数留在当前订单。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保留状态顺序和结果，不播放装饰性移动。"
+      },
+      "scenarios": [
+        {
+          "id": "input-number-action",
+          "sourceScenarioId": "input-number-behavior-input-number-action",
+          "eyebrow": "场景 1",
+          "title": "购物车调整购买数量完成后，局部结果怎样更新？",
+          "shell": {
+            "mode": "surface",
+            "kind": "数字输入框 InputNumber场景",
+            "title": "购物车调整购买数量",
+            "detail": "InputNumber 处理整数、范围和加减动作，提交时仍要以实时库存为准。"
+          },
+          "inputNumberControl": {
+            "kind": "input-number",
+            "label": "购买数量",
+            "min": 1,
+            "max": 20,
+            "step": 1,
+            "initialValue": 2,
+            "unit": "件",
+            "required": true
+          },
+          "action": {
+            "kind": "button",
+            "label": "更新数量",
+            "icon": "check"
+          },
+        "notificationMode": "shared-message-host",
+        "surfaceActionLayout": "inline-end",
+        "showSurfaceReset": false,
+          "outcome": "success",
+          "durationMs": 680,
+          "feedback": {
+            "idle": "可以更新数量。",
+            "processing": "正在购物车调整购买数量，当前控件暂时锁定。",
+            "success": "数字输入框 InputNumber的局部结果已经更新。",
+            "failure": "数字输入框 InputNumber没有完成，当前内容保留，可以重试。"
+          },
+          "result": "结果：已更新为 {{value}}",
+          "resetLabel": "重新演示"
+        }
+      ],
+      "id": "input-number-behavior-scenarios",
+      "role": "behavior-scenarios"
+    },
+    "usage-scenarios": {
+      "renderMode": "configured-demo",
+      "schemaVersion": 2,
+    "templateKey": "usage-scenarios",
+    "usageLayout": "side-by-side",
+    "showUsageSummaries": false,
+    "flattenUsagePreviews": true,
+      "playbackMode": "manual-entry-local-sequence",
+      "canvasLayout": "subject-fill",
+      "eyebrow": "数字输入框 InputNumber · 使用判断",
+      "title": "数字输入框 InputNumber什么时候用？",
+  "description": "数量需要有边界并支持按步长调整时使用；固定枚举值改用选择控件。",
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持案例内容，不播放装饰性移动。"
+      },
+      "usageItems": [
+        {
+          "id": "input-number-usage-1",
+          "sourceScenarioId": "input-number-usage-1",
+          "judgment": "use",
+      "title": "购物车调整购买数量",
+      "summary": "购买数量是有上下限的数值，用户可以输入，也可以按步长微调。",
+          "preview": {
+            "kind": "input-number",
+            "eyebrow": "数字输入框 InputNumber小案例",
+        "title": "购买数量",
+        "detail": "1–20 件，按 1 件递增。",
+            "inputType": "number",
+            "inputValue": "2",
+            "inputPlaceholder": "输入数量",
+            "inputNumberMin": 1,
+            "inputNumberMax": 20,
+            "inputNumberStep": 1,
+            "inputNumberUnit": "件"
+          }
+        },
+        {
+          "id": "input-number-usage-2",
+          "sourceScenarioId": "input-number-usage-2",
+          "judgment": "avoid",
+      "title": "固定选项改用 Select",
+      "summary": "如果用户只能从预设档位中选一个，不要让 InputNumber 承担枚举选择。",
+          "variant": "换用更合适的组件",
+          "preview": {
+            "kind": "select",
+            "eyebrow": "固定选项的小案例",
+            "title": "固定选项应改用 Select",
+        "detail": "低、中、高等固定档位收进列表更清楚。",
+            "initialValue": "medium",
+            "selectResult": "当前选择：中份",
+            "options": [
+              {
+                "id": "small",
+                "label": "小份"
+              },
+              {
+                "id": "medium",
+                "label": "中份"
+              },
+              {
+                "id": "large",
+                "label": "大份"
+              }
+            ]
+          }
+        }
+      ],
+      "id": "input-number-usage-scenarios",
+      "role": "usage-scenarios"
+    }
+  }
+}
