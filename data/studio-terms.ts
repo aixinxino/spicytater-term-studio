@@ -8,20 +8,37 @@ function bySlug(files: Record<string, any>, slug: string) {
   return Object.entries(files).find(([path]) => path.includes(`/assigned/${slug}/`))?.[1]
 }
 
+export const studioCategoryDefinitions = [
+  { publicId: 'studio-page-change', key: 'PAGE_CHANGE', slug: 'frontend-interaction', title: '前端与交互', description: '页面结构、视觉层级、用户操作，以及加载、空白、错误等界面状态。', iconKey: 'layout-panel-top', tone: 'violet', order: 10, featured: true },
+  { publicId: 'studio-external-communication', key: 'EXTERNAL_COMMUNICATION', slug: 'backend-api', title: '后端与接口', description: '请求怎样发送、服务怎样处理，以及成功或失败后数据怎样返回。', iconKey: 'cable', tone: 'orange', order: 20, featured: true },
+  { publicId: 'studio-safe-change', key: 'SAFE_CHANGE', slug: 'engineering-release', title: '工程修改与发布', description: '修改范围、版本路线、验证步骤，以及不影响现有功能的发布方式。', iconKey: 'git-branch', tone: 'blue', order: 30, featured: true },
+  { publicId: 'studio-ai-skills', key: 'AI_SKILLS', slug: 'ai-skills', title: 'Skills 与工具', description: '告诉 AI 何时调用技能、工具或插件，以及它们各自负责什么。', iconKey: 'sparkles', tone: 'violet', order: 40, featured: true },
+  { publicId: 'studio-design-style', key: 'DESIGN_STYLE', slug: 'design-styles', title: '设计风格与视觉', description: '用准确的视觉语言说明版式、质感、配色、密度和动效方向。', iconKey: 'palette', tone: 'orange', order: 50, featured: true },
+  { publicId: 'studio-ai-collaboration', key: 'AI_COLLABORATION', slug: 'ai-context', title: 'AI 协作与上下文', description: '提示词、项目规则、对话上下文，以及 AI 可以读取和修改的信息。', iconKey: 'bot', tone: 'blue', order: 60, featured: true },
+  { publicId: 'studio-data-storage', key: 'DATA_STORAGE', slug: 'data-storage', title: '数据库与存储', description: '哪些数据需要保存、怎样关联，以及谁有权读取或修改。', iconKey: 'database', tone: 'violet', order: 70, featured: false },
+  { publicId: 'studio-deployment', key: 'DEPLOYMENT', slug: 'deployment-ops', title: '部署与运维', description: '环境、域名、配置、日志，以及产品上线后的运行状态。', iconKey: 'cloud-cog', tone: 'orange', order: 80, featured: false },
+  { publicId: 'studio-debug-acceptance', key: 'DEBUG_ACCEPTANCE', slug: 'debugging-acceptance', title: '调试与验收', description: '把模糊故障变成可复现的问题，并定义可以确认完成的标准。', iconKey: 'circle-check-big', tone: 'blue', order: 90, featured: false },
+] as const
+
 export const studioSubcategoryDefinitions = [
-  { id: 'studio-web-foundations', key: 'WEB_FOUNDATIONS', slug: 'web-foundations', title: '网页基础', description: '页面、浏览器、代码和数据如何组成网页。', iconKey: 'layout-template', order: 10, terms: ['frontend', 'dom', 'javascript', 'api', 'json'] },
-  { id: 'studio-buttons-links', key: 'BUTTONS_LINKS', slug: 'buttons-links', title: '按钮与链接', description: '执行操作、进入页面以及不可操作状态。', iconKey: 'mouse-pointer-click', order: 20, terms: ['button', 'link', 'cta', 'disabled'] },
-  { id: 'studio-forms', key: 'FORMS', slug: 'forms', title: '表单', description: '填写、校验和提交用户输入。', iconKey: 'text-cursor-input', order: 30, terms: ['form-validation'] },
-  { id: 'studio-content-display', key: 'CONTENT_DISPLAY', slug: 'content-display', title: '内容展示', description: '清楚呈现内容、状态和加载占位。', iconKey: 'panels-top-left', order: 40, terms: ['loading', 'empty-state', 'error-state', 'skeleton'] },
-  { id: 'studio-feedback-overlays', key: 'FEEDBACK_OVERLAYS', slug: 'feedback-overlays', title: '弹窗与提示', description: '用弹层和消息反馈操作结果。', iconKey: 'message-square-warning', order: 50, terms: ['modal', 'drawer', 'dropdown', 'tooltip', 'toast', 'notification'] },
-  { id: 'studio-navigation', key: 'NAVIGATION', slug: 'navigation', title: '导航', description: '说明当前位置并帮助用户前往其他内容。', iconKey: 'navigation', order: 60, terms: ['breadcrumb', 'menu', 'navbar', 'pagination', 'router', 'search', 'steps'] },
-  { id: 'studio-page-layout', key: 'PAGE_LAYOUT', slug: 'page-layout', title: '页面布局', description: '安排页面头部、主体、重点区域和页尾。', iconKey: 'layout-dashboard', order: 70, terms: ['header', 'hero', 'footer'] },
-  { id: 'studio-text-appearance', key: 'TEXT_APPEARANCE', slug: 'text-appearance', title: '文字与外观', description: '统一字体、主题和设计变量。', iconKey: 'palette', order: 80, terms: ['typography', 'dark-mode', 'design-token'] },
-  { id: 'studio-motion-pointers', key: 'MOTION_POINTERS', slug: 'motion-pointers', title: '动画与鼠标', description: '解释状态变化、指针操作和运动节奏。', iconKey: 'mouse-pointer-2', order: 90, terms: ['animation', 'transition', 'easing', 'drag', 'event', 'focus', 'hover'] },
+  { id: 'studio-web-foundations', categoryKey: 'PAGE_CHANGE', key: 'WEB_FOUNDATIONS', slug: 'web-foundations', title: '网页基础', description: '页面、浏览器、代码和数据如何组成网页。', iconKey: 'layout-template', order: 10, terms: ['frontend', 'dom', 'javascript', 'json'] },
+  { id: 'studio-buttons-links', categoryKey: 'PAGE_CHANGE', key: 'BUTTONS_LINKS', slug: 'buttons-links', title: '按钮与链接', description: '执行操作、进入页面以及不可操作状态。', iconKey: 'mouse-pointer-click', order: 20, terms: ['button', 'link', 'cta', 'disabled'] },
+  { id: 'studio-forms', categoryKey: 'PAGE_CHANGE', key: 'FORMS', slug: 'forms', title: '表单', description: '填写、校验和提交用户输入。', iconKey: 'text-cursor-input', order: 30, terms: ['form-validation'] },
+  { id: 'studio-content-display', categoryKey: 'PAGE_CHANGE', key: 'CONTENT_DISPLAY', slug: 'content-display', title: '内容展示', description: '清楚呈现内容、状态和加载占位。', iconKey: 'panels-top-left', order: 40, terms: ['loading', 'empty-state', 'error-state', 'skeleton'] },
+  { id: 'studio-feedback-overlays', categoryKey: 'PAGE_CHANGE', key: 'FEEDBACK_OVERLAYS', slug: 'feedback-overlays', title: '弹窗与提示', description: '用弹层和消息反馈操作结果。', iconKey: 'message-square-warning', order: 50, terms: ['modal', 'drawer', 'dropdown', 'tooltip', 'toast', 'notification'] },
+  { id: 'studio-navigation', categoryKey: 'PAGE_CHANGE', key: 'NAVIGATION', slug: 'navigation', title: '导航', description: '说明当前位置并帮助用户前往其他内容。', iconKey: 'navigation', order: 60, terms: ['breadcrumb', 'menu', 'navbar', 'pagination', 'router', 'search', 'steps'] },
+  { id: 'studio-page-layout', categoryKey: 'PAGE_CHANGE', key: 'PAGE_LAYOUT', slug: 'page-layout', title: '页面布局', description: '安排页面头部、主体、重点区域和页尾。', iconKey: 'layout-dashboard', order: 70, terms: ['header', 'hero', 'footer'] },
+  { id: 'studio-text-appearance', categoryKey: 'PAGE_CHANGE', key: 'TEXT_APPEARANCE', slug: 'text-appearance', title: '文字与外观', description: '统一字体、主题和设计变量。', iconKey: 'palette', order: 80, terms: ['typography', 'dark-mode', 'design-token'] },
+  { id: 'studio-motion-pointers', categoryKey: 'PAGE_CHANGE', key: 'MOTION_POINTERS', slug: 'motion-pointers', title: '动画与鼠标', description: '解释状态变化、指针操作和运动节奏。', iconKey: 'mouse-pointer-2', order: 90, terms: ['animation', 'transition', 'easing', 'drag', 'event', 'focus', 'hover'] },
+  { id: 'studio-api-basics', categoryKey: 'EXTERNAL_COMMUNICATION', key: 'API_BASICS', slug: 'api-basics', title: '接口基础', description: '理解请求、响应和前后端约定。', iconKey: 'cable', order: 10, terms: ['api'] },
 ] as const
 
 function subcategoryFor(slug: string) {
   return studioSubcategoryDefinitions.find(item => (item.terms as readonly string[]).includes(slug)) || studioSubcategoryDefinitions[0]
+}
+
+function categoryFor(key: string) {
+  return studioCategoryDefinitions.find(item => item.key === key) || studioCategoryDefinitions[0]
 }
 
 function inlineLeaves(source: string): TermDocumentLeaf[] {
@@ -77,7 +94,10 @@ function demoFor(role: string, hero: any, interactions: any) {
 
 function compile(spec: any): TermEntry {
   const slug = String(spec.subject.slug)
+  const title = String(spec.subject.title || slug)
+  const englishName = String(spec.subject.englishName || '').trim()
   const subcategory = subcategoryFor(slug)
+  const category = categoryFor(subcategory.categoryKey)
   const isTodo = spec.workflowStatus === 'todo' || !String(spec.pageGoal || '').trim()
   const hero = bySlug(heroFiles, slug)
   const interactions = bySlug(interactionFiles, slug)
@@ -108,13 +128,13 @@ function compile(spec: any): TermEntry {
   return {
     publicId: `studio-${slug}`,
     slug,
-    title: String(spec.subject.title || slug),
-    plainTitle: String(spec.subject.englishName || spec.subject.title || slug),
+    title,
+    plainTitle: englishName && !title.toLocaleLowerCase('en').includes(englishName.toLocaleLowerCase('en')) ? englishName : '',
     summary: isTodo ? '待完成' : String(spec.pageGoal || ''),
     scene: isTodo ? '这个词条正在等待协作者认领和创作。' : String(spec.catalogScene || spec.pageGoal || ''),
     catalogPreview: spec.catalogPreview || undefined,
-    category: String(spec.category || '前端与交互'),
-    categoryKey: 'PAGE_CHANGE',
+    category: category.title,
+    categoryKey: category.key,
     subcategoryId: subcategory.id,
     subcategoryKey: subcategory.key,
     subcategorySlug: subcategory.slug,

@@ -1,13 +1,12 @@
 import { computed, ref } from 'vue'
-import { studioSubcategoryDefinitions, studioTerm, studioTerms } from '~/data/studio-terms'
+import { studioCategoryDefinitions, studioSubcategoryDefinitions, studioTerm, studioTerms } from '~/data/studio-terms'
 
 const currentUser = ref<Record<string, unknown> | null>(null)
 const sessionReady = ref(true)
-const category = {
-  publicId: 'studio-page-change', key: 'PAGE_CHANGE', slug: 'page-change', title: '前端与交互',
-  description: '页面结构、样式、组件、交互和浏览器中的可见结果。', iconKey: 'layout', tone: 'blue' as const,
-  order: 1, featured: true, termCount: studioTerms.length,
-}
+const categories = studioCategoryDefinitions.map(item => ({
+  ...item,
+  termCount: studioTerms.filter(term => term.categoryKey === item.key).length,
+}))
 const subcategories = studioSubcategoryDefinitions.map(item => ({
   publicId: item.id,
   key: item.key,
@@ -17,7 +16,10 @@ const subcategories = studioSubcategoryDefinitions.map(item => ({
   iconKey: item.iconKey,
   order: item.order,
   termCount: studioTerms.filter(term => term.subcategoryKey === item.key).length,
-  category: { publicId: category.publicId, key: category.key, slug: category.slug, title: category.title },
+  category: (() => {
+    const category = categories.find(candidate => candidate.key === item.categoryKey) || categories[0]!
+    return { publicId: category.publicId, key: category.key, slug: category.slug, title: category.title }
+  })(),
 }))
 
 export interface TermCategory { publicId: string; key: string; slug: string; title: string; description: string; assetUrl?: string; iconKey?: string; tone?: 'blue'|'violet'|'orange'; order: number; featured: boolean; termCount: number }
@@ -37,8 +39,8 @@ export function useTermsApi() {
     logout: async () => undefined,
     listTerms: async () => studioTerms,
     getTermBySlug: async (slug: string) => studioTerm(slug),
-    listTermCategories: async () => [{ ...category, termCount: studioTerms.length }],
-    listTermSubcategories: async () => subcategories,
+    listTermCategories: async () => categories,
+    listTermSubcategories: async (categorySlug?: string) => categorySlug ? subcategories.filter(item => item.category.slug === categorySlug) : subcategories,
     listContentRequests: empty,
     listQuestions: empty,
     listProposals: empty,
