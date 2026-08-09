@@ -63,13 +63,12 @@
                   <NuxtLink :to="`/${term.slug}`" class="catalog-term-card__heading">
                     <h3>
                       <span>{{ term.plainTitle || term.title }}</span>
-                      <small v-if="termEnglishName(term)">{{ termEnglishName(term) }}</small>
                     </h3>
                   </NuxtLink>
                   <blockquote>
                     <p>{{ term.scene || term.plainTitle }}</p>
                   </blockquote>
-                  <div v-if="term.duration === 0" class="grid gap-2 rounded-xl border border-dashed border-[color-mix(in_srgb,var(--ui-action)_38%,var(--ui-border))] bg-[var(--ui-action-soft)] p-4">
+                  <div v-if="term.duration === 0 && term.slug !== 'footer'" class="grid gap-2 rounded-xl border border-dashed border-[color-mix(in_srgb,var(--ui-action)_38%,var(--ui-border))] bg-[var(--ui-action-soft)] p-4">
                     <UiBadge tone="info" class="justify-self-start">待完成</UiBadge>
                     <strong class="text-sm text-[var(--ui-text)]">等待协作者认领</strong>
                     <span class="text-xs leading-5 text-[var(--ui-text-muted)]">进入对应目录，完成正文、首屏动画、互动示例和答题。</span>
@@ -97,7 +96,7 @@
 import { computed } from 'vue'
 import ChevronRight from 'lucide-vue-next/dist/esm/icons/chevron-right.js'
 import Search from 'lucide-vue-next/dist/esm/icons/search.js'
-import { catalogGroupBySlug, groupTermsBySubcategory, termEnglishName } from '~/utils/term-catalog'
+import { catalogGroupBySlug, groupTermsBySubcategory } from '~/utils/term-catalog'
 
 const route = useRoute()
 const query = ref('')
