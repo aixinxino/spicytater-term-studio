@@ -14,29 +14,41 @@
             </div>
             <div class="catalog-mini__frontend-panel"><span>UI</span><b>页面反馈</b><em :class="{ 'is-saved': frontClicked }">{{ frontClicked ? '已保存' : '待处理' }}</em></div>
           </div>
-          <div class="catalog-mini__footer">
-            <span>HTML 内容结构</span><span>CSS 样式规则</span>
-            <UiButton id="frontend-catalog-control" type="button" size="sm" variant="text" :disabled="!frontendCode.trim()" @click.prevent="frontClicked = !frontClicked">{{ frontClicked ? frontendPreviewConfig.successAction : frontendPreviewConfig.action }}</UiButton>
-          </div>
         </div>
       </template>
 
       <template v-else-if="kind === 'component'">
         <div id="component-catalog-subject" class="catalog-preview__illustration catalog-mini catalog-mini--component" aria-label="组件复用示意">
-          <div class="catalog-mini__flow">
-            <span class="catalog-mini__flow-node is-source">资料数据</span><b>→</b>
-            <span class="catalog-mini__flow-node is-component"><small>组件</small><strong>{{ componentPreviewConfig.title }}</strong></span><b>→</b>
-            <span class="catalog-mini__flow-node"><code>&lt;{{ componentPreviewConfig.title }} /&gt;</code></span>
+          <div class="catalog-mini__component-instances">
+            <div
+              v-for="instance in componentPreviewConfig.instances"
+              :id="instance.id"
+              :key="instance.id"
+              class="catalog-mini__component-instance"
+              :class="{ 'is-syncing': componentUpdating, 'is-updated': componentUpdated }"
+            >
+              <div class="catalog-mini__component-instance-head">
+                <span>{{ instance.page }}</span><small>复用</small>
+              </div>
+              <div class="catalog-mini__component-profile">
+                <UiAvatar :fallback="instance.avatar" :alt="`${instance.name}的头像`" :status="componentUpdated ? 'online' : ''" size="sm" />
+                <span><strong>{{ instance.name }}</strong><small>{{ componentUpdated ? '资料已同步' : instance.detail }}</small></span>
+              </div>
+            </div>
           </div>
-          <small class="catalog-mini__caption">同一套资料卡，在不同页面保持同样的结构和信息。</small>
-          <UiButton id="component-catalog-control" type="button" size="sm" variant="text" :loading="componentUpdating" :disabled="componentUpdating || componentUpdated" @click.prevent="runComponentCatalogPreview">{{ componentUpdating ? '更新中…' : componentUpdated ? componentPreviewConfig.successAction : componentPreviewConfig.action }}</UiButton>
         </div>
       </template>
 
       <template v-else-if="kind === 'state'">
-        <div id="state-catalog-subject" class="catalog-preview__illustration catalog-mini catalog-mini--state" aria-label="状态变化示意">
-          <div class="catalog-mini__state-card"><span>昵称</span><strong>小林</strong><UiBadge :tone="stateDone ? 'success' : 'neutral'" variant="soft" size="sm">{{ stateDone ? '已保存' : '未保存' }}</UiBadge></div>
-          <div class="catalog-mini__state-track"><span>未提交</span><span>保存中…</span><UiButton id="state-catalog-control" type="button" size="sm" variant="text" :loading="stateUpdating" :disabled="stateUpdating || stateDone" @click.prevent="runStateCatalogPreview">{{ stateDone ? '✓ 已保存' : '保存文章' }}</UiButton><span>重试</span></div>
+        <div id="state-catalog-subject" class="catalog-preview__illustration catalog-mini catalog-mini--state" aria-label="订单支付状态示意">
+          <div class="catalog-mini__state-fact">
+            <small>{{ statePreviewConfig.definitionLabel }}</small>
+            <strong>{{ stateUpdating ? statePreviewConfig.processingValue : stateDone ? statePreviewConfig.successValue : statePreviewConfig.idleValue }}</strong>
+            <span>{{ stateUpdating ? statePreviewConfig.processingDetail : stateDone ? statePreviewConfig.successDetail : statePreviewConfig.idleDetail }}</span>
+            <UiButton id="state-catalog-control" type="button" size="sm" :variant="stateDone ? 'success' : 'primary'" :loading="stateUpdating" :disabled="stateUpdating || stateDone" @click.prevent="runStateCatalogPreview">
+              {{ stateUpdating ? '记录中…' : stateDone ? statePreviewConfig.successAction : statePreviewConfig.action }}
+            </UiButton>
+          </div>
         </div>
       </template>
 
@@ -44,7 +56,6 @@
         <div id="html-catalog-subject" class="catalog-preview__illustration catalog-mini catalog-mini--html" aria-label="HTML 页面结构示意">
           <div class="catalog-mini__code-tree"><span>&lt;header&gt;</span><strong>{{ htmlPreviewConfig.title }}</strong><span>&lt;main&gt;</span><span>&lt;h1&gt;标题&lt;/h1&gt;</span><span>&lt;a&gt;入口&lt;/a&gt;</span></div>
           <div class="catalog-mini__page"><small>小型的主页</small><strong>{{ htmlPreviewConfig.title }}</strong><span>我喜欢阅读和回顾。</span></div>
-          <UiButton id="html-catalog-control" type="button" size="sm" variant="text" class="catalog-mini__hidden-action" @click.prevent="htmlExpanded = !htmlExpanded">{{ htmlExpanded ? htmlPreviewConfig.successAction : htmlPreviewConfig.action }}</UiButton>
         </div>
       </template>
 
@@ -102,11 +113,8 @@
       </template>
 
       <template v-else-if="kind === 'catalog-alert'">
-        <div :id="`${props.slug}-catalog-subject`" class="catalog-preview__illustration catalog-mini catalog-mini--contract catalog-mini--alert" :class="`is-${coreCatalogPhase}`" data-renderer-kind="catalog-alert" data-alert-grammar="inline-warning" :data-alert-severity="catalogContractConfig.alertSeverity" :aria-label="`${catalogContractConfig.title}警告预览`">
-          <div class="catalog-alert__form-head"><span><small>{{ catalogContractConfig.alertContext }}</small><strong>{{ catalogContractConfig.title }}</strong></span><UiBadge :tone="coreCatalogPhase === 'success' ? 'warning' : coreCatalogPhase === 'processing' ? 'info' : 'neutral'" variant="soft" size="sm">{{ coreCatalogPhase === 'success' ? '需处理' : coreCatalogPhase === 'processing' ? '检查中' : '待检查' }}</UiBadge></div>
-          <div class="catalog-alert__fields" aria-label="表单必填字段"><span v-for="field in catalogContractConfig.alertFields" :key="field.label"><small>必填 · {{ field.state || '待填写' }}</small><b>{{ field.label }}</b><i :class="{ 'is-missing': field.state !== '已填写' }"></i></span></div>
-          <div class="catalog-alert__notice" role="status" aria-live="polite"><TriangleAlert aria-hidden="true" /><span><strong>{{ coreCatalogPhase === 'success' ? catalogContractConfig.alertTitle : coreCatalogPhase === 'processing' ? catalogContractConfig.alertProcessingTitle : catalogContractConfig.alertInitialTitle }}</strong><small>{{ coreCatalogCurrentEvidence }}</small></span></div>
-          <UiButton :id="`${props.slug}-catalog-control`" type="button" size="sm" variant="text" :loading="coreCatalogPhase === 'processing'" :disabled="coreCatalogPhase !== 'idle'" @click.prevent="runCoreCatalogPreview">{{ catalogContractActionLabel }}</UiButton>
+        <div :id="`${props.slug}-catalog-subject`" class="catalog-preview__illustration catalog-mini catalog-mini--contract catalog-mini--alert" data-renderer-kind="catalog-alert" data-alert-grammar="warning" :data-alert-severity="catalogContractConfig.alertSeverity" :aria-label="`${catalogContractConfig.title}警告预览`">
+          <div class="catalog-alert__notice" role="alert"><TriangleAlert aria-hidden="true" /><span><strong>{{ catalogContractConfig.alertTitle }}</strong><small>{{ catalogContractConfig.alertAdvice }}</small></span></div>
         </div>
       </template>
 
@@ -130,13 +138,6 @@
         <div :id="`${props.slug}-catalog-subject`" class="catalog-preview__illustration catalog-mini catalog-mini--contract catalog-mini--navigation" :class="`is-${coreCatalogPhase}`" data-renderer-kind="catalog-navigation" :data-navigation-grammar="catalogContractConfig.templateKey" :aria-label="`${catalogContractConfig.title}导航预览`">
           <div class="catalog-navigation__path"><span v-for="(item, index) in catalogContractConfig.items" :key="item.label" :class="{ 'is-active': coreCatalogPhase === 'success' && index === catalogContractConfig.items.length - 1 }"><b>{{ index + 1 }}</b>{{ item.label }}</span></div><div class="catalog-navigation__detail"><small>{{ catalogContractConfig.subjectLabel }}</small><strong>{{ catalogContractCurrentValue }}</strong></div>
           <UiButton :id="`${props.slug}-catalog-control`" type="button" size="sm" variant="text" :loading="coreCatalogPhase === 'processing'" :disabled="coreCatalogPhase !== 'idle'" @click.prevent="runCoreCatalogPreview">{{ catalogContractActionLabel }}</UiButton>
-        </div>
-      </template>
-
-      <template v-else-if="props.slug === 'footer'">
-        <div id="footer-catalog-subject" class="catalog-preview__illustration catalog-footer-preview" data-renderer-kind="footer-static" aria-label="页面底部页脚预览">
-          <div class="catalog-footer-preview__body"><i></i><i></i></div>
-          <footer><strong>城市漫游</strong><nav aria-label="页脚补充导航"><span>关于</span><span>帮助</span><span>隐私</span></nav><small>返回顶部 ↑</small></footer>
         </div>
       </template>
 
@@ -172,7 +173,6 @@
           <div class="catalog-mini__markdown-source"><small>SOURCE · 源码</small><span># {{ markdownPreviewConfig.title }}</span><span>- 页面结构</span><span>- 内容说明</span><span>npm run dev</span></div>
           <b class="catalog-mini__transform">→</b>
           <div class="catalog-mini__markdown-rendered"><small>RENDERED · 渲染后</small><strong>{{ markdownPreviewConfig.title }}</strong><span>{{ markdownPreviewConfig.description }}</span><code>npm run dev</code></div>
-          <UiButton id="markdown-catalog-control" type="button" size="sm" variant="text" class="catalog-mini__hidden-action" @click.prevent="markdownExpanded = !markdownExpanded">{{ markdownExpanded ? markdownPreviewConfig.successAction : markdownPreviewConfig.action }}</UiButton>
         </div>
       </template>
 
@@ -181,83 +181,67 @@
           <div class="catalog-mini__css-rule"><span>{{ cssPreviewConfig.rules[0]?.selector || '.card' }}</span><b>颜色、间距、边框</b><small>{{ cssPreviewConfig.title }}</small></div>
           <b class="catalog-mini__transform">→</b>
           <div class="catalog-mini__css-result"><small>{{ cssPreviewConfig.title }}</small><strong>已应用样式</strong><span></span><span class="is-short"></span></div>
-          <UiButton id="css-catalog-control" type="button" size="sm" variant="text" class="catalog-mini__hidden-action" @click.prevent="cssExpanded = !cssExpanded">{{ cssExpanded ? cssPreviewConfig.successAction : cssPreviewConfig.action }}</UiButton>
         </div>
       </template>
 
       <template v-else-if="kind === 'flex' || kind === 'grid' || kind === 'responsive' || kind === 'card-grid'">
         <div :id="`${kind}-catalog-subject`" class="catalog-preview__illustration catalog-mini catalog-mini--layout" :class="`is-${kind}`" :data-layout-model="layoutPreviewConfig.grammar.model" :data-visible-items="layoutPreviewConfig.grammar.visibleItems" :aria-label="`${title}布局示意`">
-          <div class="catalog-mini__layout-head"><strong>{{ layoutPreviewConfig.title }}</strong><small>{{ kind === 'flex' ? (flexPreviewArranged ? '同一行' : '上下堆叠') : kind === 'grid' ? (gridPreviewArranged ? '两列网格' : '单列堆叠') : kind === 'responsive' ? (responsivePreviewAdapted ? '手机单列' : '桌面三列') : (cardGridPreviewArranged ? '两列网格' : '单列堆叠') }}</small></div>
+          <div v-if="kind !== 'flex'" class="catalog-mini__layout-head"><strong>{{ layoutPreviewConfig.title }}</strong><small>{{ kind === 'grid' ? '两列网格' : kind === 'responsive' ? (responsivePreviewAdapted ? '手机单列' : '桌面三列') : (cardGridPreviewArranged ? '两列网格' : '单列堆叠') }}</small></div>
           <div class="catalog-mini__layout-items" :class="[
-            { 'is-processing': (kind === 'flex' && flexPreviewArranging) || (kind === 'grid' && gridPreviewArranging) || (kind === 'responsive' && responsivePreviewAdapting) || (kind === 'card-grid' && cardGridPreviewArranging) },
-            { 'is-stacked': (kind === 'flex' && !flexPreviewArranged) || (kind === 'grid' && !gridPreviewArranged) || (kind === 'card-grid' && !cardGridPreviewArranged), 'is-arranged': (kind === 'flex' && flexPreviewArranged) || (kind === 'grid' && gridPreviewArranged) || (kind === 'card-grid' && cardGridPreviewArranged) },
+            { 'is-processing': (kind === 'responsive' && responsivePreviewAdapting) || (kind === 'card-grid' && cardGridPreviewArranging) },
+            { 'is-stacked': kind === 'card-grid' && !cardGridPreviewArranged, 'is-arranged': kind === 'flex' || kind === 'grid' || (kind === 'card-grid' && cardGridPreviewArranged) },
             { 'is-desktop': kind === 'responsive' && !responsivePreviewAdapted, 'is-adapted': kind === 'responsive' && responsivePreviewAdapted },
           ]">
             <span v-for="(item, index) in layoutPreviewCards" :key="`${kind}-${index}`"><b>{{ item.label }}</b><small>{{ item.value }}</small></span>
+            <i v-if="kind === 'grid'" class="catalog-mini__grid-gap is-top-right" aria-hidden="true"></i>
+            <i v-if="kind === 'grid'" class="catalog-mini__grid-gap is-bottom-left" aria-hidden="true"></i>
           </div>
-          <UiButton :id="`${kind}-catalog-control`" type="button" size="sm" variant="text" :loading="(kind === 'flex' && flexPreviewArranging) || (kind === 'grid' && gridPreviewArranging) || (kind === 'responsive' && responsivePreviewAdapting) || (kind === 'card-grid' && cardGridPreviewArranging)" :disabled="(kind === 'flex' && (flexPreviewArranging || flexPreviewArranged)) || (kind === 'grid' && (gridPreviewArranging || gridPreviewArranged)) || (kind === 'responsive' && (responsivePreviewAdapting || responsivePreviewAdapted)) || (kind === 'card-grid' && (cardGridPreviewArranging || cardGridPreviewArranged))" @click.prevent="kind === 'flex' ? runFlexCatalogPreview() : kind === 'grid' ? runGridCatalogPreview() : kind === 'responsive' ? runResponsiveCatalogPreview() : runCardGridCatalogPreview()">{{ kind === 'flex' ? (flexPreviewArranging ? flexPreviewConfig.processingAction : flexPreviewArranged ? flexPreviewConfig.successAction : flexPreviewConfig.action) : kind === 'grid' ? (gridPreviewArranging ? gridPreviewConfig.processingAction : gridPreviewArranged ? gridPreviewConfig.successAction : gridPreviewConfig.action) : kind === 'responsive' ? (responsivePreviewAdapting ? responsivePreviewConfig.processingAction : responsivePreviewAdapted ? responsivePreviewConfig.successAction : responsivePreviewConfig.action) : cardGridPreviewArranging ? cardGridPreviewConfig.processingAction : cardGridPreviewArranged ? cardGridPreviewConfig.successAction : cardGridPreviewConfig.action }}</UiButton>
+          <UiButton v-if="kind !== 'flex' && kind !== 'grid'" :id="`${kind}-catalog-control`" type="button" size="sm" variant="text" :loading="(kind === 'responsive' && responsivePreviewAdapting) || (kind === 'card-grid' && cardGridPreviewArranging)" :disabled="(kind === 'responsive' && (responsivePreviewAdapting || responsivePreviewAdapted)) || (kind === 'card-grid' && (cardGridPreviewArranging || cardGridPreviewArranged))" @click.prevent="kind === 'responsive' ? runResponsiveCatalogPreview() : runCardGridCatalogPreview()">{{ kind === 'responsive' ? (responsivePreviewAdapting ? responsivePreviewConfig.processingAction : responsivePreviewAdapted ? responsivePreviewConfig.successAction : responsivePreviewConfig.action) : cardGridPreviewArranging ? cardGridPreviewConfig.processingAction : cardGridPreviewArranged ? cardGridPreviewConfig.successAction : cardGridPreviewConfig.action }}</UiButton>
         </div>
       </template>
 
       <template v-else-if="kind === 'box-model'">
-        <div id="box-model-catalog-subject" class="catalog-preview__illustration catalog-mini catalog-mini--box-model" :class="boxModelPreviewExpanding ? 'is-processing' : boxModelPreviewExpanded ? 'is-expanded' : 'is-compact'" aria-label="盒模型四层空间示意">
+        <div id="box-model-catalog-subject" class="catalog-preview__illustration catalog-mini catalog-mini--box-model is-expanded" aria-label="盒模型四层空间示意">
           <div class="catalog-mini__box-layer is-margin"><span>外边距</span><div class="catalog-mini__box-layer is-border"><span>边框</span><div class="catalog-mini__box-layer is-padding"><span>内边距</span><div class="catalog-mini__box-content">{{ boxModelPreviewConfig.content }}</div></div></div></div>
-          <UiButton id="box-model-catalog-control" type="button" size="sm" variant="text" :loading="boxModelPreviewExpanding" :disabled="boxModelPreviewExpanding || boxModelPreviewExpanded" @click.prevent="runBoxModelCatalogPreview">{{ boxModelPreviewExpanding ? boxModelPreviewConfig.processingAction : boxModelPreviewExpanded ? boxModelPreviewConfig.successAction : boxModelPreviewConfig.action }}</UiButton>
         </div>
       </template>
 
       <template v-else-if="kind === 'sidebar'">
-        <div id="sidebar-catalog-subject" class="catalog-preview__illustration catalog-mini catalog-mini--sidebar" :class="sidebarPreviewArranging ? 'is-processing' : sidebarPreviewVisible ? 'is-visible' : 'is-hidden'" aria-label="侧边栏和正文示意">
-          <aside v-if="sidebarPreviewVisible || sidebarPreviewArranging"><strong>章节目录</strong><span v-for="item in sidebarPreviewConfig.items.slice(0, 3)" :key="item.label" :class="item.label === '02' ? 'is-active' : ''">{{ item.value }}</span></aside>
+        <div id="sidebar-catalog-subject" class="catalog-preview__illustration catalog-mini catalog-mini--sidebar is-visible" aria-label="侧边栏和正文示意">
+          <aside><strong>章节目录</strong><span v-for="item in sidebarPreviewConfig.items.slice(0, 3)" :key="item.label" :class="item.label === '02' ? 'is-active' : ''">{{ item.value }}</span></aside>
           <article><small>教程正文</small><strong>{{ sidebarPreviewConfig.contentTitle }}</strong><span>主内容保持连续阅读。</span></article>
-          <UiButton id="sidebar-catalog-control" type="button" size="sm" variant="text" :loading="sidebarPreviewArranging" :disabled="sidebarPreviewArranging || sidebarPreviewVisible" @click.prevent="runSidebarCatalogPreview">{{ sidebarPreviewArranging ? sidebarPreviewConfig.processingAction : sidebarPreviewVisible ? sidebarPreviewConfig.successAction : sidebarPreviewConfig.action }}</UiButton>
         </div>
       </template>
 
       <template v-else-if="kind === 'table' || kind === 'list' || kind === 'descriptions'">
-        <div :id="`${kind}-catalog-subject`" class="catalog-preview__illustration catalog-mini catalog-mini--data" :class="[`is-${kind}`, kind === 'table' ? (tablePreviewArranging ? 'is-processing' : tablePreviewExpanded ? 'is-expanded' : 'is-summary') : kind === 'list' ? (listPreviewArranging ? 'is-processing' : listPreviewArranged ? 'is-expanded' : 'is-summary') : '']" :aria-label="`${title}数据排列示意`">
+        <div :id="`${kind}-catalog-subject`" class="catalog-preview__illustration catalog-mini catalog-mini--data" :class="`is-${kind}`" :aria-label="`${title}数据排列示意`">
           <template v-if="kind === 'table'">
-            <template v-if="tablePreviewExpanded || tablePreviewArranging">
-              <div class="catalog-mini__data-head"><span v-for="column in tablePreviewConfig.columns.slice(0, 3)" :key="column">{{ column }}</span></div>
-              <div v-for="(row, index) in tablePreviewConfig.rows.slice(0, 2)" :key="index" class="catalog-mini__data-row"><span v-for="(cell, cellIndex) in row.slice(0, 3)" :key="cellIndex">{{ cell }}</span></div>
-            </template>
-            <template v-else>
-              <div v-for="(row, index) in tablePreviewConfig.rows.slice(0, 2)" :key="index" class="catalog-mini__list-row"><b>{{ row[0] }}</b><span>{{ row[1] }} · {{ row[2] }}</span><small>{{ row[3] }}</small></div>
-            </template>
-            <UiButton id="table-catalog-control" type="button" size="sm" variant="text" :loading="tablePreviewArranging" :disabled="tablePreviewArranging || tablePreviewExpanded" @click.prevent="runTableCatalogPreview">{{ tablePreviewArranging ? tablePreviewConfig.processingAction : tablePreviewExpanded ? tablePreviewConfig.successAction : tablePreviewConfig.action }}</UiButton>
+            <table class="catalog-mini__table" aria-label="订单记录表格">
+              <thead><tr><th v-for="column in tablePreviewConfig.columns.slice(0, 3)" :key="column" scope="col">{{ column }}</th></tr></thead>
+              <tbody><tr v-for="(row, index) in tablePreviewConfig.rows.slice(0, 2)" :key="index"><td v-for="(cell, cellIndex) in row.slice(0, 3)" :key="cellIndex">{{ cell }}</td></tr></tbody>
+            </table>
           </template>
           <template v-else-if="kind === 'list'">
-            <template v-if="listPreviewArranged || listPreviewArranging">
-              <div v-for="item in listPreviewConfig.items.slice(0, 3)" :key="item.index" class="catalog-mini__list-row"><b>{{ item.index }}</b><span>{{ item.title }}</span><small>{{ item.detail }}</small></div>
-            </template>
-            <small v-else class="catalog-mini__caption">{{ listPreviewConfig.summary }}</small>
-            <UiButton id="list-catalog-control" type="button" size="sm" variant="text" :loading="listPreviewArranging" :disabled="listPreviewArranging || listPreviewArranged" @click.prevent="runListCatalogPreview">{{ listPreviewArranging ? listPreviewConfig.processingAction : listPreviewArranged ? listPreviewConfig.successAction : listPreviewConfig.action }}</UiButton>
+            <ol class="catalog-mini__list" aria-label="任务列表">
+              <li v-for="item in listPreviewConfig.items.slice(0, 3)" :key="item.index" class="catalog-mini__list-row"><b>{{ item.index }}</b><span>{{ item.title }}</span><small>{{ item.detail }}</small></li>
+            </ol>
           </template>
           <template v-else>
             <UiDescriptions :items="descriptionsPreviewConfig.items.slice(0, 3)" layout="horizontal" density="compact" aria-label="描述列表字段预览" />
-            <UiButton id="descriptions-catalog-control" type="button" size="sm" variant="text" :loading="descriptionsPreviewArranging" @click.prevent="runDescriptionsCatalogPreview">{{ descriptionsPreviewExpanded ? '详情已展开' : '查看字段' }}</UiButton>
           </template>
         </div>
       </template>
 
       <template v-else-if="kind === 'card'">
         <div id="card-catalog-subject" class="catalog-preview__illustration catalog-mini catalog-mini--product-card" aria-label="商品对象卡片示意">
-          <template v-if="cardPreviewExpanded || cardPreviewArranging">
-            <div class="catalog-mini__product-media"><span>图片</span></div>
-            <div class="catalog-mini__product-copy"><strong>{{ cardPreviewConfig.title }}</strong><small>{{ cardPreviewConfig.meta }}</small><b>{{ cardPreviewConfig.price }}</b><UiButton id="card-catalog-control" type="button" size="sm" variant="text" :loading="cardPreviewArranging" :disabled="cardPreviewArranging || cardPreviewExpanded" @click.prevent="runCardCatalogPreview">{{ cardPreviewArranging ? cardPreviewConfig.processingAction : cardPreviewConfig.successAction }}</UiButton></div>
-          </template>
-          <template v-else>
-            <small class="catalog-mini__caption">{{ cardPreviewConfig.summary }}</small>
-            <UiButton id="card-catalog-control" type="button" size="sm" variant="text" :loading="cardPreviewArranging" :disabled="cardPreviewArranging || cardPreviewExpanded" @click.prevent="runCardCatalogPreview">{{ cardPreviewConfig.action }}</UiButton>
-          </template>
+          <div class="catalog-mini__product-media"><span>图片</span></div>
+          <div class="catalog-mini__product-copy"><strong>{{ cardPreviewConfig.title }}</strong><small>{{ cardPreviewConfig.meta }}</small><b>{{ cardPreviewConfig.price }}</b></div>
         </div>
       </template>
 
       <template v-else-if="kind === 'tag'">
         <div id="tag-catalog-subject" class="catalog-preview__illustration catalog-mini catalog-mini--tag" aria-label="内容标签示意">
-          <div class="catalog-mini__tag-copy"><small>文章内容</small><strong>{{ tagPreviewConfig.title }}</strong><span>按主题快速找到相关内容</span></div>
-          <div v-if="tagPreviewApplied || tagPreviewApplying" class="catalog-mini__tag-list"><UiBadge v-for="tag in tagPreviewConfig.tags.slice(0, 3)" :key="tag.label" :tone="tag.tone" variant="soft" size="sm">{{ tag.label }}</UiBadge></div>
-          <UiButton id="tag-catalog-control" type="button" size="sm" variant="text" :loading="tagPreviewApplying" :disabled="tagPreviewApplying || tagPreviewApplied" @click.prevent="runTagCatalogPreview">{{ tagPreviewApplying ? tagPreviewConfig.processingAction : tagPreviewApplied ? tagPreviewConfig.successAction : tagPreviewConfig.action }}</UiButton>
+          <div class="catalog-mini__tag-list"><UiBadge v-for="tag in tagPreviewConfig.tags.slice(0, 3)" :key="tag.label" :tone="tag.tone" variant="soft" size="sm">{{ tag.label }}</UiBadge></div>
         </div>
       </template>
 
@@ -269,18 +253,24 @@
             <UiButton id="badge-catalog-control" type="button" size="sm" variant="secondary" :loading="badgePreviewUpdating" @click.prevent="runBadgeCatalogPreview">{{ badgePreviewDone ? badgePreviewConfig.successAction : badgePreviewConfig.action }}</UiButton>
           </template>
           <template v-else>
-            <UiAvatar :fallback="avatarPreviewReady ? avatarPreviewConfig.fallback : '?'" :alt="avatarPreviewConfig.alt" :status="avatarPreviewReady ? 'online' : ''" size="lg" />
-            <div class="catalog-mini__identity-copy"><small>评论者</small><strong>{{ avatarPreviewReady ? '林墨' : '评论者' }}</strong><span>{{ avatarPreviewReady ? '产品设计 · 在线' : '头像提供身份线索' }}</span></div>
-            <UiButton id="avatar-catalog-control" type="button" size="sm" variant="text" :loading="avatarPreviewLoading" @click.prevent="runAvatarCatalogPreview">{{ avatarPreviewReady ? '已显示' : '显示头像' }}</UiButton>
+            <UiAvatar :fallback="avatarPreviewConfig.fallback" :alt="avatarPreviewConfig.alt" status="online" size="lg" />
+            <div class="catalog-mini__identity-copy"><small>评论者</small><strong>林墨</strong><span>产品设计 · 在线</span></div>
           </template>
         </div>
       </template>
 
       <template v-else-if="kind === 'statistic'">
         <div id="statistic-catalog-subject" class="catalog-preview__illustration catalog-mini catalog-mini--statistic" aria-label="统计数值示意">
-          <div class="catalog-mini__statistic-head"><small>{{ statisticPreviewConfig.title }}</small><span>{{ statisticPreviewConfig.trend }} · {{ statisticPreviewConfig.trendLabel }}</span></div>
-          <strong class="catalog-mini__statistic-value">{{ statisticPreviewUpdated ? statisticPreviewConfig.successValue : statisticPreviewConfig.idleValue }}<em>{{ statisticPreviewConfig.unit }}</em></strong>
-          <UiButton id="statistic-catalog-control" type="button" size="sm" variant="text" :loading="statisticPreviewSyncing" @click.prevent="runStatisticCatalogPreview">{{ statisticPreviewUpdated ? statisticPreviewConfig.successAction : statisticPreviewConfig.action }}</UiButton>
+          <article class="catalog-mini__statistic-item">
+            <small>{{ statisticPreviewConfig.title }}</small>
+            <strong>{{ statisticPreviewConfig.successValue }}<em>{{ statisticPreviewConfig.unit }}</em></strong>
+            <span class="is-increase">{{ statisticPreviewConfig.trend }} · {{ statisticPreviewConfig.trendLabel }}</span>
+          </article>
+          <article class="catalog-mini__statistic-item is-decrease">
+            <small>{{ statisticPreviewConfig.comparisonTitle }}</small>
+            <strong>{{ statisticPreviewConfig.comparisonValue }}<em>{{ statisticPreviewConfig.unit }}</em></strong>
+            <span>{{ statisticPreviewConfig.comparisonTrend }} · {{ statisticPreviewConfig.trendLabel }}</span>
+          </article>
         </div>
       </template>
 
@@ -290,7 +280,6 @@
             <UiButton v-for="tab in tabsPreviewConfig.tabs.slice(0, 3)" :id="`tabs-catalog-tab-${tab.id}`" :key="tab.id" type="button" size="sm" variant="text" role="tab" :aria-selected="tabsPreviewValue === tab.id" :class="{ 'is-active': tabsPreviewValue === tab.id }" @click.stop="selectTabsPreview(tab.id)">{{ tab.label }}</UiButton>
           </div>
           <div class="catalog-mini__tabs-panel" role="tabpanel"><strong>{{ tabsPreviewActive.summary }}</strong><span>{{ tabsPreviewActive.items.join(' · ') }}</span></div>
-          <UiButton id="tabs-catalog-control" type="button" size="sm" variant="text" @click.prevent="selectTabsPreview(tabsPreviewConfig.tabs[1]?.id || tabsPreviewConfig.tabs[0]?.id || 'overview')">切换内容</UiButton>
         </div>
       </template>
     </template>
@@ -330,7 +319,6 @@
           <UserRound aria-hidden="true" />
           <UiInput v-model="inputValue" placeholder="请输入姓名" aria-label="收件人姓名" @click.stop />
         </span>
-        <small>{{ inputValue ? `将保存为：${inputValue}` : '填写后才能继续' }}</small>
       </label>
     </template>
 
@@ -345,7 +333,7 @@
           empty-text="没有相关候选，可以修改关键词。"
           @click.stop
         />
-        <small>{{ autocompletePreviewValue ? `已选择：${autocompletePreviewValue}` : '输入关键词后选择一个真实车站' }}</small>
+        <small v-if="autocompletePreviewValue">已选择：{{ autocompletePreviewValue }}</small>
       </div>
     </template>
 
@@ -353,7 +341,7 @@
       <label class="catalog-preview__textarea-field">
         <span>写一句反馈</span>
         <UiTextarea v-model="textareaValue" :maxlength="120" :rows="3" placeholder="例如：希望下次早点出餐" aria-label="反馈内容" @click.stop />
-        <small>{{ textareaValue ? `已写 ${textareaValue.length} 字` : '还能输入 120 字' }}</small>
+        <small v-if="textareaValue">已写 {{ textareaValue.length }} 字</small>
       </label>
     </template>
 
@@ -381,7 +369,6 @@
           :min="catalogInputNumberConfig.min"
           :max="catalogInputNumberConfig.max"
           :step="catalogInputNumberConfig.step"
-          :unit="catalogInputNumberConfig.unit"
           :aria-label="catalogInputNumberConfig.ariaLabel"
         />
       </div>
@@ -396,14 +383,13 @@
 
     <template v-else-if="kind === 'switch'">
       <div class="catalog-preview__switch">
-        <span><strong>接收活动提醒</strong><small>{{ switchPreviewValue ? '已开启' : '已关闭' }}</small></span>
+        <span><strong>接收活动提醒</strong></span>
         <UiSwitch v-model="switchPreviewValue" aria-label="接收活动提醒" />
       </div>
     </template>
 
     <template v-else-if="kind === 'checkbox'">
-      <fieldset id="catalog-picnic-card" class="catalog-preview__checkbox">
-        <legend><span>周末野餐清单</span><small>已选 {{ checkboxPreviewValues.length }} 项</small></legend>
+      <fieldset id="catalog-picnic-card" class="catalog-preview__checkbox" aria-label="复选项">
         <label v-for="option in checkboxPreviewOptions" :key="option">
           <UiCheckbox
             id="catalog-checkbox-control"
@@ -420,10 +406,8 @@
 
     <template v-else-if="kind === 'date-picker'">
       <fieldset class="catalog-preview__date-picker">
-        <legend><span>牙医预约日期</span><small>{{ datePreviewLabel || '选择 1 天' }}</small></legend>
         <UiDatePicker
           v-model="datePreviewValue"
-          label="牙医预约日期"
           placeholder="选择日期"
           min-date="2026-08-08"
           max-date="2026-09-30"
@@ -435,7 +419,7 @@
 
     <template v-else-if="kind === 'time-picker'">
       <div class="catalog-preview__time-picker" role="group" aria-label="会议室预约时间">
-        <div class="catalog-preview__time-picker-heading"><span>{{ timePickerPreviewConfig.title }}</span><small>{{ timePreviewValue || timePickerPreviewConfig.helper }}</small></div>
+        <div class="catalog-preview__time-picker-heading"><span>{{ timePickerPreviewConfig.title }}</span><small v-if="timePreviewValue">{{ timePreviewValue }}</small></div>
         <UiTimePicker id="time-picker-catalog-control" v-model="timePreviewValue" :placeholder="timePickerPreviewConfig.placeholder" :hours="timePreviewHours" :minutes="timePreviewMinutes" aria-label="选择会议室预约时间" />
       </div>
     </template>
@@ -461,7 +445,6 @@
 
     <template v-else-if="kind === 'form'">
       <form class="catalog-preview__form" @submit.prevent="formPreviewSaved = Boolean(formPreviewName.trim() && formPreviewFlavor)">
-        <div class="catalog-preview__form-heading"><strong>生日蛋糕预订</strong><small>{{ formPreviewSaved ? '已提交' : '必填 2 项' }}</small></div>
         <div class="catalog-preview__form-fields">
           <label><span>姓名</span><UiInput v-model="formPreviewName" class="form-preview-name-input" placeholder="小林" autocomplete="name" aria-label="取货人姓名" @click.stop /></label>
           <label><span>口味</span><UiSelect v-model="formPreviewFlavor" :options="formPreviewFlavorOptions" placeholder="选择" aria-label="预订蛋糕口味" /></label>
@@ -498,17 +481,17 @@
       <div class="catalog-preview__markdown">
         <header>
           <span><FileText aria-hidden="true" />Markdown 目录</span>
-          <small>{{ markdownExpanded ? '预览已展开' : markdownPreviewConfig.summary }}</small>
+          <small>{{ markdownCatalogPhase === 'processing' ? '正在展开文档预览' : markdownCatalogPhase === 'success' ? '预览已展开' : markdownPreviewConfig.summary }}</small>
         </header>
         <div class="catalog-preview__markdown-page">
           <strong># {{ markdownPreviewConfig.title }}</strong>
           <span>{{ markdownPreviewConfig.description }}</span>
-          <UiButton type="button" size="sm" variant="secondary" @click.prevent="markdownExpanded = !markdownExpanded">
+          <UiButton type="button" size="sm" variant="secondary" :loading="markdownCatalogPhase === 'processing'" :disabled="markdownCatalogPhase !== 'idle'" @click.prevent="runMarkdownCatalogPreview">
             <template #icon><ListTree aria-hidden="true" /></template>
-            {{ markdownExpanded ? markdownPreviewConfig.successAction : markdownPreviewConfig.action }}
+            {{ markdownCatalogPhase === 'success' ? markdownPreviewConfig.successAction : markdownPreviewConfig.action }}
           </UiButton>
         </div>
-        <div v-if="markdownExpanded" class="catalog-preview__markdown-tree" aria-live="polite">
+        <div v-if="markdownCatalogPhase === 'success'" class="catalog-preview__markdown-tree" aria-live="polite">
           <span v-for="(item, index) in markdownPreviewConfig.tree" :key="`${item}-${index}`">{{ item }}</span>
         </div>
       </div>
@@ -592,18 +575,15 @@
       <div id="box-model-catalog-subject" class="catalog-preview__box-model">
         <header>
           <span>{{ boxModelPreviewConfig.title }}</span>
-          <small>{{ boxModelPreviewExpanding ? '处理中' : boxModelPreviewExpanded ? boxModelPreviewConfig.successSummary : boxModelPreviewConfig.summary }}</small>
+          <small>{{ boxModelPreviewConfig.successSummary }}</small>
         </header>
-        <div id="box-model-catalog-layers" class="catalog-preview__box-model-layers" :class="boxModelPreviewExpanding ? 'is-processing' : boxModelPreviewExpanded ? 'is-expanded' : 'is-compact'">
+        <div id="box-model-catalog-layers" class="catalog-preview__box-model-layers is-expanded">
           <div v-for="layer in boxModelPreviewConfig.layers" :key="layer.label" class="catalog-preview__box-model-layer">
             <span>{{ layer.label }}</span><strong>{{ layer.value }}</strong>
           </div>
           <article class="catalog-preview__box-model-content"><b>{{ boxModelPreviewConfig.content }}</b><small>{{ boxModelPreviewConfig.detail }}</small></article>
         </div>
-        <UiButton id="box-model-catalog-control" type="button" block :loading="boxModelPreviewExpanding" :disabled="boxModelPreviewExpanding || boxModelPreviewExpanded" :variant="boxModelPreviewExpanded ? 'success' : 'primary'" @click.prevent="runBoxModelCatalogPreview">
-          {{ boxModelPreviewExpanding ? boxModelPreviewConfig.processingAction : boxModelPreviewExpanded ? boxModelPreviewConfig.successAction : boxModelPreviewConfig.action }}
-        </UiButton>
-        <p aria-live="polite">{{ boxModelPreviewExpanded ? '内容、内边距、边框和外边距已经分开。' : boxModelPreviewExpanding ? '正在从内容向外拆开空间层。' : boxModelPreviewConfig.description }}</p>
+        <p>{{ boxModelPreviewConfig.description }}</p>
       </div>
     </template>
 
@@ -862,13 +842,11 @@
           </template>
           <div class="catalog-preview__popover-panel"><strong>{{ popoverPreviewConfig.panelTitle }}</strong><span>{{ popoverPreviewConfig.panelText }}</span></div>
         </UiPopover>
-        <small aria-live="polite">{{ popoverPreviewOpen ? '说明已展开' : '点入口查看说明' }}</small>
       </div>
     </template>
 
     <template v-else-if="kind === 'radio'">
       <fieldset class="catalog-preview__radio">
-        <legend><span>{{ radioPreviewConfig.title }}</span><small>{{ radioPreviewValue ? radioPreviewConfig.selectedStatus : radioPreviewConfig.idleStatus }}</small></legend>
         <label v-for="option in [{ id: 'delivery', label: '配送到家', detail: radioPreviewConfig.optionDetail }]" :key="option.id">
           <UiRadio
             :model-value="radioPreviewValue"
@@ -879,7 +857,6 @@
           />
           <span><strong>{{ option.label }}</strong><small>{{ option.detail }}</small></span>
         </label>
-        <p aria-live="polite">{{ radioPreviewValue ? radioPreviewConfig.selectedResult : radioPreviewConfig.idleResult }}</p>
       </fieldset>
     </template>
 
@@ -896,11 +873,7 @@
           ]"
           placeholder="请选择配送时段"
           :placeholder-disabled="false"
-          aria-describedby="catalog-select-preview-feedback"
         />
-        <p id="catalog-select-preview-feedback" aria-live="polite">
-          {{ selectPreviewValue === 'evening' ? '预计今天 20:00 前送达' : selectPreviewValue === 'noon' ? '预计今天 14:00 前送达' : selectPreviewValue === 'tomorrow' ? '预计明天 11:00 前送达' : '预计送达：等待选择' }}
-        </p>
       </div>
     </template>
 
@@ -920,18 +893,9 @@
 
     <template v-else-if="kind === 'link'">
       <div id="link-catalog-subject" class="catalog-preview__link">
-        <header>
-          <span><LinkIcon aria-hidden="true" />{{ linkPreviewConfig.title }}</span>
-          <small :class="linkUpdating ? 'is-processing' : linkClicked ? 'is-success' : 'is-idle'">
-            {{ linkUpdating ? linkPreviewConfig.processingStatus : linkClicked ? linkPreviewConfig.successStatus : linkPreviewConfig.idleStatus }}
-          </small>
-        </header>
-        <div id="catalog-link-destination" class="catalog-preview__link-summary">
-          <strong>{{ linkUpdating ? linkPreviewConfig.processingValue : linkClicked ? linkPreviewConfig.successValue : linkPreviewConfig.idleValue }}</strong>
-        </div>
         <UiLink
           id="link-catalog-control"
-          href="#catalog-link-destination"
+          href="#link-catalog-subject"
           :variant="linkClicked ? 'current' : 'inline'"
           :disabled="linkUpdating || linkClicked"
           class="catalog-preview__link-trigger"
@@ -980,8 +944,11 @@
           </small>
         </header>
         <div class="catalog-preview__state-card">
-          <strong>{{ stateUpdating ? '正在保存收藏' : stateDone ? statePreviewConfig.successValue : statePreviewConfig.idleValue }}</strong>
-          <span>{{ stateUpdating ? '当前按钮暂时锁定' : stateDone ? '下次打开仍能看到已收藏' : '点击后记录这篇文章的收藏状态' }}</span>
+          <div class="catalog-preview__state-copy">
+            <small>{{ statePreviewConfig.definitionLabel }}</small>
+            <strong>{{ stateUpdating ? statePreviewConfig.processingValue : stateDone ? statePreviewConfig.successValue : statePreviewConfig.idleValue }}</strong>
+          </div>
+          <span>{{ stateUpdating ? statePreviewConfig.processingDetail : stateDone ? statePreviewConfig.successDetail : statePreviewConfig.idleDetail }}</span>
           <UiButton
             id="state-catalog-control"
             type="button"
@@ -1050,7 +1017,8 @@ const stateDone = ref(false)
 const stateUpdating = ref(false)
 let stateUpdateTimer: ReturnType<typeof setTimeout> | undefined
 const htmlExpanded = ref(false)
-const markdownExpanded = ref(false)
+const markdownCatalogPhase = ref<'idle' | 'processing' | 'success'>('idle')
+let markdownCatalogTimer: ReturnType<typeof setTimeout> | undefined
 const domPreviewExpanded = ref(false)
 const domPreviewExpanding = ref(false)
 let domPreviewTimer: ReturnType<typeof setTimeout> | undefined
@@ -1068,9 +1036,6 @@ let gridPreviewTimer: ReturnType<typeof setTimeout> | undefined
 const responsivePreviewAdapted = ref(false)
 const responsivePreviewAdapting = ref(false)
 let responsivePreviewTimer: ReturnType<typeof setTimeout> | undefined
-const boxModelPreviewExpanded = ref(false)
-const boxModelPreviewExpanding = ref(false)
-let boxModelPreviewTimer: ReturnType<typeof setTimeout> | undefined
 const sidebarPreviewVisible = ref(false)
 const sidebarPreviewArranging = ref(false)
 let sidebarPreviewTimer: ReturnType<typeof setTimeout> | undefined
@@ -1141,7 +1106,6 @@ const timePickerPreviewConfig = computed(() => {
     : {}
   return {
     title: String(preview.title || '会议室预约时间'),
-    helper: String(preview.helper || '15 分钟步长'),
     placeholder: String(preview.placeholder || '选择时间'),
   }
 })
@@ -1158,10 +1122,6 @@ const formPreviewFlavorOptions = [
   { value: '巧克力', label: '巧克力' },
   { value: '抹茶红豆', label: '抹茶红豆' },
 ]
-const datePreviewLabel = computed(() => {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(datePreviewValue.value)
-  return match ? `${Number(match[1])} 年 ${Number(match[2])} 月 ${Number(match[3])} 日` : ''
-})
 const autocompletePreviewConfig = computed(() => {
   const contract = props.catalogPreview?.behaviorContract || {}
   const preview = contract.preview && typeof contract.preview === 'object'
@@ -1240,6 +1200,14 @@ function runStateCatalogPreview() {
     stateUpdateTimer = undefined
   }, 680)
 }
+function runMarkdownCatalogPreview() {
+  if (markdownCatalogPhase.value !== 'idle') return
+  markdownCatalogPhase.value = 'processing'
+  markdownCatalogTimer = setTimeout(() => {
+    markdownCatalogPhase.value = 'success'
+    markdownCatalogTimer = undefined
+  }, 480)
+}
 function runDomCatalogPreview() {
   if (domPreviewExpanding.value || domPreviewExpanded.value) return
   domPreviewExpanding.value = true
@@ -1290,15 +1258,6 @@ function runResponsiveCatalogPreview() {
     responsivePreviewAdapting.value = false
     responsivePreviewAdapted.value = true
     responsivePreviewTimer = undefined
-  }, 680)
-}
-function runBoxModelCatalogPreview() {
-  if (boxModelPreviewExpanding.value || boxModelPreviewExpanded.value) return
-  boxModelPreviewExpanding.value = true
-  boxModelPreviewTimer = setTimeout(() => {
-    boxModelPreviewExpanding.value = false
-    boxModelPreviewExpanded.value = true
-    boxModelPreviewTimer = undefined
   }, 680)
 }
 function runSidebarCatalogPreview() {
@@ -1450,9 +1409,10 @@ const catalogContractReady = computed(() => {
   const initial = contract?.initialValue && typeof contract.initialValue === 'object' ? contract.initialValue as Record<string, unknown> : null
   const result = contract?.resultValue && typeof contract.resultValue === 'object' ? contract.resultValue as Record<string, unknown> : null
   const items = Array.isArray(preview?.items) && preview.items.length > 0
-  const alertReady = String(props.catalogPreview?.templateKey || props.slug) !== 'alert'
-    || (Array.isArray(preview?.alertFields) && preview.alertFields.length > 0 && preview.alertTitle && preview.alertAdvice)
-  return Boolean(catalogRenderer.value && preview?.title && preview?.action && preview?.successSummary && items && initial?.visible && result?.visible && alertReady)
+  const isStaticAlert = String(props.catalogPreview?.templateKey || props.slug) === 'alert'
+  const alertReady = !isStaticAlert || (preview.alertTitle && preview.alertAdvice)
+  const actionReady = isStaticAlert || (preview?.action && preview?.successSummary)
+  return Boolean(catalogRenderer.value && preview?.title && actionReady && items && initial?.visible && result?.visible && alertReady)
 })
 const kind = computed(() => {
   if (props.slug === 'input' || props.slug === 'input-field') return 'input'
@@ -1592,11 +1552,32 @@ const componentPreviewConfig = computed(() => {
   const preview = contract.preview && typeof contract.preview === 'object'
     ? contract.preview as Record<string, unknown>
     : {}
+  const fallbackInstances = [
+    { id: 'component-catalog-account-instance', page: '个人中心', name: '阿宁', detail: '设计师', avatar: '阿' },
+    { id: 'component-catalog-comment-instance', page: '评论区', name: '阿宁', detail: '设计师', avatar: '阿' },
+  ]
+  const instances = Array.isArray(preview.instances)
+    ? preview.instances.map((item, index) => {
+        const instance = item && typeof item === 'object' ? item as Record<string, unknown> : {}
+        return {
+          id: String(instance.id || fallbackInstances[index]?.id || `component-catalog-instance-${index + 1}`),
+          page: String(instance.page || fallbackInstances[index]?.page || `页面 ${index + 1}`),
+          name: String(instance.name || fallbackInstances[index]?.name || '阿宁'),
+          detail: String(instance.detail || fallbackInstances[index]?.detail || '设计师'),
+          avatar: String(instance.avatar || fallbackInstances[index]?.avatar || '阿'),
+        }
+      }).filter(instance => instance.id)
+    : fallbackInstances
   return {
     title: String(preview.title || '个人资料卡'),
+    definitionLabel: String(preview.definitionLabel || '同一份定义'),
+    componentName: String(preview.componentName || 'ProfileCard'),
+    instances: instances.length >= 2 ? instances.slice(0, 2) : fallbackInstances,
     idleStatus: String(preview.idleStatus || '待更新'),
+    processingStatus: String(preview.processingStatus || '同步中'),
     successStatus: String(preview.successStatus || '已更新'),
     action: String(preview.action || '更新资料'),
+    processingAction: String(preview.processingAction || '同步中…'),
     successAction: String(preview.successAction || '资料卡已更新'),
   }
 })
@@ -1607,13 +1588,19 @@ const statePreviewConfig = computed(() => {
     ? contract.preview as Record<string, unknown>
     : {}
   return {
-    title: String(preview.title || '文章收藏'),
-    idleStatus: String(preview.idleStatus || '未收藏'),
-    successStatus: String(preview.successStatus || '已收藏'),
-    idleValue: String(preview.idleValue || '这篇文章还没有收藏'),
-    successValue: String(preview.successValue || '这篇文章已收藏'),
-    action: String(preview.action || '收藏文章'),
-    successAction: String(preview.successAction || '已收藏'),
+    title: String(preview.title || '订单详情'),
+    definitionLabel: String(preview.definitionLabel || '当前订单状态'),
+    componentName: String(preview.componentName || '订单状态'),
+    idleStatus: String(preview.idleStatus || '待支付'),
+    successStatus: String(preview.successStatus || '已支付'),
+    idleValue: String(preview.idleValue || '订单尚未完成支付'),
+    processingValue: String(preview.processingValue || '支付处理中'),
+    successValue: String(preview.successValue || '下次进入仍显示已支付'),
+    idleDetail: String(preview.idleDetail || '点击后把订单状态推进到支付处理中'),
+    processingDetail: String(preview.processingDetail || '当前按钮暂时锁定'),
+    successDetail: String(preview.successDetail || '下次进入仍能复查已支付状态'),
+    action: String(preview.action || '支付订单'),
+    successAction: String(preview.successAction || '已支付'),
   }
 })
 
@@ -1652,14 +1639,6 @@ const linkPreviewConfig = computed(() => {
     ? contract.preview as Record<string, unknown>
     : {}
   return {
-    title: String(preview.title || '订单 #2048'),
-    idleStatus: String(preview.idleStatus || '待发货'),
-    processingStatus: String(preview.processingStatus || '处理中'),
-    successStatus: String(preview.successStatus || '已打开'),
-    idleValue: String(preview.idleValue || '订单列表 · 待发货'),
-    processingValue: String(preview.processingValue || `正在打开${String(preview.destination || '订单详情页')}`),
-    successValue: String(preview.successValue || '订单详情已打开'),
-    destination: String(preview.destination || '订单详情页'),
     action: String(preview.action || '查看订单详情'),
     processingAction: String(preview.processingAction || '打开中…'),
     successAction: String(preview.successAction || '订单详情已打开'),
@@ -1867,11 +1846,7 @@ const boxModelPreviewConfig = computed(() => {
     .filter(layer => layer.label && layer.value)
   return {
     title: String(preview.title || '快递标签'),
-    summary: String(preview.summary || '四层空间挤在一起'),
     description: String(preview.description || '盒模型把元素看成内容、内边距、边框和外边距四层空间。'),
-    action: String(preview.action || '展开盒模型'),
-    processingAction: String(preview.processingAction || '拆开空间层中…'),
-    successAction: String(preview.successAction || '四层空间已展开'),
     successSummary: String(preview.successSummary || '四层空间已分开'),
     content: String(preview.content || '收件人：阿宁'),
     detail: String(preview.detail || '顺丰 · 今日 18:30 前送达'),
@@ -2158,6 +2133,9 @@ const statisticPreviewConfig = computed(() => {
     unit: String(preview.unit || '项'),
     trend: String(preview.trend || '+12.8%'),
     trendLabel: String(preview.trendLabel || '较昨日'),
+    comparisonTitle: String(preview.comparisonTitle || '待处理'),
+    comparisonValue: String(preview.comparisonValue || '23'),
+    comparisonTrend: String(preview.comparisonTrend || '-6.4%'),
     description: String(preview.description || 'Statistic 让一个关键指标的数值、单位和趋势一起被快速读到。'),
     action: String(preview.action || '刷新指标'),
     processingAction: String(preview.processingAction || '同步中…'),
@@ -2169,7 +2147,6 @@ const catalogInputNumberConfig = computed(() => {
   const contract = props.catalogPreview?.behaviorContract || {}
   const control = (contract.control && typeof contract.control === 'object' ? contract.control : {}) as Record<string, unknown>
   const range = (control.range && typeof control.range === 'object' ? control.range : {}) as Record<string, unknown>
-  const semantic = (control.valueSemantic && typeof control.valueSemantic === 'object' ? control.valueSemantic : {}) as Record<string, unknown>
   const initial = (contract.initialValue && typeof contract.initialValue === 'object' ? contract.initialValue : {}) as Record<string, unknown>
   const numeric = (value: unknown, fallback: number) => Number.isFinite(Number(value)) ? Number(value) : fallback
   const min = Math.ceil(numeric(range.min, 1))
@@ -2180,7 +2157,6 @@ const catalogInputNumberConfig = computed(() => {
     min,
     max,
     step,
-    unit: String(semantic.unit || '件'),
     initial: Math.min(max, Math.max(min, Math.round(numeric(initial.value, min)))),
     ariaLabel: String((contract.accessibility && typeof contract.accessibility === 'object' && (contract.accessibility as Record<string, unknown>).name) || '购物车数量'),
   }
@@ -2235,6 +2211,7 @@ watch(sliderConfig, config => {
 }, { immediate: true })
 
 onBeforeUnmount(() => {
+  if (markdownCatalogTimer) clearTimeout(markdownCatalogTimer)
   if (domPreviewTimer) clearTimeout(domPreviewTimer)
   if (apiCatalogTimer) clearTimeout(apiCatalogTimer)
   if (coreCatalogTimer) clearTimeout(coreCatalogTimer)
@@ -2246,7 +2223,6 @@ onBeforeUnmount(() => {
   if (flexPreviewTimer) clearTimeout(flexPreviewTimer)
   if (gridPreviewTimer) clearTimeout(gridPreviewTimer)
   if (responsivePreviewTimer) clearTimeout(responsivePreviewTimer)
-  if (boxModelPreviewTimer) clearTimeout(boxModelPreviewTimer)
   if (sidebarPreviewTimer) clearTimeout(sidebarPreviewTimer)
   if (cardGridPreviewTimer) clearTimeout(cardGridPreviewTimer)
   if (tablePreviewTimer) clearTimeout(tablePreviewTimer)
@@ -2262,15 +2238,22 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .catalog-preview {
+  --ui-surface-muted: var(--ui-surface);
   display: grid;
   height: 162px;
   min-height: 162px;
   place-items: center;
   border: 1px solid color-mix(in srgb, var(--ui-border) 78%, transparent);
   border-radius: 12px;
-  background: var(--ui-surface-muted);
+  background: var(--ui-surface);
   padding: 12px;
   overflow: visible;
+}
+
+.catalog-preview[data-kind='descriptions'] {
+  border: 0;
+  background: transparent;
+  padding: 0;
 }
 
 .catalog-preview__button {
@@ -2291,8 +2274,10 @@ onBeforeUnmount(() => {
 .catalog-preview__input-wrap { display: flex; min-height: 44px; align-items: center; gap: 8px; border: 1px solid var(--ui-border); border-radius: 10px; background: var(--ui-surface); padding: 0 12px; }
 .catalog-preview__input-wrap:focus-within { border-color: var(--ui-action); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-action) 15%, transparent); }
 .catalog-preview__input-wrap svg { width: 16px; color: var(--ui-text-muted); }
-.catalog-preview__input-wrap input { min-width: 0; flex: 1; border: 0; outline: 0; background: transparent; color: var(--ui-text); font: inherit; font-weight: 600; }
-.catalog-preview__field small { min-height: 18px; color: var(--ui-text-muted); font-size: 12px; font-weight: 600; }
+.catalog-preview__input-wrap :deep(.ui-input) { min-width: 0; min-height: 0; flex: 1; border: 0; border-radius: 0; outline: 0; background: transparent; padding-inline: 0; box-shadow: none; color: var(--ui-text); font: inherit; font-weight: 600; }
+.catalog-preview__input-wrap :deep(.ui-input:hover),
+.catalog-preview__input-wrap :deep(.ui-input:focus),
+.catalog-preview__input-wrap :deep(.ui-input:focus-visible) { border: 0; box-shadow: none; }
 
 .catalog-preview__slider { width: min(100%, 310px); display: grid; gap: 0; }
 .catalog-preview__input-number,
@@ -2302,17 +2287,13 @@ onBeforeUnmount(() => {
 .catalog-preview__switch { display: flex; align-items: center; justify-content: space-between; }
 .catalog-preview__rate-heading strong,
 .catalog-preview__switch strong { color: var(--ui-text); font-size: 12px; font-weight: 800; }
-.catalog-preview__rate-heading small,
-.catalog-preview__switch small { margin-left: auto; }
+.catalog-preview__rate-heading small { margin-left: auto; }
 .catalog-preview__rate :deep(.ui-rate) { justify-self: start; }
 .catalog-preview__switch { min-height: 0; gap: 10px; border-radius: 0; background: transparent; padding: 0; }
-.catalog-preview__switch > span { display: grid; min-width: 0; gap: 2px; }
-.catalog-preview__switch > span small { color: var(--ui-text-muted); font-size: 10px; font-weight: 700; line-height: 1.3; }
+.catalog-preview__switch > span { display: grid; min-width: 0; }
 
-.catalog-preview__checkbox { width: min(100%, 310px); display: grid; gap: 6px; border: 0; padding: 0; }
-.catalog-preview__checkbox legend { display: flex; align-items: baseline; justify-content: space-between; width: 100%; padding: 0; color: var(--ui-text); font-size: 12px; font-weight: 850; }
-.catalog-preview__checkbox legend small { color: var(--ui-text-muted); font-size: 10px; font-weight: 700; }
-.catalog-preview__checkbox label { display: flex; min-height: 30px; align-items: center; gap: 7px; border: 1px solid var(--ui-border); border-radius: 8px; background: var(--ui-surface-muted); padding: 4px 8px; color: var(--ui-text); font-size: 10px; font-weight: 700; cursor: pointer; }
+.catalog-preview__checkbox { width: min(100%, 310px); display: grid; gap: 16px; border: 0; padding: 0; }
+.catalog-preview__checkbox label { display: flex; min-height: 40px; align-items: center; gap: 14px; border: 1px solid var(--ui-border); border-radius: 8px; background: var(--ui-surface-muted); padding: 8px 10px; color: var(--ui-text); font-size: 10px; font-weight: 700; cursor: pointer; }
 .catalog-preview__checkbox label:has(input:checked) { border-color: var(--ui-action); background: var(--ui-action-soft); }
 .catalog-preview__checkbox input { width: 16px; height: 16px; accent-color: var(--ui-action); }
 
@@ -2322,8 +2303,6 @@ onBeforeUnmount(() => {
 .catalog-preview__upload { min-inline-size: 0; box-sizing: border-box; }
 
 .catalog-preview__date-picker { width: min(100%, 320px); display: grid; gap: 6px; border: 0; padding: 0; }
-.catalog-preview__date-picker legend { display: flex; align-items: baseline; justify-content: space-between; width: 100%; padding: 0; color: var(--ui-text); font-size: 12px; font-weight: 850; }
-.catalog-preview__date-picker legend small { max-width: 50%; color: var(--ui-text-muted); font-size: 9px; font-weight: 700; line-height: 1.3; text-align: right; }
 .catalog-preview__date-picker :deep(.ui-date-picker__trigger) { min-height: 30px; height: 30px; padding-inline: 8px; font-size: 10px; }
 .catalog-preview__date-picker :deep(.ui-date-picker__trigger svg) { width: 13px; height: 13px; }
 
@@ -2343,8 +2322,6 @@ onBeforeUnmount(() => {
 .catalog-preview__upload :deep(.ui-upload__detail) { display: none; }
 
 .catalog-preview__form { width: min(100%, 320px); display: grid; gap: 6px; }
-.catalog-preview__form-heading { display: flex; align-items: baseline; justify-content: space-between; min-width: 0; color: var(--ui-text); font-size: 12px; font-weight: 850; }
-.catalog-preview__form-heading small { color: var(--ui-text-muted); font-size: 9px; font-weight: 700; line-height: 1.3; }
 .catalog-preview__form-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .catalog-preview__form label { display: grid; min-width: 0; gap: 3px; color: var(--ui-text); font-size: 9px; font-weight: 800; }
 .catalog-preview__form :deep(.ui-input),
@@ -2444,10 +2421,6 @@ onBeforeUnmount(() => {
 .catalog-preview__box-model-content { display: grid; gap: 3px; border: 1px solid var(--ui-border); border-radius: 8px; background: var(--ui-surface); padding: 9px; }
 .catalog-preview__box-model-content b { color: var(--ui-text); font-size: 12px; }
 .catalog-preview__box-model-content small { color: var(--ui-text-muted); font-size: 10px; line-height: 1.4; }
-.catalog-preview__box-model-layers.is-compact .catalog-preview__box-model-layer { grid-template-columns: minmax(0, 1fr); gap: 2px; padding-block: 5px; }
-.catalog-preview__box-model-layers.is-compact .catalog-preview__box-model-layer strong { display: none; }
-.catalog-preview__box-model-layers.is-processing { background: var(--ui-action-soft); }
-.catalog-preview__box-model-layers.is-processing .catalog-preview__box-model-layer { border: 1px solid var(--ui-action); transform: translateX(2px); }
 .catalog-preview__box-model-layers.is-expanded { padding: 14px; background: color-mix(in srgb, var(--ui-success-soft) 30%, var(--ui-surface-muted)); }
 .catalog-preview__box-model-layers.is-expanded .catalog-preview__box-model-layer { border: 1px solid color-mix(in srgb, var(--ui-success) 45%, var(--ui-border)); }
 .catalog-preview__box-model p { min-height: 18px; margin: 0; color: var(--ui-text-muted); font-size: 10px; line-height: 1.45; }
@@ -2620,14 +2593,6 @@ onBeforeUnmount(() => {
 .catalog-preview__frontend p { min-height: 18px; margin: 0; border-radius: 7px; background: var(--ui-surface-muted); padding: 7px 9px; color: var(--ui-text-muted); font-size: 11px; line-height: 1.45; }
 
 .catalog-preview__link { width: min(100%, 340px); display: grid; gap: 8px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
-.catalog-preview__link header { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--ui-text); font-size: 11px; font-weight: 800; }
-.catalog-preview__link header span { display: inline-flex; align-items: center; gap: 6px; }
-.catalog-preview__link header svg { width: 15px; height: 15px; color: var(--ui-action); }
-.catalog-preview__link header small { color: var(--ui-text-muted); font-size: 10px; font-weight: 700; }
-.catalog-preview__link header small.is-processing { color: var(--ui-action); }
-.catalog-preview__link header small.is-success { color: var(--ui-success); }
-.catalog-preview__link-summary { display: grid; gap: 0; padding: 0; }
-.catalog-preview__link-summary strong { color: var(--ui-text); font-size: 12px; font-weight: 800; }
 .catalog-preview__link-trigger { min-height: 30px; height: 30px; justify-content: center; gap: 6px; border: 1px solid color-mix(in srgb, var(--ui-action) 30%, var(--ui-border)); border-radius: 8px; background: color-mix(in srgb, var(--ui-action-soft) 55%, var(--ui-surface)); padding: 0 10px; font-size: 10px; font-weight: 850; text-underline-offset: 3px; }
 .catalog-preview__link-trigger :deep(svg) { width: 15px; height: 15px; }
 .catalog-preview__link > small { color: var(--ui-text-muted); font-size: 11px; font-weight: 650; }
@@ -2651,6 +2616,8 @@ onBeforeUnmount(() => {
 .catalog-preview__state > header small.is-processing { color: var(--ui-action); background: var(--ui-action-soft); }
 .catalog-preview__state > header small.is-success { color: var(--ui-success); background: var(--ui-success-soft); }
 .catalog-preview__state-card { margin-top: 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 10px; padding: 12px; border: 1px solid var(--ui-border); border-radius: 11px; background: var(--ui-surface-muted); }
+.catalog-preview__state-copy { display: grid; min-width: 0; gap: 3px; }
+.catalog-preview__state-copy small { color: var(--ui-action); font-size: 10px; font-weight: 800; }
 .catalog-preview__state-card strong { font-size: 13px; }
 .catalog-preview__state-card > span { color: var(--ui-text-muted); font-size: 11px; }
 .catalog-preview__state-action { grid-row: 1 / 3; }
@@ -2670,39 +2637,28 @@ onBeforeUnmount(() => {
   display: grid;
   width: min(100%, 320px);
   min-width: 0;
-  gap: 8px;
   margin: 0;
-  padding: 13px;
-  border: 1px solid var(--ui-border);
-  border-radius: 12px;
-  background: var(--ui-surface);
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
-.catalog-preview__radio legend { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; width: 100%; padding: 0; color: var(--ui-text); font-size: 12px; font-weight: 850; }
-.catalog-preview__radio legend small { color: var(--ui-text-muted); font-size: 10px; font-weight: 700; }
-  .catalog-preview__radio label { display: grid; min-width: 0; grid-template-columns: 20px minmax(0, 1fr); align-items: center; gap: 8px; min-height: 40px; padding: 6px 8px; border: 1px solid var(--ui-border); border-radius: 8px; background: var(--ui-surface-muted); cursor: pointer; }
+.catalog-preview__radio label { display: grid; min-width: 0; grid-template-columns: 20px minmax(0, 1fr); align-items: center; gap: 8px; min-height: 40px; padding: 6px 8px; border: 1px solid var(--ui-border); border-radius: 8px; background: var(--ui-surface-muted); cursor: pointer; }
 .catalog-preview__radio label:has(input:checked) { border-color: var(--ui-action); background: var(--ui-action-soft); }
 .catalog-preview__radio label > span:last-child { display: grid; min-width: 0; gap: 2px; }
 .catalog-preview__radio label strong { overflow-wrap: anywhere; color: var(--ui-text); font-size: 11px; }
 .catalog-preview__radio label small { color: var(--ui-text-muted); font-size: 10px; }
-.catalog-preview__radio p { margin: 2px 0 0; color: var(--ui-text-muted); font-size: 10px; line-height: 1.45; }
 
 .catalog-preview__select {
   display: grid;
   width: min(100%, 320px);
   min-width: 0;
   gap: 8px;
-  padding: 13px;
-  border: 1px solid var(--ui-border);
-  border-radius: 12px;
-  background: var(--ui-surface);
 }
 .catalog-preview__select > label { color: var(--ui-text); font-size: 12px; font-weight: 850; }
 .catalog-preview__select :deep(.ui-select__trigger) { min-height: 42px; border-radius: 9px; font-size: 12px; }
 .catalog-preview__select :deep(.ui-select__menu) { border-radius: 10px; }
-.catalog-preview__select p { min-height: 18px; margin: 0; color: var(--ui-text-muted); font-size: 10px; line-height: 1.45; }
 
 .catalog-preview__popover { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; }
-.catalog-preview__popover > small { color: var(--ui-text-muted); font-size: 10px; white-space: nowrap; }
 .catalog-preview__popover-panel { display: grid; gap: 4px; min-width: min(190px, calc(100vw - 44px)); padding: 11px 12px; }
 .catalog-preview__popover-panel strong { color: var(--ui-text); font-size: 11px; }
 .catalog-preview__popover-panel span { color: var(--ui-text-muted); font-size: 10px; line-height: 1.4; }
@@ -2774,13 +2730,10 @@ onBeforeUnmount(() => {
 .catalog-mini__frontend-page small, .catalog-mini__frontend-panel span { color: var(--ui-action); font-size: 8px; font-weight: 800; }
 .catalog-mini__frontend-page strong, .catalog-mini__frontend-panel b { overflow: hidden; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
 .catalog-mini__frontend-page > span, .catalog-mini__frontend-panel em { color: var(--ui-text-muted); font-size: 8px; font-style: normal; }
-.catalog-mini__frontend-panel { align-content: center; background: color-mix(in srgb, var(--ui-action-soft) 35%, var(--ui-surface-muted)); }
+.catalog-mini__frontend-panel { align-content: center; background: var(--ui-surface); }
 .catalog-mini__frontend-panel em.is-saved { color: var(--ui-success); font-weight: 800; }
 .catalog-mini__line { height: 3px; border-radius: 999px; background: var(--ui-border-strong); opacity: .55; }
 .catalog-mini__line.is-short { width: 62%; }
-.catalog-mini__footer { display: flex; align-items: center; gap: 5px; min-width: 0; }
-.catalog-mini__footer > span, .catalog-mini__footer :deep(.ui-button) { min-width: 0; overflow: hidden; border: 1px solid var(--ui-border); border-radius: 6px; background: var(--ui-surface-muted); padding: 4px 6px; color: var(--ui-text-muted); font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
-.catalog-mini__footer :deep(.ui-button) { color: var(--ui-action); }
 .catalog-mini__flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.2fr) auto minmax(0, 1fr); align-items: center; gap: 5px; min-width: 0; }
 .catalog-mini__flow > b, .catalog-mini__transform { color: var(--ui-action); font-size: 14px; text-align: center; }
 .catalog-mini__flow-node { display: grid; min-width: 0; gap: 3px; border: 1px solid var(--ui-border); border-radius: 7px; background: var(--ui-surface-muted); padding: 8px 6px; text-align: center; }
@@ -2788,12 +2741,30 @@ onBeforeUnmount(() => {
 .catalog-mini__flow-node small { color: var(--ui-action); font-size: 8px; }
 .catalog-mini__flow-node strong, .catalog-mini__flow-node code { min-width: 0; overflow: hidden; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
 .catalog-mini__caption { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.catalog-mini__component-instances { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; min-width: 0; }
+.catalog-mini__component-instance { min-width: 0; border: 1px solid var(--ui-border); border-radius: 8px; background: var(--ui-surface-muted); padding: 7px; transition: border-color .18s ease, background .18s ease; }
+.catalog-mini__component-instance.is-syncing { border-color: color-mix(in srgb, var(--ui-action) 42%, var(--ui-border)); }
+.catalog-mini__component-instance.is-updated { border-color: color-mix(in srgb, var(--ui-success) 48%, var(--ui-border)); background: color-mix(in srgb, var(--ui-success-soft) 40%, var(--ui-surface-muted)); }
+.catalog-mini__component-instance-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-width: 0; color: var(--ui-text-muted); font-size: 8px; }
+.catalog-mini__component-instance-head span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.catalog-mini__component-instance-head small { flex: 0 0 auto; color: var(--ui-action); font-size: 8px; }
+.catalog-mini__component-profile { display: flex; align-items: center; gap: 6px; min-width: 0; margin-top: 5px; }
+.catalog-mini__component-profile > span { display: grid; min-width: 0; gap: 2px; }
+.catalog-mini__component-profile strong, .catalog-mini__component-profile small { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.catalog-mini__component-profile strong { font-size: 9px; }
+.catalog-mini__component-profile small { color: var(--ui-text-muted); font-size: 8px; }
 .catalog-mini__state-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; border: 1px solid var(--ui-border); border-radius: 8px; background: var(--ui-surface-muted); padding: 10px; }
 .catalog-mini__state-card span { color: var(--ui-text-muted); font-size: 9px; }
 .catalog-mini__state-card strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .catalog-mini__state-track { display: flex; align-items: center; gap: 4px; min-width: 0; }
 .catalog-mini__state-track > span, .catalog-mini__state-track :deep(.ui-button) { min-width: 0; overflow: hidden; border-radius: 5px; background: var(--ui-surface-muted); padding: 4px 5px; color: var(--ui-text-muted); font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
 .catalog-mini__state-track :deep(.ui-button) { color: var(--ui-success); background: var(--ui-success-soft); }
+.catalog-mini__state-fact { display: grid; grid-template-columns: minmax(0, 1fr) auto; min-width: 0; gap: 3px 8px; border: 1px solid var(--ui-border); border-radius: 8px; background: var(--ui-surface-muted); padding: 8px; }
+.catalog-mini__state-fact small { color: var(--ui-action); font-size: 8px; font-weight: 800; }
+.catalog-mini__state-fact small, .catalog-mini__state-fact strong, .catalog-mini__state-fact span { grid-column: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.catalog-mini__state-fact strong { font-size: 10px; }
+.catalog-mini__state-fact span { color: var(--ui-text-muted); font-size: 8px; }
+.catalog-mini__state-fact :deep(.ui-button) { grid-column: 2; grid-row: 1 / span 3; align-self: center; min-height: 22px; height: 22px; padding-inline: 7px; font-size: 8px; }
 .catalog-mini__code-tree, .catalog-mini__page, .catalog-mini__markdown-source, .catalog-mini__markdown-rendered, .catalog-mini__css-rule, .catalog-mini__css-result { display: grid; min-width: 0; gap: 4px; border: 1px solid var(--ui-border); border-radius: 7px; background: var(--ui-surface-muted); padding: 8px; }
 .catalog-mini__code-tree { color: var(--ui-action); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 8px; }
 .catalog-mini__code-tree strong { color: var(--ui-text); font-family: inherit; font-size: 9px; }
@@ -2849,7 +2820,7 @@ onBeforeUnmount(() => {
 .catalog-contract__eyebrow { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; color: var(--ui-action); font-size: 8px; font-weight: 800; }
 .catalog-contract__eyebrow > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .catalog-mini--contract > :deep(.ui-button) { justify-self: start; }
-.catalog-mini--alert { align-content: stretch; gap: 6px; }
+.catalog-mini--alert { align-content: center; gap: 6px; }
 .catalog-alert__form-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
 .catalog-alert__form-head > span { display: grid; gap: 2px; min-width: 0; }
 .catalog-alert__form-head small { color: var(--ui-text-muted); font-size: 8px; }
@@ -2860,7 +2831,7 @@ onBeforeUnmount(() => {
 .catalog-alert__fields b { min-width: 0; overflow: hidden; color: var(--ui-text); font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
 .catalog-alert__fields i { align-self: center; width: 7px; height: 7px; border-radius: 50%; background: var(--ui-success); }
 .catalog-alert__fields i.is-missing { background: var(--ui-warning); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-warning) 15%, transparent); }
-.catalog-alert__notice { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px; min-width: 0; border: 1px solid var(--ui-border); border-radius: 8px; background: var(--ui-surface-muted); padding: 7px 8px; }
+.catalog-alert__notice { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; justify-self: center; align-self: center; width: min(100%, 180px); min-height: 40px; gap: 6px; min-width: 0; border: 1px solid var(--ui-border); border-radius: 8px; background: var(--ui-surface-muted); padding: 7px 8px; }
 .catalog-mini--alert .catalog-alert__notice { border-color: color-mix(in srgb, var(--ui-warning) 35%, var(--ui-border)); background: color-mix(in srgb, var(--ui-warning) 7%, var(--ui-surface)); }
 .catalog-alert__notice svg { width: 14px; color: var(--ui-text-muted); }
 .catalog-mini--alert .catalog-alert__notice svg { color: var(--ui-warning); }
@@ -2931,14 +2902,6 @@ onBeforeUnmount(() => {
 .catalog-layout__result { display: flex; align-items: center; justify-content: space-between; gap: 5px; min-width: 0; }
 .catalog-layout__result strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 9px; }
 .catalog-layout__result small { color: var(--ui-text-muted); font-size: 8px; }
-.catalog-footer-preview { display: grid; align-content: end; min-height: 118px; overflow: hidden; border-radius: 10px; background: var(--ui-surface-muted); }
-.catalog-footer-preview__body { display: grid; gap: 6px; padding: 14px 16px 10px; }
-.catalog-footer-preview__body i { width: 72%; height: 5px; border-radius: 999px; background: var(--ui-border); }
-.catalog-footer-preview__body i:last-child { width: 45%; }
-.catalog-footer-preview footer { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; border-top: 1px solid var(--ui-border); background: var(--ui-surface); padding: 12px 14px; }
-.catalog-footer-preview footer strong { color: var(--ui-text); font-size: 10px; }
-.catalog-footer-preview footer nav { display: flex; justify-content: center; gap: 8px; color: var(--ui-text-muted); font-size: 8px; }
-.catalog-footer-preview footer small { color: var(--ui-action); font-size: 8px; white-space: nowrap; }
 .catalog-motion__stage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; min-width: 0; }
 .catalog-motion__stage span { position: relative; display: grid; justify-items: center; gap: 3px; min-width: 0; padding-block-end: 5px; }
 .catalog-motion__stage span::after { position: absolute; inset-block-end: 0; inset-inline: 0; height: 2px; background: var(--ui-border); content: ''; }
@@ -2965,13 +2928,13 @@ onBeforeUnmount(() => {
 .catalog-mini--html, .catalog-mini--markdown, .catalog-mini--css { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; }
 .catalog-mini--html .catalog-mini__code-tree, .catalog-mini--markdown .catalog-mini__markdown-source, .catalog-mini--css .catalog-mini__css-rule { grid-column: 1; }
 .catalog-mini--html .catalog-mini__page, .catalog-mini--markdown .catalog-mini__markdown-rendered, .catalog-mini--css .catalog-mini__css-result { grid-column: 3; }
-.catalog-mini--html .catalog-mini__hidden-action, .catalog-mini--markdown .catalog-mini__hidden-action, .catalog-mini--css .catalog-mini__hidden-action { grid-column: 1 / -1; justify-self: center; }
 .catalog-mini__markdown-source span, .catalog-mini__markdown-source code { color: var(--ui-text-muted); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 8px; }
 .catalog-mini__markdown-source span, .catalog-mini__markdown-source code, .catalog-mini__markdown-rendered span, .catalog-mini__markdown-rendered code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .catalog-mini__markdown-rendered code { border-radius: 4px; background: var(--ui-surface-muted); padding: 3px 4px; color: var(--ui-text-muted); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 8px; }
 .catalog-mini__css-result span { width: 88%; height: 3px; border-radius: 999px; background: color-mix(in srgb, var(--ui-action) 60%, var(--ui-border)); }
 .catalog-mini__css-result span.is-short { width: 55%; }
 .catalog-mini--layout { align-content: stretch; overflow: visible; }
+.catalog-mini--layout.is-flex { align-content: center; }
 .catalog-mini__layout-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .catalog-mini__layout-head strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .catalog-mini__layout-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; min-width: 0; min-height: 0; align-items: stretch; }
@@ -2982,6 +2945,9 @@ onBeforeUnmount(() => {
 .catalog-mini--layout.is-grid .catalog-mini__layout-items.is-arranged { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
 .catalog-mini--layout.is-grid .catalog-mini__layout-items.is-arranged span:first-child { grid-column: 1; grid-row: 1; }
 .catalog-mini--layout.is-grid .catalog-mini__layout-items.is-arranged span:nth-child(2) { grid-column: 2; grid-row: 2; }
+.catalog-mini__grid-gap { min-width: 0; min-height: 0; border: 1px dashed color-mix(in srgb, var(--ui-action) 55%, var(--ui-border)); border-radius: 6px; background: transparent; }
+.catalog-mini__grid-gap.is-top-right { grid-column: 2; grid-row: 1; }
+.catalog-mini__grid-gap.is-bottom-left { grid-column: 1; grid-row: 2; }
 .catalog-mini--layout.is-responsive .catalog-mini__layout-items.is-desktop { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .catalog-mini--layout.is-responsive .catalog-mini__layout-items.is-adapted { grid-template-columns: 1fr; }
 .catalog-mini--layout.is-card-grid .catalog-mini__layout-items { grid-template-columns: 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); }
@@ -2992,27 +2958,27 @@ onBeforeUnmount(() => {
 .catalog-mini__layout-items b { color: var(--ui-action); font-size: 10px; line-height: 1.15; }
 .catalog-mini__layout-items small { color: var(--ui-text); font-size: 10px; line-height: 1.15; }
 .catalog-mini__layout-items.is-processing span { border-color: var(--ui-action); background: var(--ui-action-soft); }
-.catalog-mini--box-model { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
-.catalog-mini--box-model.is-processing .catalog-mini__box-layer { border-color: var(--ui-action); }
+.catalog-mini--box-model { grid-template-columns: minmax(0, 172px); place-content: center; }
 .catalog-mini--box-model.is-expanded .catalog-mini__box-layer { padding: 9px; }
 .catalog-mini__box-layer { display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--ui-action) 32%, var(--ui-border)); border-radius: 7px; background: color-mix(in srgb, var(--ui-action-soft) 65%, var(--ui-surface)); padding: 7px; color: var(--ui-action); font-size: 8px; }
 .catalog-mini__box-layer.is-border { border-color: color-mix(in srgb, var(--ui-warning) 55%, var(--ui-border)); background: color-mix(in srgb, var(--ui-warning-soft) 45%, var(--ui-surface)); padding: 6px; color: var(--ui-warning); }
 .catalog-mini__box-layer.is-padding { border-color: color-mix(in srgb, var(--ui-success) 50%, var(--ui-border)); background: color-mix(in srgb, var(--ui-success-soft) 45%, var(--ui-surface)); padding: 6px; color: var(--ui-success); }
 .catalog-mini__box-content { display: grid; place-items: center; min-height: 28px; border-radius: 5px; background: var(--ui-surface); padding: 4px 8px; color: var(--ui-text); font-size: 8px; }
 .catalog-mini--sidebar { grid-template-columns: 86px minmax(0, 1fr); align-items: stretch; }
-.catalog-mini--sidebar.is-hidden { grid-template-columns: 1fr; }
 .catalog-mini--sidebar aside, .catalog-mini--sidebar article { display: grid; min-width: 0; gap: 4px; border: 1px solid var(--ui-border); border-radius: 7px; background: var(--ui-surface-muted); padding: 8px; }
 .catalog-mini--sidebar aside strong, .catalog-mini--sidebar article small { color: var(--ui-action); font-size: 8px; }
 .catalog-mini--sidebar aside span, .catalog-mini--sidebar article span { overflow: hidden; color: var(--ui-text-muted); font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
 .catalog-mini--sidebar aside span.is-active { border-radius: 4px; background: var(--ui-action-soft); color: var(--ui-action); font-weight: 800; }
 .catalog-mini--sidebar article strong { overflow: hidden; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
-.catalog-mini--sidebar > :deep(.ui-button) { grid-column: 1 / -1; justify-self: start; }
 .catalog-mini--data { align-content: center; gap: 4px; }
-.catalog-mini__data-head, .catalog-mini__data-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; min-width: 0; }
-.catalog-mini__data-head span, .catalog-mini__data-row span { min-width: 0; overflow: hidden; border-bottom: 1px solid var(--ui-border); padding: 3px 4px; color: var(--ui-text-muted); font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
-.catalog-mini__data-head span { color: var(--ui-action); font-weight: 800; }
-.catalog-mini__data-row span { color: var(--ui-text); }
+.catalog-mini__table { width: 100%; overflow: hidden; border: 1px solid var(--ui-border); border-spacing: 0; border-radius: 7px; background: var(--ui-surface); table-layout: fixed; }
+.catalog-mini__table th, .catalog-mini__table td { min-width: 0; overflow: hidden; border-inline-end: 1px solid var(--ui-border); border-block-end: 1px solid var(--ui-border); padding: 6px 5px; font-size: 8px; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+.catalog-mini__table th { color: var(--ui-action); font-weight: 800; }
+.catalog-mini__table th:last-child, .catalog-mini__table td:last-child { border-inline-end: 0; }
+.catalog-mini__table tbody tr:last-child td { border-block-end: 0; }
+.catalog-mini__list { display: grid; min-width: 0; margin: 0; padding: 0; list-style: none; }
 .catalog-mini__list-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 6px; min-width: 0; border-bottom: 1px solid var(--ui-border); padding: 4px 2px; }
+.catalog-mini__list-row:last-child { border-bottom: 0; }
 .catalog-mini__list-row b { color: var(--ui-action); font-size: 8px; }
 .catalog-mini__list-row span { min-width: 0; overflow: hidden; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
 .catalog-mini__list-row small { overflow: hidden; font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
@@ -3023,28 +2989,26 @@ onBeforeUnmount(() => {
 .catalog-mini__product-copy > strong { min-width: 0; overflow: hidden; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
 .catalog-mini__product-copy small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .catalog-mini__product-copy b { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: var(--ui-action); font-size: 11px; }
-.catalog-mini__product-copy :deep(.ui-button) { grid-column: 1 / -1; justify-self: start; }
-.catalog-mini--tag { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
-.catalog-mini__tag-copy { display: grid; min-width: 0; gap: 4px; }
-.catalog-mini__tag-copy small { color: var(--ui-action); }
-.catalog-mini__tag-copy strong, .catalog-mini__tag-copy span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.catalog-mini__tag-list { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; max-width: 120px; }
-.catalog-mini--tag > :deep(.ui-button) { grid-column: 1 / -1; justify-self: start; }
+.catalog-mini--tag { place-items: center; }
+.catalog-mini__tag-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .catalog-mini--identity { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
 .catalog-mini--identity.is-badge { gap: 8px; }
+.catalog-mini--identity.is-avatar { grid-template-columns: auto auto; justify-content: center; gap: 10px; }
 .catalog-mini__badge-anchor { position: relative; display: grid; width: 24px; height: 24px; place-items: center; color: var(--ui-action); }
 .catalog-mini__badge-anchor :deep(.ui-badge) { position: absolute; top: -5px; right: -8px; justify-self: auto; min-width: 16px; min-height: 16px; padding: 0 4px; border-radius: 999px; font-size: 8px; line-height: 16px; }
 .catalog-mini--identity.is-badge > :deep(.ui-button) { justify-self: end; }
 .catalog-mini__identity-copy { display: grid; min-width: 0; gap: 3px; }
 .catalog-mini__identity-copy strong, .catalog-mini__identity-copy span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .catalog-mini__identity-copy small { color: var(--ui-action); }
-.catalog-mini--statistic { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; align-items: center; gap: 6px; }
-.catalog-mini__statistic-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
-.catalog-mini__statistic-head small { color: var(--ui-text-muted); }
-.catalog-mini__statistic-head span { color: var(--ui-success); font-size: 9px; font-weight: 800; white-space: nowrap; }
-.catalog-mini__statistic-value { display: flex; align-items: baseline; gap: 4px; color: var(--ui-text); font-size: 27px; letter-spacing: -.04em; line-height: 1; }
-.catalog-mini__statistic-value em { color: var(--ui-text-muted); font-size: 9px; font-style: normal; letter-spacing: 0; }
-.catalog-mini--statistic > :deep(.ui-button) { justify-self: start; }
+.catalog-mini--statistic { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 10px; }
+.catalog-mini__statistic-item { display: grid; min-width: 0; align-content: center; justify-items: center; gap: 6px; border-inline-end: 1px solid var(--ui-border); padding-inline: 10px; text-align: center; }
+.catalog-mini__statistic-item:last-child { border-inline-end: 0; }
+.catalog-mini__statistic-item small { color: var(--ui-text-muted); }
+.catalog-mini__statistic-item strong { display: flex; min-width: 0; align-items: baseline; justify-content: center; gap: 4px; color: var(--ui-text); font-size: 25px; letter-spacing: -.04em; line-height: 1; }
+.catalog-mini__statistic-item strong em { color: var(--ui-text-muted); font-size: 9px; font-style: normal; letter-spacing: 0; }
+.catalog-mini__statistic-item span { overflow: hidden; color: var(--ui-danger); font-size: 9px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+.catalog-mini__statistic-item span.is-increase { color: var(--ui-success); }
+.catalog-mini__statistic-item.is-decrease strong { color: var(--ui-danger); }
 .catalog-mini--tabs { align-content: center; }
 .catalog-mini__tabs-list { display: flex; gap: 4px; min-width: 0; overflow-x: auto; border-bottom: 1px solid var(--ui-border); }
 .catalog-mini__tabs-list :deep(.ui-button) { border-bottom: 2px solid transparent; border-radius: 0; color: var(--ui-text-muted); }
@@ -3053,17 +3017,14 @@ onBeforeUnmount(() => {
 .catalog-mini__tabs-panel strong, .catalog-mini__tabs-panel span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .catalog-mini__tabs-panel strong { font-size: 10px; }
 .catalog-mini__tabs-panel span { color: var(--ui-text-muted); font-size: 8px; }
-.catalog-mini--tabs > :deep(.ui-button:last-child) { justify-self: start; }
 .catalog-mini :deep(.ui-button) { min-height: 24px; height: 24px; padding: 0 7px; font-size: 9px; }
 
 /* Keep the three narrow concept scenes readable at the reference width. */
 .catalog-mini--frontend { gap: 6px; }
 .catalog-mini--frontend .catalog-mini__frontend-board { gap: 6px; }
 .catalog-mini--frontend .catalog-mini__frontend-page, .catalog-mini--frontend .catalog-mini__frontend-panel { gap: 3px; padding: 6px; }
-.catalog-mini--frontend .catalog-mini__footer { gap: 3px; }
 .catalog-mini--html, .catalog-mini--markdown { gap: 3px; }
 .catalog-mini--html .catalog-mini__code-tree, .catalog-mini--html .catalog-mini__page, .catalog-mini--markdown .catalog-mini__markdown-source, .catalog-mini--markdown .catalog-mini__markdown-rendered { gap: 3px; padding: 5px; }
-.catalog-mini--html .catalog-mini__hidden-action, .catalog-mini--markdown .catalog-mini__hidden-action { min-height: 20px; height: 20px; padding-inline: 5px; }
 
 @media (max-width: 420px) {
   .catalog-preview { height: 162px; min-height: 162px; padding: 10px; }
