@@ -1,12 +1,18 @@
 <template>
   <section class="term-demo-canvas configured-demo relative" :class="{ 'configured-demo--replayable': replayable }">
+    <div class="configured-demo__chrome" aria-hidden="true">
+      <span class="configured-demo__chrome-dot configured-demo__chrome-dot--close"></span>
+      <span class="configured-demo__chrome-dot configured-demo__chrome-dot--minimize"></span>
+      <span class="configured-demo__chrome-dot configured-demo__chrome-dot--maximize"></span>
+    </div>
     <UiIconButton
       v-if="replayable"
-      class="absolute right-3 top-3 z-10 shadow-sm"
+      class="configured-demo__replay"
+      data-replay-control="true"
       label="重新播放动画"
       title="重新播放动画"
-      variant="secondary"
-      size="lg"
+      variant="ghost"
+      size="sm"
       @click="emit('replay')"
     >
       <RotateCcw class="h-4 w-4" aria-hidden="true" />

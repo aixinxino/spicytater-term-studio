@@ -185,6 +185,49 @@ body.catalog-category-page-active {
   box-shadow: var(--ui-shadow-panel);
 }
 
+.configured-demo__chrome {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+}
+
+.configured-demo__chrome-dot {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.configured-demo__chrome-dot--close { background: #ff5f57; }
+.configured-demo__chrome-dot--minimize { background: #febc2e; }
+.configured-demo__chrome-dot--maximize { background: #28c840; }
+
+.configured-demo__replay {
+  position: absolute;
+  z-index: 2700;
+  top: 0;
+  right: 12px;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.configured-demo__replay:hover:not(:disabled) {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ui-text);
+  box-shadow: none;
+}
+
+[data-theme='dark'] .configured-demo__chrome {
+  border-bottom-color: color-mix(in srgb, #fff 12%, transparent);
+  background: #252731;
+}
+
 .term-anatomy-preview {
   font-family: var(--font-sans);
   font-weight: var(--font-weight-body);
