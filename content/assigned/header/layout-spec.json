@@ -1,18 +1,148 @@
 {
-  "status": "draft",
-  "version": "1.0.0",
+  "status": "approved",
+  "version": "4.0.0",
   "subject": {
     "slug": "header",
     "title": "页头 Header"
   },
   "contentAuthority": "content-spec.json",
+  "layoutPrinciple": "基础内容保持清楚，扩展节点只展示页头真正需要的品牌、导航和入口。",
+  "heightPolicy": {
+    "directory-menu": "compact-fixed",
+    "hero": "natural-content",
+    "anatomy": "natural-content"
+  },
+  "heroLayout": {
+    "composition": "desktop-brand-row-with-nav-and-utilities",
+    "focalSubject": "品牌、主导航和辅助入口",
+    "secondaryRegion": "正文从下面开始，不把页头撑成整屏",
+    "stateOrder": [
+      "页面进入",
+      "页头可见",
+      "导航和入口可用"
+    ],
+    "responsive": "720px 以下收折导航和辅助入口，390px 和 320px 保持菜单可点。"
+  },
+  "originalitySignature": {
+    "conceptFamily": "page-structure",
+    "scene": "页面顶部识别与导航",
+    "focalSubject": "页头区域",
+    "composition": "top-band-with-navigation",
+    "businessAction": "查看页头",
+    "stateOrder": [
+      "页面进入",
+      "页头可见",
+      "品牌和导航可用"
+    ],
+    "primaryChanges": [
+      "品牌出现",
+      "主导航可见",
+      "辅助入口可达"
+    ],
+    "finalResult": "用户知道站点是谁并能继续去下一页"
+  },
+  "sharedCanvas": {
+    "width": "full",
+    "maxWidth": "1200px",
+    "sidePadding": "clamp(16px, 4vw, 48px)",
+    "background": "surface"
+  },
+  "tokens": {
+    "radiusCard": 16,
+    "radiusControl": 10,
+    "gapSection": 40,
+    "gapCard": 16,
+    "actionColor": "var(--ui-action)",
+    "mutedSurface": "var(--ui-surface-muted)"
+  },
+  "typography": {
+    "titleWeight": 700,
+    "sectionWeight": 700,
+    "bodyWeight": 400,
+    "labelWeight": 600,
+    "allowedWeights": [
+      400,
+      500,
+      600,
+      700
+    ]
+  },
   "responsive": {
     "breakpoints": [
       1440,
       720,
       390,
       320
-    ]
+    ],
+    "rule": "1440px 居中；720px 以下收折；390px 和 320px 保持菜单与入口仍可点击。"
   },
-  "sections": []
+  "roleModel": {
+    "required": [
+      "hero",
+      "confusion",
+      "anatomy",
+      "agent-brief"
+    ],
+    "optional": [
+      "variants",
+      "behavior-scenarios",
+      "usage-scenarios"
+    ],
+    "agentLast": true
+  },
+  "changingTextContract": {
+    "rule": "状态反馈只在当前页头或说明区域附近更新，不制造重复空提示。"
+  },
+  "sectionMapping": [
+    {
+      "role": "hero",
+      "template": "hero-autoplay",
+      "title": "打开页面后，先看见谁在说话？"
+    },
+    {
+      "role": "confusion",
+      "template": "confusion",
+      "title": "页头 Header和首屏 Hero，什么时候不能互换？"
+    },
+    {
+      "role": "anatomy",
+      "template": "component-anatomy",
+      "title": "页头 Header由哪些真实部分组成？"
+    },
+    {
+      "role": "agent-brief",
+      "template": "agent-quote",
+      "title": "怎样把页头 Header需求交给 Agent？"
+    }
+  ],
+  "sections": [
+    {
+      "role": "hero",
+      "id": "header-hero",
+      "layout": "single-subject-card"
+    },
+    {
+      "role": "confusion",
+      "id": "header-confusion",
+      "layout": "content"
+    },
+    {
+      "role": "anatomy",
+      "id": "header-anatomy",
+      "layout": "centered-anatomy"
+    },
+    {
+      "role": "agent-brief",
+      "id": "header-agent-brief",
+      "layout": "quote-last"
+    }
+  ],
+  "catalogPreviewLayout": {
+    "template": "header",
+    "rows": 1,
+    "representativeOnly": true,
+    "centered": true,
+    "maxWidth": "320px",
+    "caption": "站点顶部的身份和导航入口"
+  }
 }

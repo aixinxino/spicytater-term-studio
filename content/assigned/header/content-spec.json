@@ -2,138 +2,398 @@
   "workflowStatus": "todo",
   "subject": {
     "title": "页头 Header",
-    "englishName": "页头 Header",
+    "englishName": "Header",
     "slug": "header",
     "audience": "普通人"
   },
   "category": "前端与交互",
-  "pageGoal": "",
-  "catalogScene": "",
-  "catalogPreview": null,
-  "heroContract": null,
+  "pageGoal": "看懂页头如何在页面顶部标识身份、提供主要导航和常用入口。",
+  "catalogScene": "用户打开网站，先看品牌和导航，决定接下来往哪去。",
+  "catalogPreview": {
+    "schemaVersion": 2,
+    "templateKey": "header",
+    "sourceScenarioId": "header-catalog-preview",
+    "visibleLabels": [
+      "页头 Header",
+      "品牌区",
+      "主导航"
+    ],
+    "caption": "站点顶部把身份和导航收在一起。",
+    "behaviorContract": {
+      "schemaVersion": 2,
+      "sourceScenarioId": "header-catalog-preview",
+      "scene": "用户打开网站，先看品牌和导航，决定接下来往哪去。",
+      "promise": "Header 把站点身份、主导航和辅助入口放在页面最上方。",
+      "preview": {
+        "title": "站点首页",
+        "action": "查看页头",
+        "successSummary": "页头已显示",
+        "items": [
+          {
+            "label": "品牌区",
+            "value": "站点名与 logo"
+          },
+          {
+            "label": "主导航",
+            "value": "首页 / 分类 / 关于"
+          },
+          {
+            "label": "辅助入口",
+            "value": "搜索 / 登录 / 语言"
+          }
+        ]
+      },
+      "visibleSubject": {
+        "id": "header-catalog-subject",
+        "kind": "term-catalog-card",
+        "label": "页头 Header"
+      },
+      "control": {
+        "id": "header-catalog-control",
+        "kind": "link",
+        "label": "查看页头",
+        "interactive": true,
+        "directTrigger": true,
+        "valueSemantic": {
+          "kind": "layout-state",
+          "unit": ""
+        }
+      },
+      "initialValue": {
+        "value": "页面还在正文中",
+        "semanticKind": "layout-state",
+        "unit": "",
+        "visible": "页面还在正文中"
+      },
+      "userAction": {
+        "event": "activate:header-catalog-control",
+        "targetId": "header-catalog-control",
+        "description": "查看页头"
+      },
+      "processingState": {
+        "required": true,
+        "stateId": "processing",
+        "duplicateActivation": "blocked",
+        "disabledControlIds": [
+          "header-catalog-control"
+        ],
+        "visibleEvidence": "页面顶部区域开始进入视野。"
+      },
+      "resultValue": {
+        "value": "页头已显示",
+        "semanticKind": "layout-state",
+        "unit": "",
+        "visible": "页头已显示"
+      },
+      "resultMode": "layout-reveal",
+      "visibleResult": {
+        "summary": "页头已显示",
+        "value": "页头已显示",
+        "valueRef": "resultValue.visible",
+        "effectRefs": [
+          "header-catalog-effect"
+        ]
+      },
+      "observableEffects": [
+        {
+          "id": "header-catalog-effect",
+          "targetId": "header-catalog-subject",
+          "property": "headerVisibility",
+          "from": "页面还在正文中",
+          "to": "页头已显示",
+          "visibleEvidence": "品牌、导航和辅助入口进入视野。",
+          "persistence": "until-reset"
+        }
+      ],
+      "stateModel": {
+        "initial": "idle",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+        "transitions": [
+          {
+            "from": "idle",
+            "event": "activate:header-catalog-control",
+            "to": "processing"
+          },
+          {
+            "from": "processing",
+            "event": "local result",
+            "to": "success"
+          }
+        ]
+      },
+      "failureBehavior": {
+        "trigger": null,
+        "retainedValueRef": "initialValue.value",
+        "visibleEvidence": "目录小案例不展开失败流程。",
+        "recoveryAction": "重新进入目录预览。"
+      },
+      "resetBehavior": {
+        "trigger": "重新进入目录预览",
+        "resultState": "idle",
+        "cleanup": [
+          "清除当前可见页头和结果反馈"
+        ]
+      },
+      "readOnly": false,
+      "notificationBehavior": null,
+      "accessibility": {
+        "name": "页头 Header目录预览",
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space"
+        ]
+      }
+    }
+  },
+  "heroContract": {
+    "sourceScenarioId": "header-hero",
+    "subject": "页面顶部",
+    "mainScene": "打开页面后先看到页头",
+    "teachingPoint": "看懂页头如何把身份和导航放在页面最上方。",
+    "recognitionProof": {
+      "wholeObjectForm": "页面顶部的一条固定带，里面放品牌、导航和常用入口",
+      "structuralAnchors": [
+        "品牌标识",
+        "导航链接"
+      ],
+      "partRelationships": [
+        "页头紧贴页面顶部，先出现，再把正文接在下面"
+      ],
+      "plausibleAlternativeReading": "也可能被误认为只是一个站点标题"
+    },
+    "stateCount": 3,
+    "primaryChanges": [
+      "品牌出现",
+      "主导航可见",
+      "辅助入口可达"
+    ],
+    "reentry": "共享图标按钮重新播放",
+    "reducedMotion": "直接停在页头可见状态。"
+  },
   "sections": [
     {
       "id": "header-hero",
       "role": "hero",
-      "title": "",
+      "title": "打开页面后，先看见谁在说话？",
       "headingPlan": {
-        "outerTitle": "",
+        "outerTitle": "页头把身份和导航放在页面最上方",
         "avoidParaphrase": true
       },
-      "coreJudgment": "",
+      "coreJudgment": "页头不是正文装饰，而是让用户知道站点是谁、能去哪里、常用入口在哪的顶部区域。",
       "body": [
         {
           "type": "paragraph",
-          "text": ""
+          "text": "页头把品牌、导航和常用入口固定在页面最上方，用户一进来就能认出站点，并继续去下一层页面。"
         }
       ],
       "callout": null,
-      "demoPurpose": "",
+      "demoPurpose": "用户刚打开页面时，页头先建立身份和导航秩序。",
       "demoKind": "narrative",
       "visibleCopy": {
-        "labels": [],
-        "states": [],
-        "feedback": []
+        "labels": [
+          "页头 Header",
+          "品牌区",
+          "主导航",
+          "辅助入口"
+        ],
+        "states": [
+          "页面顶部",
+          "导航可见",
+          "常用入口可达"
+        ],
+        "feedback": [
+          "先认出站点，再决定去哪"
+        ]
       },
       "effectLogic": {
         "playback": "hero-autoplay-on-visible",
-        "states": [],
-        "primaryChanges": [],
+        "states": [
+          "页面进入",
+          "页头可见",
+          "导航和入口可用"
+        ],
+        "primaryChanges": [
+          "品牌出现",
+          "主导航可见",
+          "辅助入口出现"
+        ],
         "completion": "hold-final",
         "reentry": "shared-icon-replay",
-        "reducedMotion": ""
-      },
-      "_instruction": "用一个可识别场景解释这个词"
+        "reducedMotion": "直接停在页头可见状态。"
+      }
     },
     {
       "id": "header-confusion",
       "role": "confusion",
-      "title": "",
+      "title": "页头 Header和首屏 Hero，什么时候不能互换？",
       "headingPlan": {
-        "outerTitle": "",
+        "outerTitle": "页头 Header与首屏 Hero的职责分界",
         "avoidParaphrase": true
       },
-      "coreJudgment": "",
+      "coreJudgment": "页头负责身份和导航，Hero负责这一页的主题、价值和主动作。",
       "body": [
         {
           "type": "paragraph",
-          "text": ""
+          "text": "先看用户是在确认站点位置，还是在理解这一页想让他做什么：[[首屏 Hero|hero]] 讲页面故事，[[页头 Header|header]] 讲站点归属。"
+        },
+        {
+          "type": "bullet",
+          "text": "要找路，用页头 Header。"
+        },
+        {
+          "type": "bullet",
+          "text": "要理解这页主题和主动作，用首屏 Hero。"
+        },
+        {
+          "type": "bullet",
+          "text": "不要把页头做成抢戏的大横幅。"
         }
       ],
       "callout": null,
       "demoPurpose": null,
       "demoKind": "none",
       "visibleCopy": null,
-      "effectLogic": null,
-      "_instruction": "解释它和相邻概念的边界"
+      "effectLogic": null
     },
     {
       "id": "header-anatomy",
       "role": "anatomy",
-      "title": "",
+      "title": "页头 Header由哪些真实部分组成？",
       "headingPlan": {
-        "outerTitle": "",
+        "outerTitle": "页头 Header在真实 DOM 中的组成",
         "avoidParaphrase": true
       },
-      "coreJudgment": "",
+      "coreJudgment": "页头要让用户一眼看出品牌、主导航和辅助入口分别放在哪里。",
       "body": [
         {
           "type": "paragraph",
-          "text": ""
+          "text": "看页面顶部的真实界面：每个标注都对应一个页面部件，不用图片坐标猜位置。"
+        },
+        {
+          "type": "bullet",
+          "text": "品牌区负责识别站点或页面的归属。"
+        },
+        {
+          "type": "bullet",
+          "text": "主导航区放最重要的页面入口。"
+        },
+        {
+          "type": "bullet",
+          "text": "辅助入口区放搜索、登录、语言等次级操作。"
+        },
+        {
+          "type": "bullet",
+          "text": "移动菜单入口在窄屏下收纳完整导航。"
         }
       ],
       "callout": null,
-      "demoPurpose": "",
+      "demoPurpose": "展示页头由哪些真实 DOM 部分组成，说明导航和辅助入口如何分层。",
       "demoKind": "interaction",
       "visibleCopy": {
-        "labels": [],
-        "states": [],
-        "feedback": []
+        "labels": [
+          "品牌区",
+          "主导航区",
+          "辅助入口区",
+          "移动菜单入口"
+        ],
+        "states": [
+          "默认展开",
+          "窄屏收折"
+        ],
+        "feedback": [
+          "各区块职责清楚"
+        ]
       },
       "effectLogic": {
         "playback": "manual-entry-local-sequence",
-        "states": [],
-        "primaryChanges": [],
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应",
+          "窄屏下导航收折成菜单",
+          "辅助入口仍然可达"
+        ],
         "completion": "hold-final",
         "reentry": "explicit-local-reset",
-        "reducedMotion": ""
-      },
-      "_instruction": "解释真实组成部分"
+        "reducedMotion": "保持静态布局。"
+      }
     },
     {
       "id": "header-agent-brief",
       "role": "agent-brief",
-      "title": "",
+      "title": "怎样把页头 Header需求交给 Agent？",
       "headingPlan": {
-        "outerTitle": "",
+        "outerTitle": "页头 Header实现时必须说清的边界",
         "avoidParaphrase": true
       },
-      "coreJudgment": "",
+      "coreJudgment": "让 Agent 明白页头要收纳身份和导航，而不是把首屏视觉一起塞进去。",
       "body": [
         {
-          "type": "paragraph",
-          "text": ""
+          "type": "quote",
+          "text": "请使用共享页头结构实现站点顶部：放品牌、主导航和辅助入口，窄屏下收折为菜单，不要把首屏主视觉、页头和正文标题混在一起，也不要把导航做成纯装饰。"
         }
       ],
       "callout": null,
       "demoPurpose": null,
       "demoKind": "none",
       "visibleCopy": null,
-      "effectLogic": null,
-      "_instruction": "写一段可以直接交给 Agent 的要求"
+      "effectLogic": null
     }
   ],
-  "agentRequest": "",
-  "acceptance": [],
-  "questions": [],
+  "agentRequest": "请使用共享页头结构实现站点顶部：放品牌、主导航和辅助入口，窄屏下收折为菜单，不要把首屏主视觉、页头和正文标题混在一起，也不要把导航做成纯装饰。",
+  "acceptance": [
+    "页头 Header 能说明身份、混淆边界、真实组成和实现要求。",
+    "Hero 展示用户打开页面后先看到页头。",
+    "Anatomy 用真实 DOM 部件解释品牌区、主导航区、辅助入口区和移动菜单入口。",
+    "响应式下没有横向溢出，窄屏能自然收折。"
+  ],
+  "questions": [
+    {
+      "question": "页头 Header最主要解决什么问题？",
+      "options": [
+        "把站点身份、主导航和常用入口放在页面最上方。",
+        "替代首屏 Hero 和正文。",
+        "只负责装饰页面顶部。"
+      ],
+      "answer": "把站点身份、主导航和常用入口放在页面最上方。",
+      "explanation": "页头的职责是识别站点和提供去向。"
+    },
+    {
+      "question": "页头和首屏 Hero，什么时候不能互换？",
+      "options": [
+        "当页面要先说明站点是谁、能去哪里时。",
+        "当页面已经滚到最底部时。",
+        "当想让封面图更大时。"
+      ],
+      "answer": "当页面要先说明站点是谁、能去哪里时。",
+      "explanation": "页头负责站点归属和导航，Hero 负责页面主题。"
+    },
+    {
+      "question": "给 Agent 的需求应该包含什么？",
+      "options": [
+        "品牌、导航、辅助入口、窄屏收折方式。",
+        "只给一句“做个 header”。",
+        "只指定颜色和阴影。"
+      ],
+      "answer": "品牌、导航、辅助入口、窄屏收折方式。",
+      "explanation": "可执行需求要说清结构、行为和响应式边界。"
+    }
+  ],
   "groupDecisions": {
     "variants": {
       "applicable": false,
-      "reason": ""
+      "reason": "页头更像页面结构，不需要把相同控件的多个视觉变体展开成独立章节。"
     },
     "usageScenarios": {
       "applicable": false,
-      "reason": ""
+      "reason": "页头的判断重点是身份和导航分层，不是单独列举多个使用场景。"
     }
   }
 }

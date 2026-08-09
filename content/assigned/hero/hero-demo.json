@@ -1,11 +1,38 @@
 {
   "schemaVersion": 2,
   "nodeId": "hero-hero-demo",
-  "renderMode": "",
-  "engineKey": "",
-  "templateKey": "",
+  "renderMode": "configured-demo",
+  "engineKey": "configured-demo",
+  "templateKey": "concept-hero",
   "playbackMode": "hero-autoplay",
+  "metadata": {
+    "trigger": "hero-autoplay-on-visible"
+  },
+  "replay": {
+    "control": "shared-icon-only"
+  },
   "canvasLayout": "subject-fill",
-  "title": "",
-  "heroStoryboard": ""
+  "eyebrow": "打开页面先看到什么",
+  "title": "打开页面后，先让人知道这页在讲什么？",
+  "heroStoryboard": "进入页面后，先看到页面顶部的主题、主标题和行动按钮，再通过辅助说明补充这页想表达的内容，最后停在首屏完整可见的状态。",
+  "conceptHero": {
+    "kind": "hero",
+    "subjectLabel": "首屏 Hero",
+    "sceneLabel": "页面开头 · 主视觉和主动作",
+    "title": "打开页面后，先让人知道这页在讲什么？",
+    "description": "Hero 把页面主题、主标题、辅助说明和主要按钮放在最先出现的位置。",
+    "controlLabel": "首屏区域",
+    "idleValue": "正文还在后面",
+    "processingValue": "页面上方进入视野",
+    "successValue": "首屏已显示",
+    "resultIdle": "先让人知道这页在讲什么",
+    "resultProcessing": "首屏正在显露主题、标题和按钮",
+    "resultSuccess": "首屏把主题收住",
+    "action": "打开页面",
+    "processingAction": "页面上方进入视野",
+    "successAction": "已到首屏",
+    "sceneType": "html-structure",
+    "sourceScenarioId": "hero-hero",
+    "autoplay": true
+  }
 }

@@ -1,8 +1,111 @@
 {
   "schemaVersion": 3,
   "slug": "header",
+  "subject": {
+    "title": "页头 Header",
+    "englishName": "Header",
+    "scope": "post-hero"
+  },
   "playbackMode": "manual-entry-local-sequence",
-  "sectionOrder": [],
-  "stableSectionIds": [],
-  "sections": {}
+  "sectionOrder": [
+    "anatomy"
+  ],
+  "stableSectionIds": [
+    "header-anatomy"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "header-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "header",
+        "label": "页头 Header",
+        "placeholder": "站点顶部"
+      },
+      "parts": [
+        {
+          "key": "brand",
+          "dataAnatomyPart": "brand",
+          "number": 1,
+          "title": "品牌区",
+          "english": "brand",
+          "description": "放站点名、logo 和归属说明，让用户先认出是谁在说话。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"brand\"]"
+        },
+        {
+          "key": "nav",
+          "dataAnatomyPart": "nav",
+          "number": 2,
+          "title": "主导航区",
+          "english": "nav",
+          "description": "放首页、分类、关于等最重要的页面入口。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"nav\"]"
+        },
+        {
+          "key": "utility",
+          "dataAnatomyPart": "utility",
+          "number": 3,
+          "title": "辅助入口区",
+          "english": "utility",
+          "description": "放搜索、登录、语言等次级入口，帮助用户继续找路。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"utility\"]"
+        },
+        {
+          "key": "menu",
+          "dataAnatomyPart": "menu",
+          "number": 4,
+          "title": "移动菜单入口",
+          "english": "menu",
+          "description": "窄屏下把完整导航收折成可打开的菜单入口。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"menu\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；组件展示本身不被标注改写。",
+        "hoverExitRestore": "移开后恢复已固定的部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应",
+          "窄屏下导航收折成菜单",
+          "辅助入口仍然可达"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "header-anatomy"
+    }
+  }
 }

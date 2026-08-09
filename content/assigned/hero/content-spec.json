@@ -2,138 +2,398 @@
   "workflowStatus": "todo",
   "subject": {
     "title": "首屏 Hero",
-    "englishName": "首屏 Hero",
+    "englishName": "Hero",
     "slug": "hero",
     "audience": "普通人"
   },
   "category": "前端与交互",
-  "pageGoal": "",
-  "catalogScene": "",
-  "catalogPreview": null,
-  "heroContract": null,
+  "pageGoal": "看懂首屏如何在打开页面时先交代主题、价值和主要行动入口。",
+  "catalogScene": "用户刚打开页面，先看到主视觉和核心标题，判断这页在说什么、要不要继续看。",
+  "catalogPreview": {
+    "schemaVersion": 2,
+    "templateKey": "hero",
+    "sourceScenarioId": "hero-catalog-preview",
+    "visibleLabels": [
+      "首屏 Hero",
+      "主标题",
+      "主要行动入口"
+    ],
+    "caption": "首屏把主题、标题和行动入口先放到最显眼的位置。",
+    "behaviorContract": {
+      "schemaVersion": 2,
+      "sourceScenarioId": "hero-catalog-preview",
+      "scene": "用户刚打开页面，先看首屏来判断页面主题和下一步动作。",
+      "promise": "Hero 把页面主题、主标题、辅助说明和主要按钮放在最上方。",
+      "preview": {
+        "title": "页面开头",
+        "action": "查看首屏",
+        "successSummary": "首屏已显示",
+        "items": [
+          {
+            "label": "主题区",
+            "value": "页面想表达的核心内容"
+          },
+          {
+            "label": "标题区",
+            "value": "一句能快速读懂的主标题"
+          },
+          {
+            "label": "行动区",
+            "value": "注册 / 了解更多 / 开始使用"
+          }
+        ]
+      },
+      "visibleSubject": {
+        "id": "hero-catalog-subject",
+        "kind": "term-catalog-card",
+        "label": "首屏 Hero"
+      },
+      "control": {
+        "id": "hero-catalog-control",
+        "kind": "link",
+        "label": "查看首屏",
+        "interactive": true,
+        "directTrigger": true,
+        "valueSemantic": {
+          "kind": "layout-state",
+          "unit": ""
+        }
+      },
+      "initialValue": {
+        "value": "页面还在正文之前",
+        "semanticKind": "layout-state",
+        "unit": "",
+        "visible": "页面还在正文之前"
+      },
+      "userAction": {
+        "event": "activate:hero-catalog-control",
+        "targetId": "hero-catalog-control",
+        "description": "查看首屏"
+      },
+      "processingState": {
+        "required": true,
+        "stateId": "processing",
+        "duplicateActivation": "blocked",
+        "disabledControlIds": [
+          "hero-catalog-control"
+        ],
+        "visibleEvidence": "页面顶部开始进入视野。"
+      },
+      "resultValue": {
+        "value": "首屏已显示",
+        "semanticKind": "layout-state",
+        "unit": "",
+        "visible": "首屏已显示"
+      },
+      "resultMode": "layout-reveal",
+      "visibleResult": {
+        "summary": "首屏已显示",
+        "value": "首屏已显示",
+        "valueRef": "resultValue.visible",
+        "effectRefs": [
+          "hero-catalog-effect"
+        ]
+      },
+      "observableEffects": [
+        {
+          "id": "hero-catalog-effect",
+          "targetId": "hero-catalog-subject",
+          "property": "heroVisibility",
+          "from": "页面还在正文之前",
+          "to": "首屏已显示",
+          "visibleEvidence": "主题、主标题和按钮进入视野。",
+          "persistence": "until-reset"
+        }
+      ],
+      "stateModel": {
+        "initial": "idle",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+        "transitions": [
+          {
+            "from": "idle",
+            "event": "activate:hero-catalog-control",
+            "to": "processing"
+          },
+          {
+            "from": "processing",
+            "event": "local result",
+            "to": "success"
+          }
+        ]
+      },
+      "failureBehavior": {
+        "trigger": null,
+        "retainedValueRef": "initialValue.value",
+        "visibleEvidence": "目录小样例不展开失败流程。",
+        "recoveryAction": "重新进入目录预览。"
+      },
+      "resetBehavior": {
+        "trigger": "重新进入目录预览",
+        "resultState": "idle",
+        "cleanup": [
+          "清除当前可见首屏和结果反馈"
+        ]
+      },
+      "readOnly": false,
+      "notificationBehavior": null,
+      "accessibility": {
+        "name": "首屏 Hero目录预览",
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space"
+        ]
+      }
+    }
+  },
+  "heroContract": {
+    "sourceScenarioId": "hero-hero",
+    "subject": "页面首屏",
+    "mainScene": "打开页面后先看到首屏",
+    "teachingPoint": "看懂首屏如何用标题、说明和行动按钮快速交代主题。",
+    "recognitionProof": {
+      "wholeObjectForm": "页面开头的一块大区域，先把主题、标题和行动入口放在最显眼的位置",
+      "structuralAnchors": [
+        "主标题区",
+        "行动按钮区"
+      ],
+      "partRelationships": [
+        "首屏通常最先出现在页面上，后面的正文紧随其后。"
+      ],
+      "plausibleAlternativeReading": "也可能被误认为只是一个大标题区。"
+    },
+    "stateCount": 3,
+    "primaryChanges": [
+      "主题出现",
+      "主标题可读",
+      "行动按钮可点"
+    ],
+    "reentry": "共享图标按钮重新播放",
+    "reducedMotion": "直接停在首屏可见状态。"
+  },
   "sections": [
     {
       "id": "hero-hero",
       "role": "hero",
-      "title": "",
+      "title": "打开页面后，先让人知道这页在讲什么？",
       "headingPlan": {
-        "outerTitle": "",
+        "outerTitle": "首屏把主题、标题和行动入口放在页面最上方",
         "avoidParaphrase": true
       },
-      "coreJudgment": "",
+      "coreJudgment": "首屏不是纯装饰，而是让人快速判断页面主题和下一步动作的地方。",
       "body": [
         {
           "type": "paragraph",
-          "text": ""
+          "text": "首屏先把页面想表达的主题、能读懂的主标题和最重要的行动入口放在一起，让用户打开页面时不用先猜这页在说什么。"
         }
       ],
       "callout": null,
-      "demoPurpose": "",
+      "demoPurpose": "用户刚打开页面时，首屏先建立主题秩序和点击意图。",
       "demoKind": "narrative",
       "visibleCopy": {
-        "labels": [],
-        "states": [],
-        "feedback": []
+        "labels": [
+          "首屏 Hero",
+          "主标题",
+          "行动按钮",
+          "辅助说明"
+        ],
+        "states": [
+          "页面顶部",
+          "主信息可读",
+          "按钮可操作"
+        ],
+        "feedback": [
+          "先确认这页在讲什么，再决定要不要继续"
+        ]
       },
       "effectLogic": {
         "playback": "hero-autoplay-on-visible",
-        "states": [],
-        "primaryChanges": [],
+        "states": [
+          "页面进入",
+          "首屏可见",
+          "主按钮可点"
+        ],
+        "primaryChanges": [
+          "主题出现",
+          "主标题可读",
+          "行动按钮出现"
+        ],
         "completion": "hold-final",
         "reentry": "shared-icon-replay",
-        "reducedMotion": ""
-      },
-      "_instruction": "用一个可识别场景解释这个词"
+        "reducedMotion": "直接停在首屏可见状态。"
+      }
     },
     {
       "id": "hero-confusion",
       "role": "confusion",
-      "title": "",
+      "title": "首屏 Hero 和页面正文，什么时候不能互换？",
       "headingPlan": {
-        "outerTitle": "",
+        "outerTitle": "首屏 Hero 与正文区域的职责边界",
         "avoidParaphrase": true
       },
-      "coreJudgment": "",
+      "coreJudgment": "Hero 负责第一页的主题、价值和主动作，正文负责展开解释。",
       "body": [
         {
           "type": "paragraph",
-          "text": ""
+          "text": "如果用户要先确认这页是否与自己有关，用 [[首屏 Hero|hero]]；如果要继续读细节，用正文。首屏不能被写成一大段说明，也不能把整页的内容都塞进开头。"
+        },
+        {
+          "type": "bullet",
+          "text": "要先说清这页是什么，用 Hero。"
+        },
+        {
+          "type": "bullet",
+          "text": "要展开论证和细节，用正文。"
+        },
+        {
+          "type": "bullet",
+          "text": "不要把首屏做成纯装饰图。"
         }
       ],
       "callout": null,
       "demoPurpose": null,
       "demoKind": "none",
       "visibleCopy": null,
-      "effectLogic": null,
-      "_instruction": "解释它和相邻概念的边界"
+      "effectLogic": null
     },
     {
       "id": "hero-anatomy",
       "role": "anatomy",
-      "title": "",
+      "title": "首屏 Hero 由哪些真实部分组成？",
       "headingPlan": {
-        "outerTitle": "",
+        "outerTitle": "首屏 Hero 在真实 DOM 中的组成",
         "avoidParaphrase": true
       },
-      "coreJudgment": "",
+      "coreJudgment": "首屏要让用户一眼看到标题、说明、主按钮和辅助视觉的层级。",
       "body": [
         {
           "type": "paragraph",
-          "text": ""
+          "text": "看页面开头的真实界面：每个标注都对应一个页面部件，不用图片坐标猜位置。"
+        },
+        {
+          "type": "bullet",
+          "text": "主标题区负责一句话说明这页的核心。"
+        },
+        {
+          "type": "bullet",
+          "text": "说明区补充价值、背景或副标题。"
+        },
+        {
+          "type": "bullet",
+          "text": "主要按钮区放注册、开始、了解更多等最重要动作。"
+        },
+        {
+          "type": "bullet",
+          "text": "辅助视觉区放图像、插图或产品画面，帮助建立第一印象。"
         }
       ],
       "callout": null,
-      "demoPurpose": "",
+      "demoPurpose": "展示首屏由哪些真实 DOM 部分组成，说明标题、说明、按钮和视觉如何分层。",
       "demoKind": "interaction",
       "visibleCopy": {
-        "labels": [],
-        "states": [],
-        "feedback": []
+        "labels": [
+          "主标题区",
+          "说明区",
+          "主要按钮",
+          "辅助视觉"
+        ],
+        "states": [
+          "默认展示",
+          "窄屏换行"
+        ],
+        "feedback": [
+          "一眼知道这页能做什么"
+        ]
       },
       "effectLogic": {
         "playback": "manual-entry-local-sequence",
-        "states": [],
-        "primaryChanges": [],
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应",
+          "窄屏下标题和按钮自动换行",
+          "CTA 仍然可达"
+        ],
         "completion": "hold-final",
         "reentry": "explicit-local-reset",
-        "reducedMotion": ""
-      },
-      "_instruction": "解释真实组成部分"
+        "reducedMotion": "保持静态布局。"
+      }
     },
     {
       "id": "hero-agent-brief",
       "role": "agent-brief",
-      "title": "",
+      "title": "怎样把首屏 Hero 需求交给 Agent？",
       "headingPlan": {
-        "outerTitle": "",
+        "outerTitle": "首屏 Hero 实现时必须说清的边界",
         "avoidParaphrase": true
       },
-      "coreJudgment": "",
+      "coreJudgment": "让 Agent 明白 Hero 要先交代主题、价值和主动作，而不是把整页都塞进首屏。",
       "body": [
         {
-          "type": "paragraph",
-          "text": ""
+          "type": "quote",
+          "text": "请用共享首屏结构实现页面开头：把标题、说明和主按钮放在最先出现的区域；移动端允许换行和堆叠，但不要让首屏变成纯装饰图。"
         }
       ],
       "callout": null,
       "demoPurpose": null,
       "demoKind": "none",
       "visibleCopy": null,
-      "effectLogic": null,
-      "_instruction": "写一段可以直接交给 Agent 的要求"
+      "effectLogic": null
     }
   ],
-  "agentRequest": "",
-  "acceptance": [],
-  "questions": [],
+  "agentRequest": "请用共享首屏结构实现页面开头：把标题、说明和主按钮放在最先出现的区域；移动端允许换行和堆叠，但不要让首屏变成纯装饰图。",
+  "acceptance": [
+    "首屏 Hero 能说明主题、边界、真实组成和实现要求。",
+    "Hero 展示用户打开页面后先看到首屏。",
+    "Anatomy 用真实 DOM 部件解释主标题区、说明区、主要按钮区和辅助视觉区。",
+    "响应式下没有横向溢出，窄屏能自然换行。"
+  ],
+  "questions": [
+    {
+      "question": "首屏 Hero 最主要解决什么问题？",
+      "options": [
+        "把页面主题、主标题和主要入口放在最上方。",
+        "替代正文和主要任务。",
+        "只负责装饰首屏。"
+      ],
+      "answer": "把页面主题、主标题和主要入口放在最上方。",
+      "explanation": "首屏的任务是快速交代主题和行动方向。"
+    },
+    {
+      "question": "首屏 Hero 和正文，什么时候不能互换？",
+      "options": [
+        "当页面要先说明这页在讲什么、能做什么时。",
+        "当页面已经滚到底部时。",
+        "当想让封面图更大时。"
+      ],
+      "answer": "当页面要先说明这页在讲什么、能做什么时。",
+      "explanation": "Hero 负责开头的主题和动作，正文负责展开解释。"
+    },
+    {
+      "question": "给 Agent 的需求应该包含什么？",
+      "options": [
+        "首屏由哪些区块组成、移动端怎么换行、主按钮放哪里。",
+        "只给一句“做一个 hero”。",
+        "只指定颜色和圆角。"
+      ],
+      "answer": "首屏由哪些区块组成、移动端怎么换行、主按钮放哪里。",
+      "explanation": "可执行需求要说清结构、行为和响应式边界。"
+    }
+  ],
   "groupDecisions": {
     "variants": {
       "applicable": false,
-      "reason": ""
+      "reason": "首屏 Hero 更像页面结构，不需要把相同控件的多个视觉变体展开成独立章节。"
     },
     "usageScenarios": {
       "applicable": false,
-      "reason": ""
+      "reason": "Hero 的判断重点是主题与主动作，不是单独罗列很多使用场景。"
     }
   }
 }

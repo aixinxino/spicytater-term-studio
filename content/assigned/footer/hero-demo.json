@@ -1,11 +1,38 @@
 {
   "schemaVersion": 2,
   "nodeId": "footer-hero-demo",
-  "renderMode": "",
-  "engineKey": "",
-  "templateKey": "",
+  "renderMode": "configured-demo",
+  "engineKey": "configured-demo",
+  "templateKey": "concept-hero",
   "playbackMode": "hero-autoplay",
+  "metadata": {
+    "trigger": "hero-autoplay-on-visible"
+  },
+  "replay": {
+    "control": "shared-icon-only"
+  },
   "canvasLayout": "subject-fill",
-  "title": "",
-  "heroStoryboard": ""
+  "eyebrow": "长页面滚到底部",
+  "title": "页面最下面，为什么还要留一块区域？",
+  "heroStoryboard": "进入长页面滚到底部后，先看到正文继续滚动，再露出页脚的品牌区、链接区和返回顶部，最后停在页脚完整可见。",
+  "conceptHero": {
+    "kind": "footer",
+    "subjectLabel": "页面底部",
+    "sceneLabel": "长页面 · 页尾收口",
+    "title": "页面最下面，为什么还要留一块区域？",
+    "description": "Footer 把页面结尾的补充导航、说明和返回顶部入口收在一起。",
+    "controlLabel": "页脚区域",
+    "idleValue": "正文还在继续",
+    "processingValue": "页面滚到页尾",
+    "successValue": "页脚已显示",
+    "resultIdle": "先看正文如何结束。",
+    "resultProcessing": "底部开始出现补充信息。",
+    "resultSuccess": "页脚把去向和说明收好。",
+    "action": "向下滚动",
+    "processingAction": "到页尾…",
+    "successAction": "已到页脚",
+    "sceneType": "html-structure",
+    "sourceScenarioId": "footer-hero",
+    "autoplay": true
+  }
 }

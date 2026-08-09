@@ -1,11 +1,38 @@
 {
   "schemaVersion": 2,
   "nodeId": "header-hero-demo",
-  "renderMode": "",
-  "engineKey": "",
-  "templateKey": "",
+  "renderMode": "configured-demo",
+  "engineKey": "configured-demo",
+  "templateKey": "concept-hero",
   "playbackMode": "hero-autoplay",
+  "metadata": {
+    "trigger": "hero-autoplay-on-visible"
+  },
+  "replay": {
+    "control": "shared-icon-only"
+  },
   "canvasLayout": "subject-fill",
-  "title": "",
-  "heroStoryboard": ""
+  "eyebrow": "站点顶部识别与导航",
+  "title": "打开页面后，先看见谁在说话？",
+  "heroStoryboard": "进入页面后，先看到页头里的品牌区、主导航和辅助入口，随后正文才开始出现。",
+  "conceptHero": {
+    "kind": "header",
+    "subjectLabel": "页面顶部",
+    "sceneLabel": "站点 · 页头收口",
+    "title": "打开页面后，先看见谁在说话？",
+    "description": "Header 把站点身份、主导航和辅助入口放在页面最上方。",
+    "controlLabel": "页头区域",
+    "idleValue": "正文还在下面",
+    "processingValue": "页头进入视野",
+    "successValue": "页头已显示",
+    "resultIdle": "先认出站点。",
+    "resultProcessing": "顶部区域开始出现。",
+    "resultSuccess": "品牌和导航已经可见。",
+    "action": "打开页面",
+    "processingAction": "进入中…",
+    "successAction": "已看到页头",
+    "sceneType": "html-structure",
+    "sourceScenarioId": "header-hero",
+    "autoplay": true
+  }
 }

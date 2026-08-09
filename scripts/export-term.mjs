@@ -21,6 +21,6 @@ writeJson(path.join(destination, 'manifest.json'), {
   title: spec.subject.title,
   category: spec.category || '',
   exportedAt: new Date().toISOString(),
-  files: requiredFiles(source).map(path.basename),
+  files: requiredFiles(source).map(file => path.basename(file)),
 })
 console.log(`已导出：${destination}`)

@@ -1,8 +1,110 @@
 {
   "schemaVersion": 3,
   "slug": "hero",
+  "subject": {
+    "title": "首屏 Hero",
+    "englishName": "Hero",
+    "scope": "post-hero"
+  },
   "playbackMode": "manual-entry-local-sequence",
-  "sectionOrder": [],
-  "stableSectionIds": [],
-  "sections": {}
+  "sectionOrder": [
+    "anatomy"
+  ],
+  "stableSectionIds": [
+    "hero-anatomy"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "hero-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "hero",
+        "label": "首屏 Hero",
+        "placeholder": "页面首屏"
+      },
+      "parts": [
+        {
+          "key": "title",
+          "dataAnatomyPart": "title",
+          "number": 1,
+          "title": "主标题区",
+          "english": "title",
+          "description": "用一句最重要的话说明这页在讲什么，帮助用户快速建立判断。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"title\"]"
+        },
+        {
+          "key": "lead",
+          "dataAnatomyPart": "lead",
+          "number": 2,
+          "title": "说明区",
+          "english": "lead",
+          "description": "补充价值、背景或副标题，让标题更容易被理解。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"lead\"]"
+        },
+        {
+          "key": "cta",
+          "dataAnatomyPart": "cta",
+          "number": 3,
+          "title": "主要按钮",
+          "english": "cta",
+          "description": "放最重要的行动入口，例如开始、注册、了解更多。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"cta\"]"
+        },
+        {
+          "key": "visual",
+          "dataAnatomyPart": "visual",
+          "number": 4,
+          "title": "辅助视觉",
+          "english": "visual",
+          "description": "放插图、产品画面或其他视觉内容，帮助建立第一印象。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"visual\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；组件展示本身不被标注改写。",
+        "hoverExitRestore": "移开后恢复已固定的部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性动画。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应",
+          "窄屏下标题和按钮自动换行",
+          "CTA 仍然可达"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      }
+    }
+  }
 }

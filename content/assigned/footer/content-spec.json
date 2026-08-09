@@ -2,138 +2,392 @@
   "workflowStatus": "todo",
   "subject": {
     "title": "页脚 Footer",
-    "englishName": "页脚 Footer",
+    "englishName": "Footer",
     "slug": "footer",
     "audience": "普通人"
   },
   "category": "前端与交互",
-  "pageGoal": "",
-  "catalogScene": "",
-  "catalogPreview": null,
-  "heroContract": null,
+  "pageGoal": "看懂页脚如何在页面底部完成收口，把补充导航、说明和信任信息放在用户找得到的地方。",
+  "catalogScene": "用户翻到页面最底部，想回到首页、查看帮助或确认版权与联系信息。",
+  "catalogPreview": {
+    "schemaVersion": 2,
+    "templateKey": "footer",
+    "sourceScenarioId": "footer-catalog-preview",
+    "visibleLabels": [
+      "页脚 Footer",
+      "补充导航",
+      "返回顶部"
+    ],
+    "caption": "长页面底部把去向、说明和辅助入口收起来。",
+    "behaviorContract": {
+      "schemaVersion": 2,
+      "sourceScenarioId": "footer-catalog-preview",
+      "scene": "用户翻到页面最底部，想继续找去向、说明或辅助入口。",
+      "promise": "Footer 把页面结尾的补充导航、版权说明和返回顶部入口收在一起。",
+      "preview": {
+        "title": "文章页面",
+        "action": "浏览页脚",
+        "successSummary": "页脚已显示",
+        "items": [
+          {
+            "label": "品牌区",
+            "value": "站点名与一句说明"
+          },
+          {
+            "label": "链接区",
+            "value": "关于 / 帮助 / 隐私"
+          },
+          {
+            "label": "辅助区",
+            "value": "语言切换 / 返回顶部"
+          }
+        ]
+      },
+      "visibleSubject": {
+        "id": "footer-catalog-subject",
+        "kind": "term-catalog-card",
+        "label": "页脚 Footer"
+      },
+      "control": {
+        "id": "footer-catalog-control",
+        "kind": "link",
+        "label": "浏览页脚",
+        "interactive": true,
+        "directTrigger": true,
+        "valueSemantic": {
+          "kind": "layout-state",
+          "unit": ""
+        }
+      },
+      "initialValue": {
+        "value": "正文中段",
+        "semanticKind": "layout-state",
+        "unit": "",
+        "visible": "页面还在正文中"
+      },
+      "userAction": {
+        "event": "activate:footer-catalog-control",
+        "targetId": "footer-catalog-control",
+        "description": "浏览页脚"
+      },
+      "processingState": {
+        "required": true,
+        "stateId": "processing",
+        "duplicateActivation": "blocked",
+        "disabledControlIds": [
+          "footer-catalog-control"
+        ],
+        "visibleEvidence": "页面滚到尾部，页脚开始出现。"
+      },
+      "resultValue": {
+        "value": "页脚已显示",
+        "semanticKind": "layout-state",
+        "unit": "",
+        "visible": "页脚已显示"
+      },
+      "resultMode": "layout-reveal",
+      "visibleResult": {
+        "summary": "页脚已显示",
+        "value": "页脚已显示",
+        "valueRef": "resultValue.visible",
+        "effectRefs": [
+          "footer-catalog-effect"
+        ]
+      },
+      "observableEffects": [
+        {
+          "id": "footer-catalog-effect",
+          "targetId": "footer-catalog-subject",
+          "property": "footerVisibility",
+          "from": "正文中段",
+          "to": "页脚已显示",
+          "visibleEvidence": "页尾补充链接、说明和返回顶部同时进入视野。",
+          "persistence": "until-reset"
+        }
+      ],
+      "stateModel": {
+        "initial": "idle",
+        "states": [
+          "idle",
+          "processing",
+          "success"
+        ],
+        "transitions": [
+          {
+            "from": "idle",
+            "event": "activate:footer-catalog-control",
+            "to": "processing"
+          },
+          {
+            "from": "processing",
+            "event": "local result",
+            "to": "success"
+          }
+        ]
+      },
+      "failureBehavior": {
+        "trigger": null,
+        "retainedValueRef": "initialValue.value",
+        "visibleEvidence": "目录小案例不展开失败流程。",
+        "recoveryAction": "重新进入目录预览。"
+      },
+      "resetBehavior": {
+        "trigger": "重新进入目录预览",
+        "resultState": "idle",
+        "cleanup": [
+          "清除当前可见页尾和结果反馈"
+        ]
+      },
+      "readOnly": false,
+      "notificationBehavior": null,
+      "accessibility": {
+        "name": "页脚 Footer目录预览",
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space"
+        ]
+      }
+    }
+  },
+  "heroContract": {
+    "sourceScenarioId": "footer-hero",
+    "subject": "页面底部",
+    "mainScene": "长页面滚到底部后查看页脚",
+    "teachingPoint": "看懂页脚如何把补充导航、说明和信任信息收在页面末尾。",
+    "recognitionProof": {
+      "wholeObjectForm": "页面底部的一条收口带，里面放品牌、链接和说明",
+      "structuralAnchors": [
+        "页脚区域",
+        "补充链接"
+      ],
+      "partRelationships": [
+        "页脚通常贴在正文之后，把主要内容外的辅助信息聚到一起"
+      ],
+      "plausibleAlternativeReading": "也可能被误认为只是页面最下面的一段普通正文"
+    },
+    "stateCount": 3,
+    "primaryChanges": [
+      "正文继续滚动",
+      "页脚进入视野",
+      "返回顶部入口可见"
+    ],
+    "reentry": "共享图标按钮重新播放",
+    "reducedMotion": "直接停在页脚可见状态。"
+  },
   "sections": [
     {
       "id": "footer-hero",
       "role": "hero",
-      "title": "",
+      "title": "页面最下面，为什么还要留一块区域？",
       "headingPlan": {
-        "outerTitle": "",
+        "outerTitle": "页脚把补充信息收在页面结尾",
         "avoidParaphrase": true
       },
-      "coreJudgment": "",
+      "coreJudgment": "页脚不是正文的尾巴，而是用户翻到最底部时继续找去向、说明和信任信息的地方。",
       "body": [
         {
           "type": "paragraph",
-          "text": ""
+          "text": "页脚把页面最末尾的补充内容收起来，让用户在读完正文后还能顺手找到去向、帮助、说明和返回顶部。"
         }
       ],
       "callout": null,
-      "demoPurpose": "",
+      "demoPurpose": "长页面滚到页尾时，页脚把补充信息收起来并保持可见。",
       "demoKind": "narrative",
       "visibleCopy": {
-        "labels": [],
-        "states": [],
-        "feedback": []
+        "labels": [
+          "页脚 Footer",
+          "补充链接",
+          "返回顶部"
+        ],
+        "states": [
+          "正文中",
+          "到达页脚",
+          "页脚可见"
+        ],
+        "feedback": [
+          "页面末尾仍能继续导航"
+        ]
       },
       "effectLogic": {
         "playback": "hero-autoplay-on-visible",
-        "states": [],
-        "primaryChanges": [],
+        "states": [
+          "正文滚动",
+          "页脚露出",
+          "页脚完整可见"
+        ],
+        "primaryChanges": [
+          "正文继续滚动",
+          "页脚进入视野",
+          "返回顶部入口可见"
+        ],
         "completion": "hold-final",
         "reentry": "shared-icon-replay",
-        "reducedMotion": ""
-      },
-      "_instruction": "用一个可识别场景解释这个词"
+        "reducedMotion": "直接停在页脚可见状态。"
+      }
     },
     {
       "id": "footer-confusion",
       "role": "confusion",
-      "title": "",
+      "title": "页脚 Footer和底部固定操作栏，什么时候不能互换？",
       "headingPlan": {
-        "outerTitle": "",
+        "outerTitle": "页脚 Footer与相邻尾部区域的职责分界",
         "avoidParaphrase": true
       },
-      "coreJudgment": "",
+      "coreJudgment": "页脚负责收口和补充信息，固定操作栏负责让用户在当前任务里马上提交、保存或返回。",
       "body": [
         {
           "type": "paragraph",
-          "text": ""
+          "text": "先看用户是在文章底部继续找信息，还是在表单里要立刻完成提交：[[按钮 Button|button]] 负责动作，[[导航 Navbar|navbar]] 负责位置，页脚只负责把补充信息收好。"
+        },
+        {
+          "type": "bullet",
+          "text": "要继续浏览，用页脚 Footer。"
+        },
+        {
+          "type": "bullet",
+          "text": "要完成动作，用按钮和固定操作栏，不要把主操作藏进页脚。"
+        },
+        {
+          "type": "bullet",
+          "text": "版权、帮助、隐私、联系信息更适合放在页脚。"
         }
       ],
       "callout": null,
       "demoPurpose": null,
       "demoKind": "none",
       "visibleCopy": null,
-      "effectLogic": null,
-      "_instruction": "解释它和相邻概念的边界"
+      "effectLogic": null
     },
     {
       "id": "footer-anatomy",
       "role": "anatomy",
-      "title": "",
+      "title": "页脚 Footer由哪些真实部分组成？",
       "headingPlan": {
-        "outerTitle": "",
+        "outerTitle": "页脚 Footer在真实 DOM 中的组成",
         "avoidParaphrase": true
       },
-      "coreJudgment": "",
+      "coreJudgment": "页脚要让用户一眼看出品牌、补充链接、说明信息和返回顶部入口分别放在哪里。",
       "body": [
         {
           "type": "paragraph",
-          "text": ""
+          "text": "看长页面底部的真实界面：每个标注都对应一个页面部件，不用图片坐标猜位置。"
+        },
+        {
+          "type": "bullet",
+          "text": "品牌区负责识别站点或页面的归属。"
+        },
+        {
+          "type": "bullet",
+          "text": "链接区放关于、帮助、隐私、联系等次级入口。"
+        },
+        {
+          "type": "bullet",
+          "text": "说明区和返回顶部入口通常跟在同一条收口带里分组。"
         }
       ],
       "callout": null,
-      "demoPurpose": "",
+      "demoPurpose": "展示页脚由哪些真实 DOM 部分组成，说明链接、说明和返回顶部如何分层。",
       "demoKind": "interaction",
       "visibleCopy": {
-        "labels": [],
-        "states": [],
-        "feedback": []
+        "labels": [
+          "品牌区",
+          "链接区",
+          "说明区",
+          "返回顶部"
+        ],
+        "states": [
+          "默认收口",
+          "窄屏换行"
+        ],
+        "feedback": [
+          "每一块都有自己的职责"
+        ]
       },
       "effectLogic": {
         "playback": "manual-entry-local-sequence",
-        "states": [],
-        "primaryChanges": [],
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应",
+          "页脚各区块职责清晰可见"
+        ],
         "completion": "hold-final",
         "reentry": "explicit-local-reset",
-        "reducedMotion": ""
-      },
-      "_instruction": "解释真实组成部分"
+        "reducedMotion": "保持静态布局。"
+      }
     },
     {
       "id": "footer-agent-brief",
       "role": "agent-brief",
-      "title": "",
+      "title": "怎样把页脚 Footer需求交给 Agent？",
       "headingPlan": {
-        "outerTitle": "",
+        "outerTitle": "页脚 Footer实现时必须说清的边界",
         "avoidParaphrase": true
       },
-      "coreJudgment": "",
+      "coreJudgment": "让 Agent 明白页脚要收口、分层和响应式折行，而不是堆一排装饰链接。",
       "body": [
         {
-          "type": "paragraph",
-          "text": ""
+          "type": "quote",
+          "text": "请使用共享页脚结构实现页面底部的收口区域：把品牌区、辅助链接区、说明区和返回顶部入口放在同一条可识别的页脚里；在窄屏下允许换行和分组，不要把正文末尾、页脚和固定操作栏混在一起，也不要手写一套假的页脚外观。"
         }
       ],
       "callout": null,
       "demoPurpose": null,
       "demoKind": "none",
       "visibleCopy": null,
-      "effectLogic": null,
-      "_instruction": "写一段可以直接交给 Agent 的要求"
+      "effectLogic": null
     }
   ],
-  "agentRequest": "",
-  "acceptance": [],
-  "questions": [],
+  "agentRequest": "请使用共享页脚结构实现页面底部的收口区域：把品牌区、辅助链接区、说明区和返回顶部入口放在同一条可识别的页脚里；在窄屏下允许换行和分组，不要把正文末尾、页脚和固定操作栏混在一起，也不要手写一套假的页脚外观。",
+  "acceptance": [
+    "页脚 Footer 能说明收口职责、混淆边界、真实组成和实现要求。",
+    "Hero 展示页面滚到底部后页脚进入视野。",
+    "Anatomy 用真实 DOM 部件解释品牌区、链接区、说明区和返回顶部。",
+    "响应式下没有横向溢出，窄屏能自然换行。"
+  ],
+  "questions": [
+    {
+      "question": "页脚 Footer最主要解决什么问题？",
+      "options": [
+        "把页面结尾的补充导航、说明和信任信息收好。",
+        "替代正文和主要任务。",
+        "只负责装饰页面底部。"
+      ],
+      "answer": "把页面结尾的补充导航、说明和信任信息收好。",
+      "explanation": "页脚的职责是收口，不是抢主任务。"
+    },
+    {
+      "question": "页脚和底部固定操作栏，什么时候不能互换？",
+      "options": [
+        "当用户还在做主动作，需要马上提交、保存或返回时。",
+        "当页面已经到底部时。",
+        "当想让按钮更大时。"
+      ],
+      "answer": "当用户还在做主动作，需要马上提交、保存或返回时。",
+      "explanation": "页脚负责补充信息，固定操作栏负责当前任务。"
+    },
+    {
+      "question": "给 Agent 的需求应该包含什么？",
+      "options": [
+        "页脚由哪些区块组成、窄屏怎么换行、返回顶部放哪里。",
+        "只给一句“做个 footer”。",
+        "只指定颜色和圆角。"
+      ],
+      "answer": "页脚由哪些区块组成、窄屏怎么换行、返回顶部放哪里。",
+      "explanation": "可执行需求要说清结构、行为和响应式边界。"
+    }
+  ],
   "groupDecisions": {
     "variants": {
       "applicable": false,
-      "reason": ""
+      "reason": "页脚更像页面结构，不需要把相同控件的多个视觉变体展开成独立章节。"
     },
     "usageScenarios": {
       "applicable": false,
-      "reason": ""
+      "reason": "页脚的判断重点是收口和信息分层，不是单独列举多个使用场景。"
     }
   }
 }

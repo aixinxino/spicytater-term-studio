@@ -1,18 +1,148 @@
 {
-  "status": "draft",
-  "version": "1.0.0",
+  "status": "approved",
+  "version": "4.0.0",
   "subject": {
     "slug": "hero",
     "title": "首屏 Hero"
   },
   "contentAuthority": "content-spec.json",
+  "layoutPrinciple": "基础内容保持清晰，首屏只展示页面真正需要的主题、标题和主动作。",
+  "heightPolicy": {
+    "directory-menu": "compact-fixed",
+    "hero": "natural-content",
+    "anatomy": "natural-content"
+  },
+  "heroLayout": {
+    "composition": "desktop-top-band-with-action-column",
+    "focalSubject": "首屏里的主题、标题和行动入口",
+    "secondaryRegion": "辅助说明和视觉块保持低干扰，不抢正文主戏。",
+    "stateOrder": [
+      "页面进入",
+      "首屏可见",
+      "主按钮可点"
+    ],
+    "responsive": "720px 以下改成单列堆叠；390px 和 320px 保留换行和可点击目标。"
+  },
+  "originalitySignature": {
+    "conceptFamily": "page-structure",
+    "scene": "打开页面先看首屏",
+    "focalSubject": "首屏区域",
+    "composition": "top-band-with-action",
+    "businessAction": "查看首屏",
+    "stateOrder": [
+      "页面进入",
+      "首屏可见",
+      "主按钮可点"
+    ],
+    "primaryChanges": [
+      "主题出现",
+      "主标题可读",
+      "行动按钮出现"
+    ],
+    "finalResult": "用户在最先看到的区域里判断页面主题并知道下一步动作。"
+  },
+  "sharedCanvas": {
+    "width": "full",
+    "maxWidth": "1200px",
+    "sidePadding": "clamp(16px, 4vw, 48px)",
+    "background": "surface"
+  },
+  "tokens": {
+    "radiusCard": 16,
+    "radiusControl": 10,
+    "gapSection": 40,
+    "gapCard": 16,
+    "actionColor": "var(--ui-action)",
+    "mutedSurface": "var(--ui-surface-muted)"
+  },
+  "typography": {
+    "titleWeight": 700,
+    "sectionWeight": 700,
+    "bodyWeight": 400,
+    "labelWeight": 600,
+    "allowedWeights": [
+      400,
+      500,
+      600,
+      700
+    ]
+  },
   "responsive": {
     "breakpoints": [
       1440,
       720,
       390,
       320
-    ]
+    ],
+    "rule": "1440px 居中；720px 以下单列；390px 和 320px 保持合理留白并允许按钮换行。"
   },
-  "sections": []
+  "roleModel": {
+    "required": [
+      "hero",
+      "confusion",
+      "anatomy",
+      "agent-brief"
+    ],
+    "optional": [
+      "variants",
+      "behavior-scenarios",
+      "usage-scenarios"
+    ],
+    "agentLast": true
+  },
+  "changingTextContract": {
+    "rule": "状态反馈只在当前首屏或说明区域附近更新，不制造重复空提示。"
+  },
+  "sectionMapping": [
+    {
+      "role": "hero",
+      "template": "hero-autoplay",
+      "title": "打开页面后，先让人知道这页在讲什么？"
+    },
+    {
+      "role": "confusion",
+      "template": "confusion",
+      "title": "首屏 Hero 和页面正文，什么时候不能互换？"
+    },
+    {
+      "role": "anatomy",
+      "template": "component-anatomy",
+      "title": "首屏 Hero 由哪些真实部分组成？"
+    },
+    {
+      "role": "agent-brief",
+      "template": "agent-quote",
+      "title": "怎样把首屏 Hero 需求交给 Agent？"
+    }
+  ],
+  "sections": [
+    {
+      "role": "hero",
+      "id": "hero-hero",
+      "layout": "single-subject-card"
+    },
+    {
+      "role": "confusion",
+      "id": "hero-confusion",
+      "layout": "content"
+    },
+    {
+      "role": "anatomy",
+      "id": "hero-anatomy",
+      "layout": "centered-anatomy"
+    },
+    {
+      "role": "agent-brief",
+      "id": "hero-agent-brief",
+      "layout": "quote-last"
+    }
+  ],
+  "catalogPreviewLayout": {
+    "template": "hero",
+    "rows": 1,
+    "representativeOnly": true,
+    "centered": true,
+    "maxWidth": "320px",
+    "caption": "页面首屏把主题、标题和主按钮先放在最显眼的位置。"
+  }
 }

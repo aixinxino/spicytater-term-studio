@@ -1,8 +1,110 @@
 {
   "schemaVersion": 3,
   "slug": "footer",
+  "subject": {
+    "title": "页脚 Footer",
+    "englishName": "Footer",
+    "scope": "post-hero"
+  },
   "playbackMode": "manual-entry-local-sequence",
-  "sectionOrder": [],
-  "stableSectionIds": [],
-  "sections": {}
+  "sectionOrder": [
+    "anatomy"
+  ],
+  "stableSectionIds": [
+    "footer-anatomy"
+  ],
+  "sections": {
+    "anatomy": {
+      "sectionId": "footer-anatomy",
+      "role": "anatomy",
+      "schemaVersion": 2,
+      "kind": "interaction",
+      "renderMode": "component-anatomy",
+      "playbackMode": "manual-entry-local-sequence",
+      "sharedRenderer": "TermAnatomyDiagram",
+      "canvasLayout": "subject-fill",
+      "preview": {
+        "kind": "footer",
+        "label": "页脚 Footer",
+        "placeholder": "长页面底部"
+      },
+      "parts": [
+        {
+          "key": "brand",
+          "dataAnatomyPart": "brand",
+          "number": 1,
+          "title": "品牌区",
+          "english": "brand",
+          "description": "放站点名、页面归属和一句简短说明，让用户知道页面是谁的。",
+          "placement": "top",
+          "targetSelector": "[data-anatomy-part=\"brand\"]"
+        },
+        {
+          "key": "links",
+          "dataAnatomyPart": "links",
+          "number": 2,
+          "title": "辅助链接区",
+          "english": "links",
+          "description": "放关于、帮助、隐私、联系等次级入口，帮助用户继续找路。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"links\"]"
+        },
+        {
+          "key": "info",
+          "dataAnatomyPart": "info",
+          "number": 3,
+          "title": "说明区",
+          "english": "info",
+          "description": "放版权、条款和其他页面说明，让信任信息有固定位置。",
+          "placement": "bottom",
+          "targetSelector": "[data-anatomy-part=\"info\"]"
+        },
+        {
+          "key": "top",
+          "dataAnatomyPart": "top",
+          "number": 4,
+          "title": "返回顶部入口",
+          "english": "top",
+          "description": "把用户带回页面开头，避免读完后还要手动长滚动。",
+          "placement": "right",
+          "targetSelector": "[data-anatomy-part=\"top\"]"
+        }
+      ],
+      "targetMapping": {
+        "source": "real-DOM",
+        "attribute": "data-anatomy-part",
+        "coordinateStorage": false,
+        "imageCoordinates": false,
+        "allPartsMeasured": true
+      },
+      "anatomyInteraction": {
+        "interactive": true,
+        "componentInteractive": false,
+        "selectedKey": null,
+        "previewKey": null,
+        "clickPin": "编号和说明行可以固定当前部件；组件展示本身不被标注改写。",
+        "hoverExitRestore": "移开后恢复已固定的部件。",
+        "keyboardPin": [
+          "Enter",
+          "Space"
+        ],
+        "reducedMotion": "保持当前标注，不播放装饰性移动。"
+      },
+      "effectLogic": {
+        "playback": "manual-entry-local-sequence",
+        "states": [
+          "static",
+          "pinned"
+        ],
+        "primaryChanges": [
+          "标注与真实 DOM 部件对应",
+          "页脚各区块职责清晰可见"
+        ],
+        "completion": "hold-final",
+        "reentry": "explicit-local-reset",
+        "reducedMotion": "保持静态布局。"
+      },
+      "id": "footer-anatomy"
+    }
+  }
 }
