@@ -10,6 +10,19 @@
 
 没有出现在上表中的 `todo` 词条，默认可以认领。认领前仍建议查看最近提交，确认没有刚刚开始但尚未来得及登记的工作。
 
+## 正式版已同步基线
+
+以下 38 个词条已于 2026-08-09 从正式版公开作者源同步，属于现有完成内容，不再作为空白词条认领。后续如需完善，请基于现有内容提交修改，不要覆盖成新的空白模板：
+
+- 网页基础：`frontend`、`component`、`state`、`html`、`css`、`markdown`
+- 表单：`autocomplete`、`checkbox`、`date-picker`、`form`、`input`、`input-number`、`radio`、`rate`、`select`、`slider`、`switch`、`textarea`、`time-picker`、`upload`
+- 内容展示：`avatar`、`badge`、`card`、`descriptions`、`list`、`statistic`、`table`、`tabs`、`tag`
+- 弹窗与提示：`alert`、`popover`
+- 页面布局：`box-model`、`card-grid`、`flex`、`grid`、`responsive`、`sidebar`
+- 按钮与链接：`link`
+
+这些词条的正式版同步提交为 `77f0394`。`button` 是协作版中已经完成的独立示例，也不属于空白待认领内容。
+
 ## 怎样认领
 
 1. 在 `content/assigned/` 中选择一个 `workflowStatus` 为 `todo` 的词条。
